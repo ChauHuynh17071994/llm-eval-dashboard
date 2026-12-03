@@ -1,0 +1,60 @@
+import json
+
+from llm_eval.cli import main
+
+SUITE = """
+name: cli-demo
+prompts:
+  - id: p1
+    template: "Label: {text}"
+models:
+  - id: rules
+    provider: mock
+    model: mock-rules
+    params:
+      rules: [{pattern: refund, response: billing}]
+      default: bug
+cases:
+  - {id: c1, vars: {text: refund please}, expected: billing}
+  - {id: c2, vars: {text: it crashed}, expected: bug}
+scorers:
+  - type: exact_match
+pricing:
+  mock-rules: {input_per_mtok: 1.0, output_per_mtok: 5.0}
+"""
+
+
+def test_run_report_and_compare(tmp_path, capsys):
+    suite = tmp_path / "suite.yaml"
+    suite.write_text(SUITE)
+    db = str(tmp_path / "evals.db")
+
+    assert main(["run", str(suite), "--db", db, "--label", "base"]) == 0
+    out = capsys.readouterr().out
+    assert "| p1 | rules | 100% (2/2)" in out
+
+    suite.write_text(SUITE.replace("response: billing", "response: refunds"))
+    assert main(["run", str(suite), "--db", db]) == 0
+    capsys.readouterr()
+
+    assert main(["report", "--db", db, "--format", "json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["summary"][0]["accuracy"] == 0.5
+
+    assert main(["compare", "1", "2", "--db", db]) == 0
+    out = capsys.readouterr().out
+    assert "| p1 | rules | 100% | 50% | -50% |" in out
+    assert "regressed: p1 / rules / c1" in out
+
+
+def test_report_without_runs_fails(tmp_path, capsys):
+    assert main(["report", "--db", str(tmp_path / "empty.db")]) == 1
+    assert "no runs" in capsys.readouterr().err
+
+
+def test_out_writes_file(tmp_path):
+    suite = tmp_path / "suite.yaml"
+    suite.write_text(SUITE)
+    out = tmp_path / "reports" / "run.md"
+    assert main(["run", str(suite), "--db", str(tmp_path / "e.db"), "--out", str(out)]) == 0
+    assert out.read_text().startswith("## cli-demo (run 1)")

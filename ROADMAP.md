@@ -13,7 +13,7 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
 - [x] Scorer: LLM-as-judge with rubric (optional, real provider only)
 - [x] Runner: matrix of prompts × models × cases, concurrency limit
 - [x] Results store in SQLite (runs, cases, scores, cost, latency)
-- [ ] CLI: run / compare / report
+- [x] CLI: run / compare / report
 - [ ] Unit tests for scorers, cost, runner (mock provider)
 - [ ] Example suite: support-ticket classification
 - [ ] Example suite: structured extraction

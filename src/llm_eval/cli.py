@@ -1,0 +1,82 @@
+"""Command line: ``llm-eval run | report | compare``."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import sys
+from pathlib import Path
+
+from .config import load_suite
+from .report import compare_runs, json_summary, markdown_comparison, markdown_summary
+from .runner import run_suite
+from .store import latest_run_id, load_run, save_run
+
+DEFAULT_DB = "runs/evals.db"
+
+
+def _write(text: str, out: str | None) -> None:
+    if out:
+        Path(out).parent.mkdir(parents=True, exist_ok=True)
+        Path(out).write_text(text, encoding="utf-8")
+    else:
+        sys.stdout.write(text)
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    suite = load_suite(args.suite)
+    run = asyncio.run(run_suite(suite))
+    run_id = save_run(args.db, run, label=args.label)
+    print(f"saved run {run_id} ({len(run.results)} results) to {args.db}", file=sys.stderr)
+    _write(markdown_summary(run, title=f"{suite.name} (run {run_id})"), args.out)
+    return 0
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    run_id = args.run if args.run is not None else latest_run_id(args.db, args.suite)
+    if run_id is None:
+        print(f"no runs in {args.db}", file=sys.stderr)
+        return 1
+    run = load_run(args.db, run_id)
+    text = json_summary(run) + "\n" if args.format == "json" else markdown_summary(run)
+    _write(text, args.out)
+    return 0
+
+
+def cmd_compare(args: argparse.Namespace) -> int:
+    cmp = compare_runs(load_run(args.db, args.base), load_run(args.db, args.head))
+    _write(markdown_comparison(cmp), args.out)
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="llm-eval", description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    run = sub.add_parser("run", help="run a suite and store the results")
+    run.add_argument("suite", help="path to the suite YAML")
+    run.add_argument("--label", help="free-text label for this run, e.g. a git sha")
+
+    report = sub.add_parser("report", help="print the summary of a stored run")
+    report.add_argument("--run", type=int, help="run id (default: latest)")
+    report.add_argument("--suite", help="restrict 'latest' to this suite name")
+    report.add_argument("--format", choices=["md", "json"], default="md")
+
+    compare = sub.add_parser("compare", help="compare two stored runs")
+    compare.add_argument("base", type=int)
+    compare.add_argument("head", type=int)
+
+    for p in (run, report, compare):
+        p.add_argument("--db", default=DEFAULT_DB, help=f"SQLite path (default {DEFAULT_DB})")
+        p.add_argument("--out", help="write the report to this file instead of stdout")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    handlers = {"run": cmd_run, "report": cmd_report, "compare": cmd_compare}
+    return handlers[args.command](args)
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())

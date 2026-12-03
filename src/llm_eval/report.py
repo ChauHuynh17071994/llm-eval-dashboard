@@ -1,0 +1,93 @@
+"""Markdown / JSON reports for a run and run-to-run comparisons."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict, dataclass
+
+from .runner import RunResult
+
+
+def _cost(value: float | None) -> str:
+    return "n/a" if value is None else f"${value:.4f}"
+
+
+def markdown_summary(run: RunResult, title: str | None = None) -> str:
+    lines = [
+        f"## {title or run.suite}",
+        "",
+        "| prompt | model | accuracy | mean score | cost | p50 ms | p95 ms | errors |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    rows = sorted(run.summary(), key=lambda s: (-s.accuracy, -s.mean_score, s.model_id))
+    for s in rows:
+        lines.append(
+            f"| {s.prompt_id} | {s.model_id} | {s.accuracy:.0%} ({s.passed}/{s.cases}) "
+            f"| {s.mean_score:.3f} | {_cost(s.cost_usd)} | {s.p50_latency_ms:.0f} "
+            f"| {s.p95_latency_ms:.0f} | {s.errors} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def json_summary(run: RunResult) -> str:
+    return json.dumps(
+        {
+            "suite": run.suite,
+            "started_at": run.started_at,
+            "summary": [asdict(s) for s in run.summary()],
+            "results": [asdict(r) for r in run.results],
+        },
+        indent=2,
+    )
+
+
+@dataclass(frozen=True)
+class GroupDelta:
+    prompt_id: str
+    model_id: str
+    base_accuracy: float
+    head_accuracy: float
+
+    @property
+    def delta(self) -> float:
+        return self.head_accuracy - self.base_accuracy
+
+
+@dataclass(frozen=True)
+class Comparison:
+    groups: list[GroupDelta]
+    regressed: list[tuple[str, str, str]]
+    """(prompt, model, case) that passed in base and fail in head."""
+    fixed: list[tuple[str, str, str]]
+
+
+def compare_runs(base: RunResult, head: RunResult) -> Comparison:
+    base_acc = {(s.prompt_id, s.model_id): s.accuracy for s in base.summary()}
+    groups = [
+        GroupDelta(s.prompt_id, s.model_id, base_acc[(s.prompt_id, s.model_id)], s.accuracy)
+        for s in head.summary()
+        if (s.prompt_id, s.model_id) in base_acc
+    ]
+    base_pass = {(r.prompt_id, r.model_id, r.case_id): r.passed for r in base.results}
+    regressed, fixed = [], []
+    for r in head.results:
+        key = (r.prompt_id, r.model_id, r.case_id)
+        if key not in base_pass:
+            continue
+        if base_pass[key] and not r.passed:
+            regressed.append(key)
+        elif not base_pass[key] and r.passed:
+            fixed.append(key)
+    return Comparison(groups, regressed, fixed)
+
+
+def markdown_comparison(cmp: Comparison) -> str:
+    lines = ["| prompt | model | base | head | delta |", "|---|---|---:|---:|---:|"]
+    for g in cmp.groups:
+        lines.append(
+            f"| {g.prompt_id} | {g.model_id} | {g.base_accuracy:.0%} | {g.head_accuracy:.0%} "
+            f"| {g.delta:+.0%} |"
+        )
+    lines += ["", f"Regressed cases: {len(cmp.regressed)}, fixed cases: {len(cmp.fixed)}"]
+    lines += [f"- regressed: {p} / {m} / {c}" for p, m, c in cmp.regressed]
+    return "\n".join(lines) + "\n"
