@@ -5,7 +5,7 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
 ## v0.1 — eval engine
 - [x] Repository setup, license, roadmap
 - [x] pyproject, package layout, ruff + pytest config
-- [ ] Config format (YAML): test cases, prompts, models, scorers
+- [x] Config format (YAML): test cases, prompts, models, scorers
 - [ ] Provider interface + Anthropic provider + offline mock provider
 - [ ] Token usage and cost calculation per model (price table in config)
 - [ ] Latency measurement and retries
