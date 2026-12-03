@@ -25,7 +25,7 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
 - [x] CI gate: fail when accuracy drops vs baseline run
 - [ ] GitHub Action example that posts a Markdown summary
 - [x] CI: lint + tests
-- [ ] README with screenshots and architecture
+- [x] README with screenshots and architecture
 
 ## v0.3
 - [ ] Prompt versioning with content hashes

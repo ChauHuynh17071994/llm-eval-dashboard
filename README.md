@@ -1,6 +1,6 @@
 # llm-eval-dashboard
 
-> 🚧 **Work in progress** — v0.1 (eval engine) is done; the dashboard and CI gate are next. See [ROADMAP.md](ROADMAP.md).
+> 🚧 **Work in progress** — v0.1 (eval engine) is done, v0.2 (dashboard + CI gate) is nearly done. See [ROADMAP.md](ROADMAP.md).
 
 Compare prompts and models on **accuracy, cost and latency**. Define test suites in YAML, run every prompt × model × case, store results in SQLite, and compare runs to see exactly which cases regressed.
 
@@ -16,6 +16,7 @@ Changing a prompt or switching to a cheaper model is a guess unless you measure 
 - **Runner**: async matrix with a concurrency limit, retries with exponential backoff on 429/5xx, per-call latency and token usage.
 - **Cost**: USD per call from the price table; unpriced models show `n/a`, never `$0`.
 - **Store + CLI**: SQLite history; `llm-eval run | report | compare | gate` with Markdown or JSON output.
+- **Dashboard** (Streamlit): leaderboard with cost per 1k cases, p50/p95 latency and a Pareto front; run-to-run compare tab with regressed/fixed cases; per-case drilldown showing the exact prompt sent, the output and each scorer's verdict.
 - **CI gate**: `llm-eval gate baseline.json --max-drop 0.05` exits 1 when any prompt/model group loses more accuracy than allowed, and lists the regressed cases.
 
 ## Architecture
@@ -33,6 +34,7 @@ flowchart LR
     K --> DB
     DB --> CLI[llm-eval report / compare]
     DB --> G[llm-eval gate vs baselines/*.json]
+    DB --> D[Streamlit dashboard]
 ```
 
 ## Quickstart
@@ -54,6 +56,19 @@ llm-eval run examples/support_tickets.yaml --model claude-haiku --label haiku-v1
 ```
 
 Results go to `runs/evals.db` (change with `--db`).
+
+### Dashboard
+
+```bash
+pip install -e ".[dashboard]"
+llm-eval dashboard --db runs/evals.db     # http://localhost:8501
+```
+
+![Leaderboard](docs/dashboard-leaderboard.png)
+
+The *Cases* tab filters to failures and shows the prompt, output and scorer details for one case. Here the offline regex baseline misses the non-ISO due date and reads the subtotal instead of the total:
+
+![Cases drilldown](docs/dashboard-cases.png)
 
 ### Gating CI on quality
 
