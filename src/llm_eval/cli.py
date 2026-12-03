@@ -25,6 +25,12 @@ def _write(text: str, out: str | None) -> None:
 
 def cmd_run(args: argparse.Namespace) -> int:
     suite = load_suite(args.suite)
+    if args.model:
+        unknown = set(args.model) - {m.id for m in suite.models}
+        if unknown:
+            print(f"unknown model ids: {', '.join(sorted(unknown))}", file=sys.stderr)
+            return 2
+        suite = suite.model_copy(update={"models": [m for m in suite.models if m.id in args.model]})
     run = asyncio.run(run_suite(suite))
     run_id = save_run(args.db, run, label=args.label)
     print(f"saved run {run_id} ({len(run.results)} results) to {args.db}", file=sys.stderr)
@@ -56,6 +62,9 @@ def build_parser() -> argparse.ArgumentParser:
     run = sub.add_parser("run", help="run a suite and store the results")
     run.add_argument("suite", help="path to the suite YAML")
     run.add_argument("--label", help="free-text label for this run, e.g. a git sha")
+    run.add_argument(
+        "--model", action="append", help="only run this model id (repeatable; default: all)"
+    )
 
     report = sub.add_parser("report", help="print the summary of a stored run")
     report.add_argument("--run", type=int, help="run id (default: latest)")

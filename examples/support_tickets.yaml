@@ -1,0 +1,82 @@
+# Support-ticket classification: map a customer message to one of five queues.
+# Offline models (keyword-baseline, majority) run without API keys; the Claude
+# models need ANTHROPIC_API_KEY. Select a subset with --model.
+name: support-tickets
+description: Route customer support tickets to billing, bug, account, shipping or feature_request.
+concurrency: 4
+
+prompts:
+  - id: zero-shot
+    template: |
+      Classify this support ticket into exactly one label:
+      billing, bug, account, shipping, feature_request.
+      Answer with the label only.
+
+      Ticket: {ticket}
+  - id: with-definitions
+    system: |
+      You route support tickets. Labels:
+      - billing: charges, invoices, refunds, payment methods
+      - bug: something in the product is broken or behaves incorrectly
+      - account: login, password, profile, account access or deletion
+      - shipping: delivery status, tracking, damaged or missing parcels
+      - feature_request: asks for new functionality that does not exist yet
+      Answer with the label only, in lowercase.
+    template: "Ticket: {ticket}"
+
+models:
+  - id: keyword-baseline
+    provider: mock
+    model: mock-keywords
+    params:
+      match_var: ticket
+      rules:
+        - {pattern: "refund|charged|invoice|payment|card|billing|subscription", response: billing}
+        - {pattern: "password|log ?in|sign ?in|account|2fa|email address", response: account}
+        - {pattern: "parcel|package|delivery|deliver|tracking|courier|shipped", response: shipping}
+        - {pattern: "would be (great|nice)|please add|feature|could you add|wish", response: feature_request}
+        - {pattern: "crash|error|broken|bug|freez|doesn't work|does not work", response: bug}
+      default: bug
+  - id: majority
+    provider: mock
+    model: mock-majority
+    params: {default: bug}
+  - id: claude-haiku
+    provider: anthropic
+    model: claude-haiku-4-5
+    max_tokens: 10
+  - id: claude-sonnet
+    provider: anthropic
+    model: claude-sonnet-4-5
+    max_tokens: 10
+
+pricing:
+  claude-haiku-4-5: {input_per_mtok: 1.0, output_per_mtok: 5.0}
+  claude-sonnet-4-5: {input_per_mtok: 3.0, output_per_mtok: 15.0}
+  mock-keywords: {input_per_mtok: 0.0, output_per_mtok: 0.0}
+  mock-majority: {input_per_mtok: 0.0, output_per_mtok: 0.0}
+
+scorers:
+  - type: exact_match
+
+cases:
+  - {id: t01, expected: billing, vars: {ticket: "I was charged twice for my March subscription."}}
+  - {id: t02, expected: billing, vars: {ticket: "Can I get a refund for the annual plan I bought yesterday?"}}
+  - {id: t03, expected: billing, vars: {ticket: "Where can I download the invoice for order 5521?"}}
+  - {id: t04, expected: billing, vars: {ticket: "My company needs the VAT number added to last month's receipt."}}
+  - {id: t05, expected: bug, vars: {ticket: "The app crashes every time I open the reports tab."}}
+  - {id: t06, expected: bug, vars: {ticket: "Export to CSV produces an empty file since the last update."}}
+  - {id: t07, expected: bug, vars: {ticket: "The checkout page shows an error 500 when I pay with my card."}}
+  - {id: t08, expected: bug, vars: {ticket: "Dark mode makes the save button invisible."}}
+  - {id: t09, expected: account, vars: {ticket: "I forgot my password and the reset email never arrives."}}
+  - {id: t10, expected: account, vars: {ticket: "Please delete my account and all my data."}}
+  - {id: t11, expected: account, vars: {ticket: "How do I change the email address on my profile?"}}
+  - {id: t12, expected: account, vars: {ticket: "I'm locked out after enabling 2FA on a new phone."}}
+  - {id: t13, expected: shipping, vars: {ticket: "My parcel has said 'in transit' for nine days."}}
+  - {id: t14, expected: shipping, vars: {ticket: "The courier left the box in the rain and it arrived soaked."}}
+  - {id: t15, expected: shipping, vars: {ticket: "Can you send me the tracking number for order 7710?"}}
+  - {id: t16, expected: shipping, vars: {ticket: "Only two of the three items were in the box I received."}}
+  - {id: t17, expected: feature_request, vars: {ticket: "It would be great if I could schedule reports weekly."}}
+  - {id: t18, expected: feature_request, vars: {ticket: "Please add an export to Excel option."}}
+  - {id: t19, expected: feature_request, vars: {ticket: "Any plans for a Finnish language version of the app?"}}
+  - {id: t20, expected: feature_request, vars: {ticket: "We need single sign-on with Azure AD for our team."}}
