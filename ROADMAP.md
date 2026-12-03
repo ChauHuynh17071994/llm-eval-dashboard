@@ -9,7 +9,7 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
 - [x] Provider interface + Anthropic provider + offline mock provider
 - [x] Token usage and cost calculation per model (price table in config)
 - [x] Latency measurement and retries
-- [ ] Scorers: exact match, contains, regex, JSON-schema valid
+- [x] Scorers: exact match, contains, regex, JSON-schema valid
 - [ ] Scorer: LLM-as-judge with rubric (optional, real provider only)
 - [ ] Runner: matrix of prompts × models × cases, concurrency limit
 - [ ] Results store in SQLite (runs, cases, scores, cost, latency)
