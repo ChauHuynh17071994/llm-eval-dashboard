@@ -108,3 +108,29 @@ def test_mock_match_var_ignores_template_text():
         "m", "Labels: billing, bug. Ticket: it broke", variables={"ticket": "it broke"}
     )
     assert run(provider.complete(request)).text == "bug"
+
+
+def test_mock_extract_builds_json_from_regex_captures():
+    import json
+
+    provider = MockProvider(
+        {
+            "match_var": "email",
+            "extract": {
+                "order_id": r"order\s+#?(\d+)",
+                "amount": {"pattern": r"(\d+[.,]\d{2})\s*EUR", "type": "float"},
+                "count": {"pattern": r"(\d+) items", "type": "int"},
+            },
+        }
+    )
+    request = CompletionRequest("m", "prompt", variables={"email": "Order #881 was 12,50 EUR"})
+    assert json.loads(run(provider.complete(request)).text) == {
+        "order_id": "881",
+        "amount": 12.5,
+        "count": None,
+    }
+
+
+def test_mock_extract_rejects_unknown_type():
+    with pytest.raises(ValueError, match="extract type"):
+        MockProvider({"extract": {"x": {"pattern": "a", "type": "date"}}})

@@ -6,6 +6,11 @@ regex rule matching the rendered prompt, then ``default``.
 Rules search the rendered prompt, or only the case variable named by
 ``match_var`` so template text (e.g. a list of labels) cannot trigger them.
 
+``extract`` turns the mock into a rule-based extractor: a mapping of field
+name to a regex (first capture group wins) or to ``{pattern, type}`` with type
+``str``/``float``/``int``. The answer is the JSON object of matched fields,
+with ``null`` for fields that did not match.
+
 Optional knobs for exercising the runner: ``latency_ms`` sleeps before
 answering, and ``fail_times`` raises that many retryable errors per case
 before succeeding.
@@ -30,6 +35,9 @@ class MockProvider:
             for rule in params.get("rules", [])
         ]
         self.default: str = str(params.get("default", ""))
+        self.extract = {
+            name: _compile_field(spec) for name, spec in params.get("extract", {}).items()
+        }
         self.match_var: str | None = params.get("match_var")
         self.latency_ms = float(params.get("latency_ms", 0))
         self.fail_times = int(params.get("fail_times", 0))
@@ -57,3 +65,28 @@ class MockProvider:
             input_tokens=estimate_tokens(prompt_text),
             output_tokens=estimate_tokens(text),
         )
+
+
+_CASTS = {"str": str, "float": float, "int": int}
+
+
+def _compile_field(spec: str | dict[str, Any]) -> tuple[re.Pattern[str], str]:
+    if isinstance(spec, str):
+        spec = {"pattern": spec}
+    kind = spec.get("type", "str")
+    if kind not in _CASTS:
+        raise ValueError(f"unknown extract type {kind!r}")
+    return re.compile(spec["pattern"], re.IGNORECASE | re.MULTILINE), kind
+
+
+def _extract(text: str, pattern: re.Pattern[str], kind: str) -> Any:
+    match = pattern.search(text)
+    if not match:
+        return None
+    value = (match.group(1) if match.groups() else match.group(0)).strip()
+    if kind in ("float", "int"):
+        value = value.replace(" ", "").replace(",", ".")
+    try:
+        return _CASTS[kind](value)
+    except ValueError:
+        return None
