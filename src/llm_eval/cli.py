@@ -8,7 +8,14 @@ import sys
 from pathlib import Path
 
 from .config import load_suite
-from .report import compare_runs, json_summary, markdown_comparison, markdown_summary
+from .report import (
+    compare_runs,
+    gate_failures,
+    json_summary,
+    markdown_comparison,
+    markdown_summary,
+    run_from_json,
+)
 from .runner import run_suite
 from .store import latest_run_id, load_run, save_run
 
@@ -55,6 +62,26 @@ def cmd_compare(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_gate(args: argparse.Namespace) -> int:
+    baseline = run_from_json(Path(args.baseline).read_text(encoding="utf-8"))
+    run_id = args.run if args.run is not None else latest_run_id(args.db, baseline.suite)
+    if run_id is None:
+        print(f"no run of suite {baseline.suite!r} in {args.db}", file=sys.stderr)
+        return 2
+    cmp = compare_runs(baseline, load_run(args.db, run_id))
+    if not cmp.groups:
+        print("no prompt/model groups in common with the baseline", file=sys.stderr)
+        return 2
+    failures = gate_failures(cmp, args.max_drop)
+    verdict = (
+        f"FAIL: {len(failures)} group(s) dropped more than {args.max_drop:.0%} accuracy"
+        if failures
+        else f"PASS: no group dropped more than {args.max_drop:.0%} accuracy"
+    )
+    _write(f"## Eval gate: {baseline.suite}\n\n{verdict}\n\n" + markdown_comparison(cmp), args.out)
+    return 1 if failures else 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="llm-eval", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -75,7 +102,14 @@ def build_parser() -> argparse.ArgumentParser:
     compare.add_argument("base", type=int)
     compare.add_argument("head", type=int)
 
-    for p in (run, report, compare):
+    gate = sub.add_parser("gate", help="fail (exit 1) when accuracy drops vs a baseline JSON")
+    gate.add_argument("baseline", help="baseline written by 'report --format json'")
+    gate.add_argument("--run", type=int, help="run to check (default: latest of the suite)")
+    gate.add_argument(
+        "--max-drop", type=float, default=0.0, help="allowed accuracy drop per group, e.g. 0.05"
+    )
+
+    for p in (run, report, compare, gate):
         p.add_argument("--db", default=DEFAULT_DB, help=f"SQLite path (default {DEFAULT_DB})")
         p.add_argument("--out", help="write the report to this file instead of stdout")
     return parser
@@ -83,7 +117,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    handlers = {"run": cmd_run, "report": cmd_report, "compare": cmd_compare}
+    handlers = {"run": cmd_run, "report": cmd_report, "compare": cmd_compare, "gate": cmd_gate}
     return handlers[args.command](args)
 
 

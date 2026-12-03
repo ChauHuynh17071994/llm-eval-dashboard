@@ -5,7 +5,8 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass
 
-from .runner import RunResult
+from .runner import CaseResult, RunResult
+from .scorers import Score
 
 
 def _cost(value: float | None) -> str:
@@ -39,6 +40,16 @@ def json_summary(run: RunResult) -> str:
         },
         indent=2,
     )
+
+
+def run_from_json(text: str) -> RunResult:
+    """Rebuild a run from ``json_summary`` output (e.g. a committed baseline file)."""
+    data = json.loads(text)
+    results = []
+    for row in data["results"]:
+        scores = [Score(**s) for s in row.pop("scores")]
+        results.append(CaseResult(**row, scores=scores))
+    return RunResult(suite=data["suite"], started_at=data["started_at"], results=results)
 
 
 @dataclass(frozen=True)
@@ -91,3 +102,8 @@ def markdown_comparison(cmp: Comparison) -> str:
     lines += ["", f"Regressed cases: {len(cmp.regressed)}, fixed cases: {len(cmp.fixed)}"]
     lines += [f"- regressed: {p} / {m} / {c}" for p, m, c in cmp.regressed]
     return "\n".join(lines) + "\n"
+
+
+def gate_failures(cmp: Comparison, max_drop: float) -> list[GroupDelta]:
+    """Groups whose accuracy fell by more than ``max_drop`` (0.05 = five points)."""
+    return [g for g in cmp.groups if g.delta < -max_drop - 1e-9]
