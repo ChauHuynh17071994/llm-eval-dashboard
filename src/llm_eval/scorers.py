@@ -104,11 +104,43 @@ def json_schema(output: str, expected: Any, options: dict[str, Any]) -> Score:
     return Score("json_schema", 1.0, True)
 
 
+def _field_equal(got: Any, want: Any, options: dict[str, Any]) -> bool:
+    if isinstance(want, int | float) and not isinstance(want, bool):
+        try:
+            return abs(float(got) - float(want)) <= float(options.get("tolerance", 0.0))
+        except (TypeError, ValueError):
+            return False
+    if isinstance(want, str) and isinstance(got, str):
+        return _norm(got, options) == _norm(want, options)
+    return got == want
+
+
+def json_fields(output: str, expected: Any, options: dict[str, Any]) -> Score:
+    """Field-level accuracy: fraction of expected top-level fields the output gets right.
+
+    Strings compare case-insensitively, numbers within ``tolerance``. Passes at
+    ``pass_threshold`` (default 1.0, i.e. every field correct).
+    """
+    if not isinstance(expected, dict) or not expected:
+        raise ValueError("json_fields needs an expected mapping of field -> value")
+    try:
+        data = parse_json_output(output)
+    except json.JSONDecodeError as exc:
+        return Score("json_fields", 0.0, False, f"invalid JSON: {exc.msg}")
+    if not isinstance(data, dict):
+        return Score("json_fields", 0.0, False, "output is not a JSON object")
+    wrong = [k for k, v in expected.items() if not _field_equal(data.get(k), v, options)]
+    value = 1 - len(wrong) / len(expected)
+    passed = value >= float(options.get("pass_threshold", 1.0))
+    return Score("json_fields", value, passed, f"wrong fields: {wrong}" if wrong else "")
+
+
 SCORERS: dict[str, ScorerFn] = {
     "exact_match": exact_match,
     "contains": contains,
     "regex": regex,
     "json_schema": json_schema,
+    "json_fields": json_fields,
 }
 
 

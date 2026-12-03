@@ -1,6 +1,6 @@
 import pytest
 
-from llm_eval.scorers import contains, exact_match, get_scorer, json_schema, regex
+from llm_eval.scorers import contains, exact_match, get_scorer, json_fields, json_schema, regex
 
 
 def test_exact_match_is_case_and_whitespace_insensitive_by_default():
@@ -64,3 +64,28 @@ def test_registry_rejects_unknown_scorer():
     assert get_scorer("regex") is regex
     with pytest.raises(ValueError, match="unknown scorer"):
         get_scorer("bleu")
+
+
+EXPECTED = {"vendor": "Nordic Parts Oy", "total": 1240.5, "currency": "EUR", "paid": False}
+
+
+def test_json_fields_scores_fraction_of_correct_fields():
+    out = '{"vendor": "nordic parts oy", "total": "1240.50", "currency": "USD", "paid": false}'
+    score = json_fields(out, EXPECTED, {})
+    assert score.value == 0.75
+    assert not score.passed
+    assert "currency" in score.detail
+
+
+def test_json_fields_tolerance_and_threshold():
+    out = '{"vendor": "Nordic Parts Oy", "total": 1240.0, "currency": "EUR", "paid": false}'
+    assert not json_fields(out, EXPECTED, {}).passed
+    assert json_fields(out, EXPECTED, {"tolerance": 1}).passed
+    assert json_fields(out, EXPECTED, {"pass_threshold": 0.75}).passed
+
+
+def test_json_fields_rejects_non_objects():
+    assert json_fields("[1, 2]", EXPECTED, {}).detail == "output is not a JSON object"
+    assert json_fields("nope", EXPECTED, {}).value == 0.0
+    with pytest.raises(ValueError):
+        json_fields("{}", None, {})
