@@ -19,7 +19,7 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
 - [x] Example suite: structured extraction
 
 ## v0.2 — dashboard and CI gate
-- [ ] Streamlit dashboard: leaderboard (accuracy, cost, p50/p95 latency)
+- [x] Streamlit dashboard: leaderboard (accuracy, cost, p50/p95 latency)
 - [ ] Run-to-run diff view: which cases regressed
 - [ ] Per-case drilldown with prompt and output
 - [x] CI gate: fail when accuracy drops vs baseline run

@@ -82,6 +82,16 @@ def cmd_gate(args: argparse.Namespace) -> int:
     return 1 if failures else 0
 
 
+def cmd_dashboard(args: argparse.Namespace) -> int:
+    import os
+    import subprocess
+
+    app = Path(__file__).parent / "dashboard" / "app.py"
+    env = {**os.environ, "LLM_EVAL_DB": args.db}
+    cmd = [sys.executable, "-m", "streamlit", "run", str(app), "--server.port", str(args.port)]
+    return subprocess.call(cmd, env=env)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="llm-eval", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -109,6 +119,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--max-drop", type=float, default=0.0, help="allowed accuracy drop per group, e.g. 0.05"
     )
 
+    dashboard = sub.add_parser("dashboard", help="open the Streamlit dashboard")
+    dashboard.add_argument("--db", default=DEFAULT_DB, help=f"SQLite path (default {DEFAULT_DB})")
+    dashboard.add_argument("--port", type=int, default=8501)
+
     for p in (run, report, compare, gate):
         p.add_argument("--db", default=DEFAULT_DB, help=f"SQLite path (default {DEFAULT_DB})")
         p.add_argument("--out", help="write the report to this file instead of stdout")
@@ -117,7 +131,13 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    handlers = {"run": cmd_run, "report": cmd_report, "compare": cmd_compare, "gate": cmd_gate}
+    handlers = {
+        "run": cmd_run,
+        "report": cmd_report,
+        "compare": cmd_compare,
+        "gate": cmd_gate,
+        "dashboard": cmd_dashboard,
+    }
     return handlers[args.command](args)
 
 

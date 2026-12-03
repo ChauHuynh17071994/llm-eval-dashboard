@@ -17,8 +17,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.5"]
+dev = ["pytest>=8", "ruff>=0.5", "streamlit>=1.35"]
 anthropic = ["anthropic>=0.40"]
+dashboard = ["streamlit>=1.35"]
 
 [project.scripts]
 llm-eval = "llm_eval.cli:main"
