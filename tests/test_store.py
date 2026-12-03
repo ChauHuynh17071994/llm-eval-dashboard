@@ -1,0 +1,40 @@
+import asyncio
+
+import pytest
+from test_runner import make_suite
+
+from llm_eval.runner import run_suite
+from llm_eval.store import latest_run_id, list_runs, load_run, save_run
+
+
+@pytest.fixture
+def run():
+    return asyncio.run(run_suite(make_suite()))
+
+
+def test_round_trip_preserves_results_and_scores(tmp_path, run):
+    db = tmp_path / "evals.db"
+    run_id = save_run(db, run, label="baseline")
+    loaded = load_run(db, run_id)
+    assert loaded.suite == run.suite
+    assert loaded.started_at == run.started_at
+    assert [(r.prompt_id, r.model_id, r.case_id, r.passed) for r in loaded.results] == [
+        (r.prompt_id, r.model_id, r.case_id, r.passed) for r in run.results
+    ]
+    assert loaded.results[0].scores == run.results[0].scores
+    assert loaded.summary() == run.summary()
+
+
+def test_list_and_latest_runs_filter_by_suite(tmp_path, run):
+    db = tmp_path / "evals.db"
+    first = save_run(db, run)
+    second = save_run(db, run, label="v2")
+    assert [r.id for r in list_runs(db)] == [first, second]
+    assert list_runs(db)[1].label == "v2"
+    assert latest_run_id(db, "tickets") == second
+    assert latest_run_id(db, "other-suite") is None
+
+
+def test_missing_run_raises(tmp_path):
+    with pytest.raises(KeyError):
+        load_run(tmp_path / "evals.db", 99)
