@@ -1,12 +1,88 @@
 # llm-eval-dashboard
 
-> 🚧 **Work in progress.** Built in small, tested increments. See [ROADMAP.md](ROADMAP.md) for live progress.
+> 🚧 **Work in progress** — v0.1 (eval engine) is done; the dashboard and CI gate are next. See [ROADMAP.md](ROADMAP.md).
 
-Compare prompts and models on accuracy, cost and latency. Define test suites in YAML, run them across providers, store results, explore them in a dashboard, and fail CI when quality regresses.
+Compare prompts and models on **accuracy, cost and latency**. Define test suites in YAML, run every prompt × model × case, store results in SQLite, and compare runs to see exactly which cases regressed.
 
-## Status
+## Problem
 
-Planning and scaffolding. The README will document architecture, evaluation results and a quickstart as features land.
+Changing a prompt or switching to a cheaper model is a guess unless you measure it. Teams need a small, repeatable harness that answers: *did quality drop, which cases broke, and what does each option cost per request?* — and that runs in CI without API keys.
+
+## Features
+
+- **YAML suites**: prompts (with optional system prompt), models, cases, scorers, price table; validated with pydantic (unknown keys, duplicate ids and missing template vars are rejected).
+- **Providers**: Anthropic Messages API and a deterministic **offline mock** (keyword rules, regex extraction, simulated latency and transient failures) so tests and CI need no keys.
+- **Scorers**: `exact_match`, `contains`, `regex`, `json_schema`, `json_fields` (field-level accuracy), and `llm_judge` (rubric, 1–5 verdict, needs a real judge model). Weighted per case.
+- **Runner**: async matrix with a concurrency limit, retries with exponential backoff on 429/5xx, per-call latency and token usage.
+- **Cost**: USD per call from the price table; unpriced models show `n/a`, never `$0`.
+- **Store + CLI**: SQLite history; `llm-eval run | report | compare` with Markdown or JSON output.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Y[suite.yaml] --> C[config: pydantic Suite]
+    C --> R[runner: prompts x models x cases]
+    R -->|CompletionRequest| P{provider}
+    P --> A[Anthropic API]
+    P --> M[offline mock]
+    R --> S[scorers + llm_judge]
+    R --> K[cost + latency]
+    S --> DB[(SQLite runs.db)]
+    K --> DB
+    DB --> CLI[llm-eval report / compare]
+```
+
+## Quickstart
+
+```bash
+pip install -e ".[dev]"          # add [anthropic] for real models
+pytest -q
+
+# offline: no API key needed
+llm-eval run examples/support_tickets.yaml --model keyword-baseline --model majority
+llm-eval run examples/extraction.yaml --model regex-baseline
+llm-eval report --format json
+llm-eval compare 1 2              # accuracy delta per prompt/model + regressed cases
+
+# with Claude
+cp .env.example .env              # fill in ANTHROPIC_API_KEY
+set -a; source .env; set +a
+llm-eval run examples/support_tickets.yaml --model claude-haiku --label haiku-v1
+```
+
+Results go to `runs/evals.db` (change with `--db`).
+
+### Suite format
+
+```yaml
+name: support-tickets
+prompts:
+  - id: zero-shot
+    template: "Classify this ticket: {ticket}"
+models:
+  - {id: claude-haiku, provider: anthropic, model: claude-haiku-4-5, max_tokens: 10}
+  - {id: baseline, provider: mock, model: mock-keywords,
+     params: {match_var: ticket, rules: [{pattern: refund, response: billing}], default: bug}}
+pricing:
+  claude-haiku-4-5: {input_per_mtok: 1.0, output_per_mtok: 5.0}
+scorers:
+  - type: exact_match
+cases:
+  - {id: t01, vars: {ticket: "I was charged twice"}, expected: billing}
+```
+
+## Results
+
+Measured with the offline baselines (`llm-eval run ... --model <baseline>`, the same command CI runs). Claude results will be added once measured with an API key.
+
+| suite | model | cases | accuracy | mean score |
+|---|---|---:|---:|---:|
+| support-tickets (20 tickets, 5 labels) | keyword-baseline | 20 | 75% | 0.750 |
+| support-tickets | majority (always `bug`) | 20 | 20% | 0.200 |
+| invoice-email-extraction (10 emails, 5 fields) | regex-baseline | 10 | 50% | 0.807 |
+
+The regex baseline fails on the cases a model should handle: non-ISO dates, subtotal vs. total, and the sender address vs. the vendor name.
 
 ## License
 
