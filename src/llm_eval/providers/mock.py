@@ -2,14 +2,20 @@
 
 Answers are resolved in order: an explicit per-case response, then the first
 regex rule matching the rendered prompt, then ``default``.
+
+Optional knobs for exercising the runner: ``latency_ms`` sleeps before
+answering, and ``fail_times`` raises that many retryable errors per case
+before succeeding.
 """
 
 from __future__ import annotations
 
+import asyncio
 import re
+from collections import Counter
 from typing import Any
 
-from .base import Completion, CompletionRequest, estimate_tokens
+from .base import Completion, CompletionRequest, ProviderError, estimate_tokens
 
 
 class MockProvider:
@@ -21,6 +27,9 @@ class MockProvider:
             for rule in params.get("rules", [])
         ]
         self.default: str = str(params.get("default", ""))
+        self.latency_ms = float(params.get("latency_ms", 0))
+        self.fail_times = int(params.get("fail_times", 0))
+        self._failures: Counter[str | None] = Counter()
 
     def answer(self, request: CompletionRequest) -> str:
         if request.case_id is not None and request.case_id in self.responses:
@@ -31,6 +40,11 @@ class MockProvider:
         return self.default
 
     async def complete(self, request: CompletionRequest) -> Completion:
+        if self.latency_ms:
+            await asyncio.sleep(self.latency_ms / 1000)
+        if self._failures[request.case_id] < self.fail_times:
+            self._failures[request.case_id] += 1
+            raise ProviderError("mock transient failure", retryable=True)
         text = self.answer(request)
         prompt_text = (request.system or "") + request.prompt
         return Completion(
