@@ -81,3 +81,33 @@ def diff_rows(
                 }
             )
     return groups, cases
+
+
+def case_rows(
+    run: RunResult,
+    *,
+    prompt: str | None = None,
+    model: str | None = None,
+    failed_only: bool = False,
+) -> list[dict[str, Any]]:
+    """Flat per-case table for the drilldown, optionally filtered."""
+    rows = []
+    for r in run.results:
+        if (prompt and r.prompt_id != prompt) or (model and r.model_id != model):
+            continue
+        if failed_only and r.passed:
+            continue
+        rows.append(
+            {
+                "prompt": r.prompt_id,
+                "model": r.model_id,
+                "case": r.case_id,
+                "passed": r.passed,
+                "score": r.score,
+                "output": r.output,
+                "latency_ms": r.latency_ms,
+                "cost_usd": r.cost_usd,
+                "error": r.error,
+            }
+        )
+    return rows

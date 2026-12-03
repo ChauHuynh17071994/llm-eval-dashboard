@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from conftest import make_suite
 
-from llm_eval.dashboard.data import diff_rows, leaderboard
+from llm_eval.dashboard.data import case_rows, diff_rows, leaderboard
 from llm_eval.runner import run_suite
 from llm_eval.store import save_run
 
@@ -88,3 +88,25 @@ def test_app_compare_tab_shows_regressions(tmp_path, monkeypatch):
     assert "Run #1 → #2" in [s.value for s in at.subheader]
     regressed = next(m for m in at.metric if m.label == "Regressed cases")
     assert regressed.value == "2"
+
+
+def test_case_rows_filters():
+    run = asyncio.run(run_suite(make_suite()))
+    assert len(case_rows(run)) == 8
+    lazy_failed = case_rows(run, model="lazy", failed_only=True)
+    assert len(lazy_failed) == 4 and not any(r["passed"] for r in lazy_failed)
+    assert {r["prompt"] for r in case_rows(run, prompt="long")} == {"long"}
+
+
+def test_app_cases_tab_shows_prompt_and_output(tmp_path, monkeypatch):
+    testing = pytest.importorskip("streamlit.testing.v1")
+    db = tmp_path / "evals.db"
+    save_run(db, asyncio.run(run_suite(make_suite())))
+    monkeypatch.setenv("LLM_EVAL_DB", str(db))
+    at = testing.AppTest.from_file(str(APP)).run(timeout=30)
+    at.toggle[0].set_value(True).run(timeout=30)
+    assert not at.exception
+    assert "4 result(s)" in [c.value for c in at.caption]
+    code = [c.value for c in at.code]
+    assert any(v.startswith("Label:") or "Label:" in v for v in code)
+    assert "other" in code

@@ -9,7 +9,7 @@ import os
 
 import streamlit as st
 
-from llm_eval.dashboard.data import diff_rows, leaderboard
+from llm_eval.dashboard.data import case_rows, diff_rows, leaderboard
 from llm_eval.store import list_runs, load_run
 
 DB = os.environ.get("LLM_EVAL_DB", "runs/evals.db")
@@ -32,7 +32,7 @@ run_info = st.sidebar.selectbox(
 )
 run = load_run(DB, run_info.id)
 
-tab_board, tab_diff = st.tabs(["Leaderboard", "Compare runs"])
+tab_board, tab_diff, tab_cases = st.tabs(["Leaderboard", "Compare runs", "Cases"])
 
 with tab_board:
     st.subheader(f"Leaderboard · {suite} · run #{run_info.id}")
@@ -113,3 +113,40 @@ with tab_diff:
         )
         if cases:
             st.dataframe(cases, hide_index=True, use_container_width=True)
+
+with tab_cases:
+    f1, f2, f3 = st.columns(3)
+    prompt_filter = f1.selectbox("Prompt", ["all", *sorted({r.prompt_id for r in run.results})])
+    model_filter = f2.selectbox("Model", ["all", *sorted({r.model_id for r in run.results})])
+    failed_only = f3.toggle("Failed only")
+    rows = case_rows(
+        run,
+        prompt=None if prompt_filter == "all" else prompt_filter,
+        model=None if model_filter == "all" else model_filter,
+        failed_only=failed_only,
+    )
+    st.caption(f"{len(rows)} result(s)")
+    st.dataframe(rows, hide_index=True, use_container_width=True)
+    if rows:
+        labels = [f"{r['prompt']} / {r['model']} / {r['case']}" for r in rows]
+        choice = st.selectbox("Inspect", range(len(rows)), format_func=lambda i: labels[i])
+        picked = rows[choice]
+        detail = next(
+            r
+            for r in run.results
+            if (r.prompt_id, r.model_id, r.case_id)
+            == (picked["prompt"], picked["model"], picked["case"])
+        )
+        left, right = st.columns(2)
+        left.markdown("**Prompt sent**")
+        left.code(detail.rendered_prompt or "(not recorded)", language=None)
+        right.markdown("**Model output**")
+        right.code(detail.output or detail.error or "(empty)", language=None)
+        st.dataframe(
+            [
+                {"scorer": s.scorer, "value": s.value, "passed": s.passed, "detail": s.detail}
+                for s in detail.scores
+            ],
+            hide_index=True,
+            use_container_width=True,
+        )
