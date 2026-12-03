@@ -34,6 +34,8 @@ class CaseResult:
     """Weighted mean of scorer values."""
     passed: bool = False
     """True when the call succeeded and every scorer passed."""
+    rendered_prompt: str = ""
+    """System and user prompt as sent, for drilldown."""
 
 
 @dataclass
@@ -156,6 +158,7 @@ async def _run_one(
         ),
         latency_ms=call.latency_ms,
         attempts=call.attempts,
+        rendered_prompt=f"[system]\n{system}\n\n[user]\n{user}" if system else user,
     )
     if completion is None:
         return result

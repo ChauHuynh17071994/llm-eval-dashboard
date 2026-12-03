@@ -76,3 +76,11 @@ def test_percentile_interpolates():
     assert percentile([], 50) == 0.0
     assert percentile([10, 20, 30, 40], 50) == 25
     assert percentile([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 95) == pytest.approx(9.55)
+
+
+def test_rendered_prompt_includes_system_when_present():
+    suite = make_suite(
+        prompts=[{"id": "sys", "system": "You triage.", "template": "Label: {text}"}]
+    )
+    row = asyncio.run(run_suite(suite)).results[0]
+    assert row.rendered_prompt == "[system]\nYou triage.\n\n[user]\nLabel: I want a refund"

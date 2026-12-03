@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS results (
     attempts      INTEGER NOT NULL,
     score         REAL NOT NULL,
     passed        INTEGER NOT NULL,
+    rendered_prompt TEXT NOT NULL DEFAULT '',
     UNIQUE (run_id, prompt_id, model_id, case_id)
 );
 CREATE TABLE IF NOT EXISTS scores (
@@ -60,7 +61,16 @@ def connect(path: str | Path) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript(SCHEMA)
+    _migrate(conn)
     return conn
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Add columns introduced after a database was created."""
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(results)")}
+    if "rendered_prompt" not in columns:
+        conn.execute("ALTER TABLE results ADD COLUMN rendered_prompt TEXT NOT NULL DEFAULT ''")
+        conn.commit()
 
 
 def save_run(path: str | Path, run: RunResult, label: str | None = None) -> int:
@@ -72,8 +82,9 @@ def save_run(path: str | Path, run: RunResult, label: str | None = None) -> int:
         for r in run.results:
             result_id = conn.execute(
                 """INSERT INTO results (run_id, prompt_id, model_id, case_id, output, error,
-                       input_tokens, output_tokens, cost_usd, latency_ms, attempts, score, passed)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                       input_tokens, output_tokens, cost_usd, latency_ms, attempts, score, passed,
+                       rendered_prompt)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
                     run_id,
                     r.prompt_id,
@@ -88,6 +99,7 @@ def save_run(path: str | Path, run: RunResult, label: str | None = None) -> int:
                     r.attempts,
                     r.score,
                     int(r.passed),
+                    r.rendered_prompt,
                 ),
             ).lastrowid
             conn.executemany(
@@ -122,7 +134,7 @@ def load_run(path: str | Path, run_id: int) -> RunResult:
             raise KeyError(f"run {run_id} not found")
         rows = conn.execute(
             """SELECT id, prompt_id, model_id, case_id, output, error, input_tokens,
-                      output_tokens, cost_usd, latency_ms, attempts, score, passed
+                      output_tokens, cost_usd, latency_ms, attempts, score, passed, rendered_prompt
                FROM results WHERE run_id = ? ORDER BY id""",
             (run_id,),
         ).fetchall()
@@ -137,6 +149,12 @@ def load_run(path: str | Path, run_id: int) -> RunResult:
                 )
             ]
             results.append(
-                CaseResult(*row[1:11], scores=scores, score=row[11], passed=bool(row[12]))
+                CaseResult(
+                    *row[1:11],
+                    scores=scores,
+                    score=row[11],
+                    passed=bool(row[12]),
+                    rendered_prompt=row[13],
+                )
             )
     return RunResult(suite=info[0], started_at=info[1], results=results)

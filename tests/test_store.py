@@ -23,6 +23,7 @@ def test_round_trip_preserves_results_and_scores(tmp_path, run):
     ]
     assert loaded.results[0].scores == run.results[0].scores
     assert loaded.summary() == run.summary()
+    assert loaded.results[0].rendered_prompt == "Label: I want a refund"
 
 
 def test_list_and_latest_runs_filter_by_suite(tmp_path, run):
@@ -38,3 +39,16 @@ def test_list_and_latest_runs_filter_by_suite(tmp_path, run):
 def test_missing_run_raises(tmp_path):
     with pytest.raises(KeyError):
         load_run(tmp_path / "evals.db", 99)
+
+
+def test_old_database_without_rendered_prompt_is_migrated(tmp_path, run):
+    import sqlite3
+
+    from llm_eval.store import SCHEMA
+
+    db = tmp_path / "old.db"
+    conn = sqlite3.connect(db)
+    conn.executescript(SCHEMA.replace("    rendered_prompt TEXT NOT NULL DEFAULT '',\n", ""))
+    conn.close()
+    run_id = save_run(db, run)
+    assert load_run(db, run_id).results[1].rendered_prompt.startswith("Label:")
