@@ -47,6 +47,8 @@ class MockProvider:
         if request.case_id is not None and request.case_id in self.responses:
             return self.responses[request.case_id]
         text = str(request.variables.get(self.match_var, "")) if self.match_var else request.prompt
+        if self.extract:
+            return json.dumps({name: _extract(text, *spec) for name, spec in self.extract.items()})
         for pattern, response in self.rules:
             if pattern.search(text):
                 return response
