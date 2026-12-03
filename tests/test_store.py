@@ -1,7 +1,7 @@
 import asyncio
 
 import pytest
-from test_runner import make_suite
+from conftest import make_suite
 
 from llm_eval.runner import run_suite
 from llm_eval.store import latest_run_id, list_runs, load_run, save_run

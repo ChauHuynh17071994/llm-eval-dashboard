@@ -1,0 +1,50 @@
+import asyncio
+import json
+
+from conftest import make_suite
+
+from llm_eval.report import compare_runs, json_summary, markdown_comparison, markdown_summary
+from llm_eval.runner import run_suite
+
+
+def run(**overrides):
+    return asyncio.run(run_suite(make_suite(**overrides)))
+
+
+def test_markdown_summary_ranks_best_group_first():
+    lines = markdown_summary(run()).splitlines()
+    assert lines[0] == "## tickets"
+    assert lines[4].startswith("| long | good | 100% (2/2)") or lines[4].startswith(
+        "| short | good | 100% (2/2)"
+    )
+    assert lines[-1].endswith("| 0 |")
+    assert "n/a" in markdown_summary(run())  # unpriced model
+
+
+def test_json_summary_is_serialisable_and_complete():
+    data = json.loads(json_summary(run()))
+    assert data["suite"] == "tickets"
+    assert len(data["results"]) == 8
+    assert data["results"][0]["scores"][0]["scorer"] == "exact_match"
+
+
+def test_compare_detects_regressions_and_fixes():
+    base = run()
+    head = run(
+        models=[
+            {"id": "good", "provider": "mock", "model": "mock-good", "params": {"default": "bug"}},
+            {"id": "lazy", "provider": "mock", "model": "mock-lazy", "params": {"default": "bug"}},
+        ]
+    )
+    cmp = compare_runs(base, head)
+    assert ("short", "good", "c1") in cmp.regressed
+    assert ("short", "lazy", "c2") in cmp.fixed
+    good = next(g for g in cmp.groups if (g.prompt_id, g.model_id) == ("short", "good"))
+    assert good.delta == -0.5
+    assert "Regressed cases: 2, fixed cases: 2" in markdown_comparison(cmp)
+
+
+def test_compare_ignores_groups_missing_from_base():
+    base = run(models=[{"id": "lazy", "provider": "mock", "model": "m", "params": {}}])
+    cmp = compare_runs(base, run())
+    assert {g.model_id for g in cmp.groups} == {"lazy"}
