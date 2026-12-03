@@ -20,7 +20,7 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
 
 ## v0.2 — dashboard and CI gate
 - [x] Streamlit dashboard: leaderboard (accuracy, cost, p50/p95 latency)
-- [ ] Run-to-run diff view: which cases regressed
+- [x] Run-to-run diff view: which cases regressed
 - [ ] Per-case drilldown with prompt and output
 - [x] CI gate: fail when accuracy drops vs baseline run
 - [ ] GitHub Action example that posts a Markdown summary

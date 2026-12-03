@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from ..report import compare_runs
 from ..runner import RunResult
 
 
@@ -45,3 +46,38 @@ def _dominates(a: dict[str, Any], b: dict[str, Any]) -> bool:
     better_or_equal = a["accuracy"] >= b["accuracy"] and a["cost_usd"] <= b["cost_usd"]
     strictly = a["accuracy"] > b["accuracy"] or a["cost_usd"] < b["cost_usd"]
     return better_or_equal and strictly
+
+
+def diff_rows(
+    base: RunResult, head: RunResult
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Per-group accuracy deltas and the cases whose pass/fail flipped, regressions first."""
+    cmp = compare_runs(base, head)
+    groups = [
+        {
+            "prompt": g.prompt_id,
+            "model": g.model_id,
+            "base_accuracy": g.base_accuracy,
+            "head_accuracy": g.head_accuracy,
+            "delta": g.delta,
+        }
+        for g in sorted(cmp.groups, key=lambda g: g.delta)
+    ]
+    base_by_key = {(r.prompt_id, r.model_id, r.case_id): r for r in base.results}
+    head_by_key = {(r.prompt_id, r.model_id, r.case_id): r for r in head.results}
+    cases = []
+    for status, keys in (("regressed", cmp.regressed), ("fixed", cmp.fixed)):
+        for key in keys:
+            b, h = base_by_key[key], head_by_key[key]
+            cases.append(
+                {
+                    "status": status,
+                    "prompt": key[0],
+                    "model": key[1],
+                    "case": key[2],
+                    "base_output": b.output,
+                    "head_output": h.output,
+                    "head_detail": "; ".join(s.detail for s in h.scores if s.detail),
+                }
+            )
+    return groups, cases

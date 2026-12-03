@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from conftest import make_suite
 
-from llm_eval.dashboard.data import leaderboard
+from llm_eval.dashboard.data import diff_rows, leaderboard
 from llm_eval.runner import run_suite
 from llm_eval.store import save_run
 
@@ -51,3 +51,40 @@ def test_app_shows_hint_on_empty_db(tmp_path, monkeypatch):
     monkeypatch.setenv("LLM_EVAL_DB", str(tmp_path / "empty.db"))
     at = testing.AppTest.from_file(str(APP)).run(timeout=30)
     assert "No runs" in at.info[0].value
+
+
+def lazy_everywhere():
+    return make_suite(
+        models=[
+            {"id": "good", "provider": "mock", "model": "mock-good", "params": {"default": "bug"}},
+            {"id": "lazy", "provider": "mock", "model": "mock-lazy", "params": {"default": "bug"}},
+        ]
+    )
+
+
+def test_diff_rows_list_flipped_cases_with_outputs():
+    base = asyncio.run(run_suite(make_suite()))
+    head = asyncio.run(run_suite(lazy_everywhere()))
+    groups, cases = diff_rows(base, head)
+    assert groups[0]["delta"] == -0.5
+    regressed = [c for c in cases if c["status"] == "regressed"]
+    assert {(c["prompt"], c["model"], c["case"]) for c in regressed} == {
+        ("short", "good", "c1"),
+        ("long", "good", "c1"),
+    }
+    assert regressed[0]["base_output"] == "billing" and regressed[0]["head_output"] == "bug"
+    assert "expected one of" in regressed[0]["head_detail"]
+    assert cases[-1]["status"] == "fixed"
+
+
+def test_app_compare_tab_shows_regressions(tmp_path, monkeypatch):
+    testing = pytest.importorskip("streamlit.testing.v1")
+    db = tmp_path / "evals.db"
+    save_run(db, asyncio.run(run_suite(make_suite())))
+    save_run(db, asyncio.run(run_suite(lazy_everywhere())))
+    monkeypatch.setenv("LLM_EVAL_DB", str(db))
+    at = testing.AppTest.from_file(str(APP)).run(timeout=30)
+    assert not at.exception
+    assert "Run #1 → #2" in [s.value for s in at.subheader]
+    regressed = next(m for m in at.metric if m.label == "Regressed cases")
+    assert regressed.value == "2"
