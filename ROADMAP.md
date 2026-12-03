@@ -16,7 +16,7 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
 - [x] CLI: run / compare / report
 - [x] Unit tests for scorers, cost, runner (mock provider)
 - [x] Example suite: support-ticket classification
-- [ ] Example suite: structured extraction
+- [x] Example suite: structured extraction
 
 ## v0.2 — dashboard and CI gate
 - [ ] Streamlit dashboard: leaderboard (accuracy, cost, p50/p95 latency)
