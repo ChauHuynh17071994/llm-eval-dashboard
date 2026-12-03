@@ -78,6 +78,8 @@ class Suite(_Strict):
     cases: list[Case] = Field(min_length=1)
     scorers: list[ScorerSpec] = Field(default_factory=list)
     pricing: dict[str, Price] = Field(default_factory=dict)
+    judge: ModelSpec | None = None
+    """Model used by the ``llm_judge`` scorer. Without it, judge scores are skipped."""
     concurrency: int = Field(default=4, gt=0)
 
     @field_validator("prompts", "models", "cases")
