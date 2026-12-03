@@ -15,7 +15,8 @@ Changing a prompt or switching to a cheaper model is a guess unless you measure 
 - **Scorers**: `exact_match`, `contains`, `regex`, `json_schema`, `json_fields` (field-level accuracy), and `llm_judge` (rubric, 1–5 verdict, needs a real judge model). Weighted per case.
 - **Runner**: async matrix with a concurrency limit, retries with exponential backoff on 429/5xx, per-call latency and token usage.
 - **Cost**: USD per call from the price table; unpriced models show `n/a`, never `$0`.
-- **Store + CLI**: SQLite history; `llm-eval run | report | compare` with Markdown or JSON output.
+- **Store + CLI**: SQLite history; `llm-eval run | report | compare | gate` with Markdown or JSON output.
+- **CI gate**: `llm-eval gate baseline.json --max-drop 0.05` exits 1 when any prompt/model group loses more accuracy than allowed, and lists the regressed cases.
 
 ## Architecture
 
@@ -31,6 +32,7 @@ flowchart LR
     S --> DB[(SQLite runs.db)]
     K --> DB
     DB --> CLI[llm-eval report / compare]
+    DB --> G[llm-eval gate vs baselines/*.json]
 ```
 
 ## Quickstart
@@ -52,6 +54,31 @@ llm-eval run examples/support_tickets.yaml --model claude-haiku --label haiku-v1
 ```
 
 Results go to `runs/evals.db` (change with `--db`).
+
+### Gating CI on quality
+
+Commit a baseline run as JSON, then fail the build when a change makes it worse:
+
+```bash
+llm-eval report --suite support-tickets --format json --out baselines/support_tickets.json
+# later, in CI, after `llm-eval run ...`
+llm-eval gate baselines/support_tickets.json --max-drop 0.05
+```
+
+```
+## Eval gate: cli-demo
+
+FAIL: 1 group(s) dropped more than 0% accuracy
+
+| prompt | model | base | head | delta |
+|---|---|---:|---:|---:|
+| p1 | rules | 100% | 50% | -50% |
+
+Regressed cases: 1, fixed cases: 0
+- regressed: p1 / rules / c1
+```
+
+This repo's own CI runs the offline example suites and gates them against [`baselines/`](baselines/).
 
 ### Suite format
 
