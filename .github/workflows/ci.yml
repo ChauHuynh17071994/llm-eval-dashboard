@@ -46,9 +46,15 @@ jobs:
         run: >
           llm-eval run examples/extraction.yaml --model regex-baseline
           --label "${{ github.sha }}" --out reports/extraction.md
+      - name: Gate against committed baselines
+        run: |
+          llm-eval gate baselines/support_tickets.json --out reports/gate_support_tickets.md
+          llm-eval gate baselines/extraction.json --out reports/gate_extraction.md
       - name: Job summary
+        if: always()
         run: cat reports/*.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: offline-eval-reports
           path: |

@@ -1,0 +1,1816 @@
+{
+  "suite": "support-tickets",
+  "started_at": "2026-12-03T12:34:09+00:00",
+  "summary": [
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "cases": 20,
+      "passed": 15,
+      "accuracy": 0.75,
+      "mean_score": 0.75,
+      "cost_usd": 0.0,
+      "p50_latency_ms": 0.006877999965126946,
+      "p95_latency_ms": 0.014988900022672171,
+      "errors": 0
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "cases": 20,
+      "passed": 4,
+      "accuracy": 0.2,
+      "mean_score": 0.2,
+      "cost_usd": 0.0,
+      "p50_latency_ms": 0.0011564999908841855,
+      "p95_latency_ms": 0.0014400000225123222,
+      "errors": 0
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "cases": 20,
+      "passed": 15,
+      "accuracy": 0.75,
+      "mean_score": 0.75,
+      "cost_usd": 0.0,
+      "p50_latency_ms": 0.006703000053676078,
+      "p95_latency_ms": 0.013654999986556506,
+      "errors": 0
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "cases": 20,
+      "passed": 4,
+      "accuracy": 0.2,
+      "mean_score": 0.2,
+      "cost_usd": 0.0,
+      "p50_latency_ms": 0.001283000017338054,
+      "p95_latency_ms": 0.0014772499639548187,
+      "errors": 0
+    }
+  ],
+  "results": [
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t01",
+      "output": "billing",
+      "error": null,
+      "input_tokens": 47,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.014755000051991374,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t02",
+      "output": "billing",
+      "error": null,
+      "input_tokens": 50,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.006521000045722758,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t03",
+      "output": "billing",
+      "error": null,
+      "input_tokens": 48,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.004274999923836731,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t04",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 51,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.01692500006811315,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['billing']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t05",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 48,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.01157900010184676,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t06",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 50,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.014887000020280539,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t07",
+      "output": "billing",
+      "error": null,
+      "input_tokens": 51,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.004127000011067139,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['bug']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t08",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 46,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.010781000014503661,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t09",
+      "output": "account",
+      "error": null,
+      "input_tokens": 49,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.004708999995273189,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t10",
+      "output": "account",
+      "error": null,
+      "input_tokens": 46,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.004180000019005092,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t11",
+      "output": "account",
+      "error": null,
+      "input_tokens": 48,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.004569999987324991,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t12",
+      "output": "account",
+      "error": null,
+      "input_tokens": 48,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.005033999968873104,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t13",
+      "output": "shipping",
+      "error": null,
+      "input_tokens": 47,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.005697000005966402,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t14",
+      "output": "shipping",
+      "error": null,
+      "input_tokens": 50,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.006815000006099581,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t15",
+      "output": "shipping",
+      "error": null,
+      "input_tokens": 48,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.006940999924154312,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t16",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 49,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.012896000043838285,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t17",
+      "output": "feature_request",
+      "error": null,
+      "input_tokens": 49,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "latency_ms": 0.009109999950851488,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t18",
+      "output": "feature_request",
+      "error": null,
+      "input_tokens": 45,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "latency_ms": 0.006482999992840632,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t19",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 49,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.012091000030522991,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "keyword-baseline",
+      "case_id": "t20",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 48,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.011711999945873686,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t01",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 47,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0013549999948736513,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['billing']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t02",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 50,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0011619999895629007,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['billing']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t03",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 48,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0011760000688809669,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['billing']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t04",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 51,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0009550000186209218,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['billing']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t05",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 48,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0013330000001587905,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t06",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 50,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.000993999947240809,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t07",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 51,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0014380000266100978,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t08",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 46,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0013879999869459425,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t09",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 49,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0012489999789977446,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['account']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t10",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 46,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0010200000133409048,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['account']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t11",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 48,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0011509999922054703,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['account']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t12",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 48,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0012880000213044696,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['account']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t13",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 47,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.001042999997480365,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t14",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 50,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.000982000074145617,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t15",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 48,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0010670000847312622,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t16",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 49,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0009510000609225244,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t17",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 49,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0011639999684120994,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t18",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 45,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0010169999313802691,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t19",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 49,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0014779999446545844,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "zero-shot",
+      "model_id": "majority",
+      "case_id": "t20",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 48,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0009990000080506434,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t01",
+      "output": "billing",
+      "error": null,
+      "input_tokens": 113,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.004379999950288038,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t02",
+      "output": "billing",
+      "error": null,
+      "input_tokens": 116,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.002922000021499116,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t03",
+      "output": "billing",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.003048000053240685,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t04",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 117,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.01530800000182353,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['billing']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t05",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.01063499996689643,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t06",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 116,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.013567999985752976,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t07",
+      "output": "billing",
+      "error": null,
+      "input_tokens": 117,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.004242000045451277,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['bug']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t08",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 112,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.010250000059386366,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t09",
+      "output": "account",
+      "error": null,
+      "input_tokens": 115,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.004588000024341454,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t10",
+      "output": "account",
+      "error": null,
+      "input_tokens": 112,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.004134999926463934,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t11",
+      "output": "account",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.004589000013766054,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t12",
+      "output": "account",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.004666000108954904,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t13",
+      "output": "shipping",
+      "error": null,
+      "input_tokens": 113,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0056610000456203124,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t14",
+      "output": "shipping",
+      "error": null,
+      "input_tokens": 116,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.006670000061603787,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t15",
+      "output": "shipping",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 2,
+      "cost_usd": 0.0,
+      "latency_ms": 0.006736000045748369,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t16",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 115,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.01279199989312474,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t17",
+      "output": "feature_request",
+      "error": null,
+      "input_tokens": 115,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "latency_ms": 0.00874199997724645,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t18",
+      "output": "feature_request",
+      "error": null,
+      "input_tokens": 111,
+      "output_tokens": 4,
+      "cost_usd": 0.0,
+      "latency_ms": 0.007051000011415454,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t19",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 115,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.012206999940644891,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "keyword-baseline",
+      "case_id": "t20",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.011948999940614158,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t01",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 113,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0015009999287940445,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['billing']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t02",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 116,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0013700000636163168,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['billing']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t03",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.001420000103280472,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['billing']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t04",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 117,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.00113999999484804,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['billing']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t05",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0010040000688604778,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t06",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 116,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.001351000037175254,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t07",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 117,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0013889999763705418,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t08",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 112,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0013460000900522573,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t09",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 115,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0012760000345224398,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['account']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t10",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 112,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0014759999658053857,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['account']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t11",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0011670000503727351,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['account']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t12",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.001079000071513292,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['account']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t13",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 113,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0009819999604587792,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t14",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 116,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0012460000107239466,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t15",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0009979999049392063,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t16",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 115,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0010779999684018549,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t17",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 115,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.001291999979002867,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t18",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 111,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0012900000001536682,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t19",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 115,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0014529999816659256,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t20",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.001002000090011279,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false
+    }
+  ]
+}

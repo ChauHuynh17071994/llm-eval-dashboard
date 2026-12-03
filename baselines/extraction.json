@@ -1,0 +1,592 @@
+{
+  "suite": "invoice-email-extraction",
+  "started_at": "2026-12-03T12:34:10+00:00",
+  "summary": [
+    {
+      "prompt_id": "plain",
+      "model_id": "regex-baseline",
+      "cases": 10,
+      "passed": 5,
+      "accuracy": 0.5,
+      "mean_score": 0.8066666666666666,
+      "cost_usd": 0.0,
+      "p50_latency_ms": 0.018878000048516697,
+      "p95_latency_ms": 0.04302840001173538,
+      "errors": 0
+    },
+    {
+      "prompt_id": "schema-and-rules",
+      "model_id": "regex-baseline",
+      "cases": 10,
+      "passed": 5,
+      "accuracy": 0.5,
+      "mean_score": 0.8066666666666666,
+      "cost_usd": 0.0,
+      "p50_latency_ms": 0.015839000013784243,
+      "p95_latency_ms": 0.03186604998290933,
+      "errors": 0
+    }
+  ],
+  "results": [
+    {
+      "prompt_id": "plain",
+      "model_id": "regex-baseline",
+      "case_id": "e01",
+      "output": "{\"vendor\": \"Nordic Parts Oy\", \"invoice_number\": \"NP-20431\", \"total\": 1240.5, \"currency\": \"EUR\", \"due_date\": \"2026-12-15\"}",
+      "error": null,
+      "input_tokens": 61,
+      "output_tokens": 31,
+      "cost_usd": 0.0,
+      "latency_ms": 0.056253000025208166,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "plain",
+      "model_id": "regex-baseline",
+      "case_id": "e02",
+      "output": "{\"vendor\": \"Baltic Freight AB\", \"invoice_number\": \"BF-7781\", \"total\": 18400.0, \"currency\": \"SEK\", \"due_date\": \"2026-11-30\"}",
+      "error": null,
+      "input_tokens": 59,
+      "output_tokens": 31,
+      "cost_usd": 0.0,
+      "latency_ms": 0.02686499999526859,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "plain",
+      "model_id": "regex-baseline",
+      "case_id": "e03",
+      "output": "{\"vendor\": \"Lakeside Software Ltd\", \"invoice_number\": \"LS-0099\", \"total\": 499.0, \"currency\": \"USD\", \"due_date\": \"2027-01-05\"}",
+      "error": null,
+      "input_tokens": 56,
+      "output_tokens": 32,
+      "cost_usd": 0.0,
+      "latency_ms": 0.019849000068461464,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "plain",
+      "model_id": "regex-baseline",
+      "case_id": "e04",
+      "output": "{\"vendor\": \"Aurora Office Supplies\", \"invoice_number\": \"INV-55012\", \"total\": 86.8, \"currency\": \"EUR\", \"due_date\": null}",
+      "error": null,
+      "input_tokens": 65,
+      "output_tokens": 30,
+      "cost_usd": 0.0,
+      "latency_ms": 0.02084999994167447,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 0.0,
+          "passed": false,
+          "detail": "due_date: None is not of type 'string'"
+        },
+        {
+          "scorer": "json_fields",
+          "value": 0.8,
+          "passed": false,
+          "detail": "wrong fields: ['due_date']"
+        }
+      ],
+      "score": 0.5333333333333333,
+      "passed": false
+    },
+    {
+      "prompt_id": "plain",
+      "model_id": "regex-baseline",
+      "case_id": "e05",
+      "output": "{\"vendor\": \"billing@kesko-demo.example\", \"invoice_number\": \"PSW-3310\", \"total\": 12550.0, \"currency\": \"EUR\", \"due_date\": \"2026-12-31\"}",
+      "error": null,
+      "input_tokens": 74,
+      "output_tokens": 34,
+      "cost_usd": 0.0,
+      "latency_ms": 0.025442000037401158,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 0.8,
+          "passed": false,
+          "detail": "wrong fields: ['vendor']"
+        }
+      ],
+      "score": 0.8666666666666667,
+      "passed": false
+    },
+    {
+      "prompt_id": "plain",
+      "model_id": "regex-baseline",
+      "case_id": "e06",
+      "output": "{\"vendor\": \"Greenfield Catering\", \"invoice_number\": \"GC-118\", \"total\": 642.0, \"currency\": \"EUR\", \"due_date\": \"2026-12-20\"}",
+      "error": null,
+      "input_tokens": 59,
+      "output_tokens": 31,
+      "cost_usd": 0.0,
+      "latency_ms": 0.01790700002857193,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "plain",
+      "model_id": "regex-baseline",
+      "case_id": "e07",
+      "output": "{\"vendor\": \"Westbay Logistics Inc\", \"invoice_number\": \"WL-2026-044\", \"total\": 3.21, \"currency\": \"USD\", \"due_date\": null}",
+      "error": null,
+      "input_tokens": 64,
+      "output_tokens": 30,
+      "cost_usd": 0.0,
+      "latency_ms": 0.01779399997303699,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 0.0,
+          "passed": false,
+          "detail": "due_date: None is not of type 'string'"
+        },
+        {
+          "scorer": "json_fields",
+          "value": 0.6,
+          "passed": false,
+          "detail": "wrong fields: ['total', 'due_date']"
+        }
+      ],
+      "score": 0.39999999999999997,
+      "passed": false
+    },
+    {
+      "prompt_id": "plain",
+      "model_id": "regex-baseline",
+      "case_id": "e08",
+      "output": "{\"vendor\": \"Tammi Consulting\", \"invoice_number\": \"TC-501\", \"total\": 7920.0, \"currency\": \"EUR\", \"due_date\": \"2027-01-10\"}",
+      "error": null,
+      "input_tokens": 69,
+      "output_tokens": 30,
+      "cost_usd": 0.0,
+      "latency_ms": 0.016452000068056805,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "plain",
+      "model_id": "regex-baseline",
+      "case_id": "e09",
+      "output": "{\"vendor\": \"Fjord Packaging AS\", \"invoice_number\": \"FP-9002\", \"total\": 2000.0, \"currency\": \"EUR\", \"due_date\": \"2026-12-18\"}",
+      "error": null,
+      "input_tokens": 65,
+      "output_tokens": 31,
+      "cost_usd": 0.0,
+      "latency_ms": 0.01561500005209382,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 0.8,
+          "passed": false,
+          "detail": "wrong fields: ['total']"
+        }
+      ],
+      "score": 0.8666666666666667,
+      "passed": false
+    },
+    {
+      "prompt_id": "plain",
+      "model_id": "regex-baseline",
+      "case_id": "e10",
+      "output": "{\"vendor\": \"Sunrise Cleaning Services\", \"invoice_number\": \"SCS-77\", \"total\": 1.15, \"currency\": \"EUR\", \"due_date\": null}",
+      "error": null,
+      "input_tokens": 60,
+      "output_tokens": 30,
+      "cost_usd": 0.0,
+      "latency_ms": 0.015280000070561073,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 0.0,
+          "passed": false,
+          "detail": "due_date: None is not of type 'string'"
+        },
+        {
+          "scorer": "json_fields",
+          "value": 0.6,
+          "passed": false,
+          "detail": "wrong fields: ['total', 'due_date']"
+        }
+      ],
+      "score": 0.39999999999999997,
+      "passed": false
+    },
+    {
+      "prompt_id": "schema-and-rules",
+      "model_id": "regex-baseline",
+      "case_id": "e01",
+      "output": "{\"vendor\": \"Nordic Parts Oy\", \"invoice_number\": \"NP-20431\", \"total\": 1240.5, \"currency\": \"EUR\", \"due_date\": \"2026-12-15\"}",
+      "error": null,
+      "input_tokens": 124,
+      "output_tokens": 31,
+      "cost_usd": 0.0,
+      "latency_ms": 0.01713399990421749,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "schema-and-rules",
+      "model_id": "regex-baseline",
+      "case_id": "e02",
+      "output": "{\"vendor\": \"Baltic Freight AB\", \"invoice_number\": \"BF-7781\", \"total\": 18400.0, \"currency\": \"SEK\", \"due_date\": \"2026-11-30\"}",
+      "error": null,
+      "input_tokens": 121,
+      "output_tokens": 31,
+      "cost_usd": 0.0,
+      "latency_ms": 0.016294000033667544,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "schema-and-rules",
+      "model_id": "regex-baseline",
+      "case_id": "e03",
+      "output": "{\"vendor\": \"Lakeside Software Ltd\", \"invoice_number\": \"LS-0099\", \"total\": 499.0, \"currency\": \"USD\", \"due_date\": \"2027-01-05\"}",
+      "error": null,
+      "input_tokens": 119,
+      "output_tokens": 32,
+      "cost_usd": 0.0,
+      "latency_ms": 0.015201999985947623,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "schema-and-rules",
+      "model_id": "regex-baseline",
+      "case_id": "e04",
+      "output": "{\"vendor\": \"Aurora Office Supplies\", \"invoice_number\": \"INV-55012\", \"total\": 86.8, \"currency\": \"EUR\", \"due_date\": null}",
+      "error": null,
+      "input_tokens": 127,
+      "output_tokens": 30,
+      "cost_usd": 0.0,
+      "latency_ms": 0.016632999972898688,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 0.0,
+          "passed": false,
+          "detail": "due_date: None is not of type 'string'"
+        },
+        {
+          "scorer": "json_fields",
+          "value": 0.8,
+          "passed": false,
+          "detail": "wrong fields: ['due_date']"
+        }
+      ],
+      "score": 0.5333333333333333,
+      "passed": false
+    },
+    {
+      "prompt_id": "schema-and-rules",
+      "model_id": "regex-baseline",
+      "case_id": "e05",
+      "output": "{\"vendor\": \"billing@kesko-demo.example\", \"invoice_number\": \"PSW-3310\", \"total\": 12550.0, \"currency\": \"EUR\", \"due_date\": \"2026-12-31\"}",
+      "error": null,
+      "input_tokens": 137,
+      "output_tokens": 34,
+      "cost_usd": 0.0,
+      "latency_ms": 0.01896799994938192,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 0.8,
+          "passed": false,
+          "detail": "wrong fields: ['vendor']"
+        }
+      ],
+      "score": 0.8666666666666667,
+      "passed": false
+    },
+    {
+      "prompt_id": "schema-and-rules",
+      "model_id": "regex-baseline",
+      "case_id": "e06",
+      "output": "{\"vendor\": \"Greenfield Catering\", \"invoice_number\": \"GC-118\", \"total\": 642.0, \"currency\": \"EUR\", \"due_date\": \"2026-12-20\"}",
+      "error": null,
+      "input_tokens": 122,
+      "output_tokens": 31,
+      "cost_usd": 0.0,
+      "latency_ms": 0.014922000104888866,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "schema-and-rules",
+      "model_id": "regex-baseline",
+      "case_id": "e07",
+      "output": "{\"vendor\": \"Westbay Logistics Inc\", \"invoice_number\": \"WL-2026-044\", \"total\": 3.21, \"currency\": \"USD\", \"due_date\": null}",
+      "error": null,
+      "input_tokens": 127,
+      "output_tokens": 30,
+      "cost_usd": 0.0,
+      "latency_ms": 0.042419000010340824,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 0.0,
+          "passed": false,
+          "detail": "due_date: None is not of type 'string'"
+        },
+        {
+          "scorer": "json_fields",
+          "value": 0.6,
+          "passed": false,
+          "detail": "wrong fields: ['total', 'due_date']"
+        }
+      ],
+      "score": 0.39999999999999997,
+      "passed": false
+    },
+    {
+      "prompt_id": "schema-and-rules",
+      "model_id": "regex-baseline",
+      "case_id": "e08",
+      "output": "{\"vendor\": \"Tammi Consulting\", \"invoice_number\": \"TC-501\", \"total\": 7920.0, \"currency\": \"EUR\", \"due_date\": \"2027-01-10\"}",
+      "error": null,
+      "input_tokens": 132,
+      "output_tokens": 30,
+      "cost_usd": 0.0,
+      "latency_ms": 0.015383999993900943,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "prompt_id": "schema-and-rules",
+      "model_id": "regex-baseline",
+      "case_id": "e09",
+      "output": "{\"vendor\": \"Fjord Packaging AS\", \"invoice_number\": \"FP-9002\", \"total\": 2000.0, \"currency\": \"EUR\", \"due_date\": \"2026-12-18\"}",
+      "error": null,
+      "input_tokens": 128,
+      "output_tokens": 31,
+      "cost_usd": 0.0,
+      "latency_ms": 0.015228000052047719,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "scorer": "json_fields",
+          "value": 0.8,
+          "passed": false,
+          "detail": "wrong fields: ['total']"
+        }
+      ],
+      "score": 0.8666666666666667,
+      "passed": false
+    },
+    {
+      "prompt_id": "schema-and-rules",
+      "model_id": "regex-baseline",
+      "case_id": "e10",
+      "output": "{\"vendor\": \"Sunrise Cleaning Services\", \"invoice_number\": \"SCS-77\", \"total\": 1.15, \"currency\": \"EUR\", \"due_date\": null}",
+      "error": null,
+      "input_tokens": 123,
+      "output_tokens": 30,
+      "cost_usd": 0.0,
+      "latency_ms": 0.01478499996210303,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "json_schema",
+          "value": 0.0,
+          "passed": false,
+          "detail": "due_date: None is not of type 'string'"
+        },
+        {
+          "scorer": "json_fields",
+          "value": 0.6,
+          "passed": false,
+          "detail": "wrong fields: ['total', 'due_date']"
+        }
+      ],
+      "score": 0.39999999999999997,
+      "passed": false
+    }
+  ]
+}
