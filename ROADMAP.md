@@ -11,7 +11,7 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
 - [x] Latency measurement and retries
 - [x] Scorers: exact match, contains, regex, JSON-schema valid
 - [x] Scorer: LLM-as-judge with rubric (optional, real provider only)
-- [ ] Runner: matrix of prompts × models × cases, concurrency limit
+- [x] Runner: matrix of prompts × models × cases, concurrency limit
 - [ ] Results store in SQLite (runs, cases, scores, cost, latency)
 - [ ] CLI: run / compare / report
 - [ ] Unit tests for scorers, cost, runner (mock provider)
