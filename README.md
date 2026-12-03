@@ -93,7 +93,7 @@ Regressed cases: 1, fixed cases: 0
 - regressed: p1 / rules / c1
 ```
 
-This repo's own CI runs the offline example suites and gates them against [`baselines/`](baselines/).
+This repo's own CI runs the offline example suites and gates them against [`baselines/`](baselines/). For your own repository, [`examples/github/llm-eval.yml`](examples/github/llm-eval.yml) runs a suite on each pull request, gates it and posts the Markdown report as a PR comment.
 
 ### Suite format
 

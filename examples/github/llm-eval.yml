@@ -1,0 +1,49 @@
+# Example workflow for your own repository: run a suite on every pull request,
+# gate it against a committed baseline and post the Markdown report as a PR comment.
+# Copy to .github/workflows/llm-eval.yml and adjust the suite, models and baseline.
+name: LLM eval
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install llm-eval-dashboard
+        run: pip install "llm-eval-dashboard[anthropic] @ git+https://github.com/ChauHuynh17071994/llm-eval-dashboard"
+      - name: Run suite
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: >
+          llm-eval run evals/support_tickets.yaml --model claude-haiku
+          --label "${{ github.event.pull_request.head.sha }}" --out reports/run.md
+      - name: Gate against baseline
+        id: gate
+        continue-on-error: true
+        run: llm-eval gate evals/baselines/support_tickets.json --max-drop 0.05 --out reports/gate.md
+      - name: Job summary
+        run: cat reports/gate.md reports/run.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment on the pull request
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('reports/gate.md', 'utf8') + '\n' + fs.readFileSync('reports/run.md', 'utf8');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
+      - name: Fail if the gate failed
+        if: steps.gate.outcome == 'failure'
+        run: exit 1

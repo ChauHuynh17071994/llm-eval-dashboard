@@ -23,7 +23,7 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
 - [x] Run-to-run diff view: which cases regressed
 - [x] Per-case drilldown with prompt and output
 - [x] CI gate: fail when accuracy drops vs baseline run
-- [ ] GitHub Action example that posts a Markdown summary
+- [x] GitHub Action example that posts a Markdown summary
 - [x] CI: lint + tests
 - [x] README with screenshots and architecture
 

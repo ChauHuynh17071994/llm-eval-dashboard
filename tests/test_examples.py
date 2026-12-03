@@ -38,3 +38,20 @@ def test_unknown_model_filter_is_rejected(tmp_path, capsys):
     )
     assert rc == 2
     assert "gpt-9" in capsys.readouterr().err
+
+
+def test_github_action_example_uses_real_cli_commands():
+    import shlex
+
+    import yaml
+
+    from llm_eval.cli import build_parser
+
+    workflow = yaml.safe_load((EXAMPLES[0].parent / "github" / "llm-eval.yml").read_text())
+    steps = workflow["jobs"]["eval"]["steps"]
+    commands = [s["run"] for s in steps if "run" in s and s["run"].startswith("llm-eval")]
+    assert len(commands) == 2
+    parser = build_parser()
+    for command in commands:
+        args = parser.parse_args(shlex.split(command)[1:])  # raises SystemExit on unknown flags
+        assert args.command in {"run", "gate"}
