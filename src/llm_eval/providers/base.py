@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
-from typing import Protocol
+from dataclasses import dataclass, field
+from typing import Any, Protocol
 
 
 @dataclass(frozen=True)
@@ -15,6 +15,8 @@ class CompletionRequest:
     max_tokens: int = 512
     temperature: float = 0.0
     case_id: str | None = None
+    variables: dict[str, Any] = field(default_factory=dict, compare=False)
+    """The case vars, so offline providers can match on them instead of the full prompt."""
 
 
 @dataclass(frozen=True)

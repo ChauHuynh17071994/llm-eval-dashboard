@@ -134,6 +134,7 @@ async def _run_one(
         max_tokens=model.max_tokens,
         temperature=model.temperature,
         case_id=case.id,
+        variables=case.vars,
     )
     async with semaphore:
         call = await call_with_retries(provider, request, **retry_options)

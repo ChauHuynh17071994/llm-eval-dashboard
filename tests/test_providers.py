@@ -94,3 +94,17 @@ def test_anthropic_marks_transient_errors_retryable(status, retryable):
     with pytest.raises(ProviderError) as info:
         run(provider.complete(CompletionRequest("claude-x", "hi")))
     assert info.value.retryable is retryable
+
+
+def test_mock_match_var_ignores_template_text():
+    provider = MockProvider(
+        {
+            "match_var": "ticket",
+            "rules": [{"pattern": "billing", "response": "billing"}],
+            "default": "bug",
+        }
+    )
+    request = CompletionRequest(
+        "m", "Labels: billing, bug. Ticket: it broke", variables={"ticket": "it broke"}
+    )
+    assert run(provider.complete(request)).text == "bug"

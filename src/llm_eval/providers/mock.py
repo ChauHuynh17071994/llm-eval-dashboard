@@ -3,6 +3,9 @@
 Answers are resolved in order: an explicit per-case response, then the first
 regex rule matching the rendered prompt, then ``default``.
 
+Rules search the rendered prompt, or only the case variable named by
+``match_var`` so template text (e.g. a list of labels) cannot trigger them.
+
 Optional knobs for exercising the runner: ``latency_ms`` sleeps before
 answering, and ``fail_times`` raises that many retryable errors per case
 before succeeding.
@@ -27,6 +30,7 @@ class MockProvider:
             for rule in params.get("rules", [])
         ]
         self.default: str = str(params.get("default", ""))
+        self.match_var: str | None = params.get("match_var")
         self.latency_ms = float(params.get("latency_ms", 0))
         self.fail_times = int(params.get("fail_times", 0))
         self._failures: Counter[str | None] = Counter()
@@ -34,8 +38,9 @@ class MockProvider:
     def answer(self, request: CompletionRequest) -> str:
         if request.case_id is not None and request.case_id in self.responses:
             return self.responses[request.case_id]
+        text = str(request.variables.get(self.match_var, "")) if self.match_var else request.prompt
         for pattern, response in self.rules:
-            if pattern.search(request.prompt):
+            if pattern.search(text):
                 return response
         return self.default
 
