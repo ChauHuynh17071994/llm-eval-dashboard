@@ -29,5 +29,12 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
 
 ## v0.3
 - [ ] Prompt versioning with content hashes
+  - [ ] Stable content hash per prompt (system + template)
+  - [ ] Store the prompt hash with every result (SQLite migration, JSON baselines)
+  - [ ] Flag prompts whose content changed in run comparisons and the gate
 - [ ] Export results to CSV / JSON
+  - [ ] Export module: one row per result (CSV) and full records (JSON)
+  - [ ] `llm-eval export` CLI command
 - [ ] Dockerfile
+  - [ ] Image that runs the CLI and the dashboard
+  - [ ] CI: build the image and run an offline suite inside it
