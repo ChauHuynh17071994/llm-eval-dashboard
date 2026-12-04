@@ -60,3 +60,27 @@ jobs:
           path: |
             reports/
             runs/evals.db
+
+  docker:
+    # Builds the image and runs an offline suite plus the gate inside it.
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker build -t llm-eval .
+      - name: Offline suite and gate in the container
+        run: |
+          mkdir -m 777 runs
+          docker run --rm -v "$PWD/runs:/app/runs" llm-eval run examples/support_tickets.yaml \
+            --model keyword-baseline --model majority
+          docker run --rm -v "$PWD/runs:/app/runs" llm-eval gate baselines/support_tickets.json
+      - name: Dashboard health check
+        run: |
+          docker run -d --name dash -p 8501:8501 llm-eval
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8501/_stcore/health && exit 0
+            sleep 1
+          done
+          docker logs dash
+          exit 1

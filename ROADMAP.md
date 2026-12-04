@@ -35,6 +35,6 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
 - [x] Export results to CSV / JSON
   - [x] Export module: one row per result (CSV) and full records (JSON)
   - [x] `llm-eval export` CLI command
-- [ ] Dockerfile
+- [x] Dockerfile
   - [x] Image that runs the CLI and the dashboard
-  - [ ] CI: build the image and run an offline suite inside it
+  - [x] CI: build the image and run an offline suite inside it
