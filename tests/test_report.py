@@ -79,3 +79,28 @@ def test_baseline_json_without_prompt_hash_still_loads():
     }
     run = run_from_json(json.dumps(data))
     assert run.results[0].prompt_hash == ""
+
+
+def test_compare_flags_prompts_whose_text_changed():
+    base = run()
+    head = run(
+        prompts=[
+            {"id": "short", "template": "Label this ticket: {text}"},
+            {"id": "long", "template": "You triage tickets. Label: {text}"},
+        ]
+    )
+    cmp = compare_runs(base, head)
+    assert [p for p, _, _ in cmp.changed_prompts] == ["short"]
+    _, old, new = cmp.changed_prompts[0]
+    assert old != new and len(new) == 12
+    text = markdown_comparison(cmp)
+    assert "Prompts changed since base" in text
+    assert f"- short: `{old}` -> `{new}`" in text
+    assert "Prompts changed" not in markdown_comparison(compare_runs(base, run()))
+
+
+def test_compare_ignores_baselines_without_prompt_hashes():
+    base = run()
+    for r in base.results:
+        r.prompt_hash = ""
+    assert compare_runs(base, run()).changed_prompts == []

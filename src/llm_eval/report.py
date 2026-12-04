@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 
 from .runner import CaseResult, RunResult
 from .scorers import Score
@@ -70,6 +70,12 @@ class Comparison:
     regressed: list[tuple[str, str, str]]
     """(prompt, model, case) that passed in base and fail in head."""
     fixed: list[tuple[str, str, str]]
+    changed_prompts: list[tuple[str, str, str]] = field(default_factory=list)
+    """(prompt, base hash, head hash) for prompts whose text changed between the runs."""
+
+
+def _prompt_hashes(run: RunResult) -> dict[str, str]:
+    return {r.prompt_id: r.prompt_hash for r in run.results if r.prompt_hash}
 
 
 def compare_runs(base: RunResult, head: RunResult) -> Comparison:
@@ -89,7 +95,13 @@ def compare_runs(base: RunResult, head: RunResult) -> Comparison:
             regressed.append(key)
         elif not base_pass[key] and r.passed:
             fixed.append(key)
-    return Comparison(groups, regressed, fixed)
+    base_hashes, head_hashes = _prompt_hashes(base), _prompt_hashes(head)
+    changed = [
+        (prompt_id, base_hashes[prompt_id], head_hash)
+        for prompt_id, head_hash in sorted(head_hashes.items())
+        if prompt_id in base_hashes and base_hashes[prompt_id] != head_hash
+    ]
+    return Comparison(groups, regressed, fixed, changed)
 
 
 def markdown_comparison(cmp: Comparison) -> str:
@@ -101,6 +113,9 @@ def markdown_comparison(cmp: Comparison) -> str:
         )
     lines += ["", f"Regressed cases: {len(cmp.regressed)}, fixed cases: {len(cmp.fixed)}"]
     lines += [f"- regressed: {p} / {m} / {c}" for p, m, c in cmp.regressed]
+    if cmp.changed_prompts:
+        lines += ["", "Prompts changed since base (deltas mix prompt and model effects):"]
+        lines += [f"- {p}: `{old}` -> `{new}`" for p, old, new in cmp.changed_prompts]
     return "\n".join(lines) + "\n"
 
 
