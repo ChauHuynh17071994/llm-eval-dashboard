@@ -6,6 +6,8 @@ model for every case, and each output is graded by the case's scorers.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import string
 from pathlib import Path
 from typing import Any
@@ -30,6 +32,15 @@ class PromptSpec(_Strict):
         if self.system:
             names |= {f for _, f, _, _ in string.Formatter().parse(self.system) if f}
         return names
+
+    def content_hash(self) -> str:
+        """Short, stable hash of what is sent to the model (system + template).
+
+        The prompt ``id`` is deliberately excluded: editing the text of a prompt
+        changes its hash, renaming it does not.
+        """
+        payload = json.dumps({"system": self.system, "template": self.template}, sort_keys=True)
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
 
     def render(self, variables: dict[str, Any]) -> tuple[str | None, str]:
         system = self.system.format(**variables) if self.system else None

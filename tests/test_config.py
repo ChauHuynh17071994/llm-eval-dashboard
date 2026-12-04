@@ -77,3 +77,14 @@ def test_non_mapping_file_is_rejected(tmp_path):
     path.write_text("- just\n- a list\n")
     with pytest.raises(ValueError, match="mapping"):
         load_suite(path)
+
+
+def test_prompt_content_hash_is_stable_and_content_based():
+    from llm_eval.config import PromptSpec
+
+    a = PromptSpec(id="p1", template="Classify: {text}")
+    assert a.content_hash() == PromptSpec(id="renamed", template="Classify: {text}").content_hash()
+    assert len(a.content_hash()) == 12
+    assert a.content_hash() != PromptSpec(id="p1", template="Label: {text}").content_hash()
+    with_system = PromptSpec(id="p1", template="Classify: {text}", system="Be brief.")
+    assert with_system.content_hash() != a.content_hash()
