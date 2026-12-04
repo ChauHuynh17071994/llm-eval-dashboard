@@ -33,7 +33,7 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
   - [x] Store the prompt hash with every result (SQLite migration, JSON baselines)
   - [x] Flag prompts whose content changed in run comparisons and the gate
 - [ ] Export results to CSV / JSON
-  - [ ] Export module: one row per result (CSV) and full records (JSON)
+  - [x] Export module: one row per result (CSV) and full records (JSON)
   - [ ] `llm-eval export` CLI command
 - [ ] Dockerfile
   - [ ] Image that runs the CLI and the dashboard
