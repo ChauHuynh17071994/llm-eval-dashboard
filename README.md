@@ -18,6 +18,9 @@ Changing a prompt or switching to a cheaper model is a guess unless you measure 
 - **Store + CLI**: SQLite history; `llm-eval run | report | compare | gate` with Markdown or JSON output.
 - **Dashboard** (Streamlit): leaderboard with cost per 1k cases, p50/p95 latency and a Pareto front; run-to-run compare tab with regressed/fixed cases; per-case drilldown showing the exact prompt sent, the output and each scorer's verdict.
 - **CI gate**: `llm-eval gate baseline.json --max-drop 0.05` exits 1 when any prompt/model group loses more accuracy than allowed, and lists the regressed cases.
+- **Prompt versioning**: every result stores a 12-character content hash of the prompt (system + template). Comparisons and the gate list prompts whose text changed, so a delta is not mistaken for a model regression.
+- **Export**: `llm-eval export --format csv|json` writes one row per result (per-scorer columns flattened) or the full records for pandas, spreadsheets or BI tools.
+- **Docker**: one non-root image for the CLI and the dashboard, with the example suites and baselines included; CI builds it and runs a suite inside it.
 
 ## Architecture
 
@@ -33,6 +36,7 @@ flowchart LR
     S --> DB[(SQLite runs.db)]
     K --> DB
     DB --> CLI[llm-eval report / compare]
+    DB --> X[llm-eval export: CSV / JSON]
     DB --> G[llm-eval gate vs baselines/*.json]
     DB --> D[Streamlit dashboard]
 ```
@@ -56,6 +60,28 @@ llm-eval run examples/support_tickets.yaml --model claude-haiku --label haiku-v1
 ```
 
 Results go to `runs/evals.db` (change with `--db`).
+
+### Export
+
+```bash
+llm-eval export --out reports/latest.csv              # latest run, one row per result
+llm-eval export --run 2 --format json --out run2.json # full records with scorer details
+```
+
+CSV columns: `suite, started_at, prompt_id, prompt_hash, model_id, case_id, passed, score, output, error, input_tokens, output_tokens, cost_usd, latency_ms, attempts`, then one `score.<scorer>` column per scorer. Unknown costs are empty cells, not zero.
+
+### Docker
+
+```bash
+docker build -t llm-eval .
+docker run --rm -v "$PWD/runs:/app/runs" llm-eval run examples/support_tickets.yaml \
+    --model keyword-baseline --model majority
+docker run --rm -p 8501:8501 -v "$PWD/runs:/app/runs" llm-eval    # dashboard on :8501
+docker run --rm --env-file .env -v "$PWD/runs:/app/runs" llm-eval run examples/support_tickets.yaml \
+    --model claude-haiku                                         # real model, key from .env
+```
+
+The container runs as a non-root user (uid 10001), so a bind-mounted `runs/` must be writable by it. The image holds no secrets; pass the key at run time.
 
 ### Dashboard
 
@@ -92,6 +118,8 @@ FAIL: 1 group(s) dropped more than 0% accuracy
 Regressed cases: 1, fixed cases: 0
 - regressed: p1 / rules / c1
 ```
+
+When a prompt's text changed between the baseline and the run, the gate report adds a "Prompts changed since base" section with the old and new content hashes.
 
 This repo's own CI runs the offline example suites and gates them against [`baselines/`](baselines/). For your own repository, [`examples/github/llm-eval.yml`](examples/github/llm-eval.yml) runs a suite on each pull request, gates it and posts the Markdown report as a PR comment.
 
