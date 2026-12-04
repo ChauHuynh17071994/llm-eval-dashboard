@@ -1,6 +1,6 @@
 {
   "suite": "invoice-email-extraction",
-  "started_at": "2026-12-03T12:34:10+00:00",
+  "started_at": "2026-12-04T12:25:58+00:00",
   "summary": [
     {
       "prompt_id": "plain",
@@ -10,8 +10,8 @@
       "accuracy": 0.5,
       "mean_score": 0.8066666666666666,
       "cost_usd": 0.0,
-      "p50_latency_ms": 0.018878000048516697,
-      "p95_latency_ms": 0.04302840001173538,
+      "p50_latency_ms": 0.0178280000113773,
+      "p95_latency_ms": 0.03741044999969746,
       "errors": 0
     },
     {
@@ -22,8 +22,8 @@
       "accuracy": 0.5,
       "mean_score": 0.8066666666666666,
       "cost_usd": 0.0,
-      "p50_latency_ms": 0.015839000013784243,
-      "p95_latency_ms": 0.03186604998290933,
+      "p50_latency_ms": 0.01574499999890122,
+      "p95_latency_ms": 0.017967600001611572,
       "errors": 0
     }
   ],
@@ -37,7 +37,7 @@
       "input_tokens": 61,
       "output_tokens": 31,
       "cost_usd": 0.0,
-      "latency_ms": 0.056253000025208166,
+      "latency_ms": 0.04863300000579329,
       "attempts": 1,
       "scores": [
         {
@@ -54,7 +54,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Extract the invoice details from this email as JSON with the keys\nvendor, invoice_number, total, currency, due_date.\n\nFrom: Nordic Parts Oy\nHello, please find attached invoice no. NP-20431.\nTotal EUR 1240.50 incl. VAT 25.5%, due 2026-12-15.\n\n",
+      "prompt_hash": "0d64e4c175da"
     },
     {
       "prompt_id": "plain",
@@ -65,7 +67,7 @@
       "input_tokens": 59,
       "output_tokens": 31,
       "cost_usd": 0.0,
-      "latency_ms": 0.02686499999526859,
+      "latency_ms": 0.023693999992246972,
       "attempts": 1,
       "scores": [
         {
@@ -82,7 +84,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Extract the invoice details from this email as JSON with the keys\nvendor, invoice_number, total, currency, due_date.\n\nFrom: Baltic Freight AB\nInvoice #BF-7781 for October transport.\nAmount due: 18 400,00 SEK. Payable by 2026-11-30.\n\n",
+      "prompt_hash": "0d64e4c175da"
     },
     {
       "prompt_id": "plain",
@@ -93,7 +97,7 @@
       "input_tokens": 56,
       "output_tokens": 32,
       "cost_usd": 0.0,
-      "latency_ms": 0.019849000068461464,
+      "latency_ms": 0.018492999998898085,
       "attempts": 1,
       "scores": [
         {
@@ -110,7 +114,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Extract the invoice details from this email as JSON with the keys\nvendor, invoice_number, total, currency, due_date.\n\nFrom: Lakeside Software Ltd\nInvoice number: LS-0099. Subscription Q4.\nTotal: 499.00 USD. Due 2027-01-05.\n\n",
+      "prompt_hash": "0d64e4c175da"
     },
     {
       "prompt_id": "plain",
@@ -121,7 +127,7 @@
       "input_tokens": 65,
       "output_tokens": 30,
       "cost_usd": 0.0,
-      "latency_ms": 0.02084999994167447,
+      "latency_ms": 0.020100000000411455,
       "attempts": 1,
       "scores": [
         {
@@ -138,7 +144,9 @@
         }
       ],
       "score": 0.5333333333333333,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Extract the invoice details from this email as JSON with the keys\nvendor, invoice_number, total, currency, due_date.\n\nFrom: Aurora Office Supplies\nThanks for your order! Your invoice INV-55012 is attached.\nTotal to pay EUR 86.80. Please pay by 15.12.2026.\n\n",
+      "prompt_hash": "0d64e4c175da"
     },
     {
       "prompt_id": "plain",
@@ -149,7 +157,7 @@
       "input_tokens": 74,
       "output_tokens": 34,
       "cost_usd": 0.0,
-      "latency_ms": 0.025442000037401158,
+      "latency_ms": 0.023317999989558302,
       "attempts": 1,
       "scores": [
         {
@@ -166,7 +174,9 @@
         }
       ],
       "score": 0.8666666666666667,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Extract the invoice details from this email as JSON with the keys\nvendor, invoice_number, total, currency, due_date.\n\nFrom: billing@kesko-demo.example\nSender: Pohjola Steel Works Oy\nRe: invoice PSW-3310 (customer: Acme Robotics)\nNet 10 000.00, VAT 2 550.00, total 12 550.00 EUR, due 2026-12-31.\n\n",
+      "prompt_hash": "0d64e4c175da"
     },
     {
       "prompt_id": "plain",
@@ -177,7 +187,7 @@
       "input_tokens": 59,
       "output_tokens": 31,
       "cost_usd": 0.0,
-      "latency_ms": 0.01790700002857193,
+      "latency_ms": 0.01716300002385651,
       "attempts": 1,
       "scores": [
         {
@@ -194,7 +204,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Extract the invoice details from this email as JSON with the keys\nvendor, invoice_number, total, currency, due_date.\n\nFrom: Greenfield Catering\nInvoice GC-118 for the team lunch on 3 December.\nAmount due: 642.00 EUR. Due 2026-12-20.\n\n",
+      "prompt_hash": "0d64e4c175da"
     },
     {
       "prompt_id": "plain",
@@ -205,7 +217,7 @@
       "input_tokens": 64,
       "output_tokens": 30,
       "cost_usd": 0.0,
-      "latency_ms": 0.01779399997303699,
+      "latency_ms": 0.0164939999933722,
       "attempts": 1,
       "scores": [
         {
@@ -222,7 +234,9 @@
         }
       ],
       "score": 0.39999999999999997,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Extract the invoice details from this email as JSON with the keys\nvendor, invoice_number, total, currency, due_date.\n\nFrom: Westbay Logistics Inc\nPlease remit payment for inv. WL-2026-044.\nThe total comes to $3,210.75 (USD) and is due December 28, 2026.\n\n",
+      "prompt_hash": "0d64e4c175da"
     },
     {
       "prompt_id": "plain",
@@ -233,7 +247,7 @@
       "input_tokens": 69,
       "output_tokens": 30,
       "cost_usd": 0.0,
-      "latency_ms": 0.016452000068056805,
+      "latency_ms": 0.015246999993223653,
       "attempts": 1,
       "scores": [
         {
@@ -250,7 +264,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Extract the invoice details from this email as JSON with the keys\nvendor, invoice_number, total, currency, due_date.\n\nFrom: Tammi Consulting\nInvoice number TC-501, consulting hours November.\nTotal EUR 7 920.00, payable by 2027-01-10. Previous invoice TC-488 is already paid.\n\n",
+      "prompt_hash": "0d64e4c175da"
     },
     {
       "prompt_id": "plain",
@@ -261,7 +277,7 @@
       "input_tokens": 65,
       "output_tokens": 31,
       "cost_usd": 0.0,
-      "latency_ms": 0.01561500005209382,
+      "latency_ms": 0.015257999990581084,
       "attempts": 1,
       "scores": [
         {
@@ -278,7 +294,9 @@
         }
       ],
       "score": 0.8666666666666667,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Extract the invoice details from this email as JSON with the keys\nvendor, invoice_number, total, currency, due_date.\n\nFrom: Fjord Packaging AS\nCredit note applied. Invoice FP-9002: subtotal 2 000.00 EUR, discount 200.00,\ntotal 1 800.00 EUR. Due 2026-12-18.\n\n",
+      "prompt_hash": "0d64e4c175da"
     },
     {
       "prompt_id": "plain",
@@ -289,7 +307,7 @@
       "input_tokens": 60,
       "output_tokens": 30,
       "cost_usd": 0.0,
-      "latency_ms": 0.015280000070561073,
+      "latency_ms": 0.014777999979287415,
       "attempts": 1,
       "scores": [
         {
@@ -306,7 +324,9 @@
         }
       ],
       "score": 0.39999999999999997,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Extract the invoice details from this email as JSON with the keys\nvendor, invoice_number, total, currency, due_date.\n\nFrom: Sunrise Cleaning Services\nMonthly invoice SCS-77 attached. Amount due 1,150.00 EUR by end of month (2026-12-31).\n\n",
+      "prompt_hash": "0d64e4c175da"
     },
     {
       "prompt_id": "schema-and-rules",
@@ -317,7 +337,7 @@
       "input_tokens": 124,
       "output_tokens": 31,
       "cost_usd": 0.0,
-      "latency_ms": 0.01713399990421749,
+      "latency_ms": 0.016486999982134876,
       "attempts": 1,
       "scores": [
         {
@@ -334,7 +354,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou extract invoice data. Reply with one JSON object and nothing else:\n{\"vendor\": str, \"invoice_number\": str, \"total\": number, \"currency\": \"EUR\"|\"USD\"|\"SEK\",\n  \"due_date\": \"YYYY-MM-DD\"}\n- total is the amount to pay including VAT, as a number without thousand separators\n- convert any date format to ISO 8601\n- vendor is the company sending the invoice, not the customer\n\n\n[user]\nFrom: Nordic Parts Oy\nHello, please find attached invoice no. NP-20431.\nTotal EUR 1240.50 incl. VAT 25.5%, due 2026-12-15.\n",
+      "prompt_hash": "13a4b43bdc14"
     },
     {
       "prompt_id": "schema-and-rules",
@@ -345,7 +367,7 @@
       "input_tokens": 121,
       "output_tokens": 31,
       "cost_usd": 0.0,
-      "latency_ms": 0.016294000033667544,
+      "latency_ms": 0.016339000012521865,
       "attempts": 1,
       "scores": [
         {
@@ -362,7 +384,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou extract invoice data. Reply with one JSON object and nothing else:\n{\"vendor\": str, \"invoice_number\": str, \"total\": number, \"currency\": \"EUR\"|\"USD\"|\"SEK\",\n  \"due_date\": \"YYYY-MM-DD\"}\n- total is the amount to pay including VAT, as a number without thousand separators\n- convert any date format to ISO 8601\n- vendor is the company sending the invoice, not the customer\n\n\n[user]\nFrom: Baltic Freight AB\nInvoice #BF-7781 for October transport.\nAmount due: 18 400,00 SEK. Payable by 2026-11-30.\n",
+      "prompt_hash": "13a4b43bdc14"
     },
     {
       "prompt_id": "schema-and-rules",
@@ -373,7 +397,7 @@
       "input_tokens": 119,
       "output_tokens": 32,
       "cost_usd": 0.0,
-      "latency_ms": 0.015201999985947623,
+      "latency_ms": 0.014652999993813864,
       "attempts": 1,
       "scores": [
         {
@@ -390,7 +414,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou extract invoice data. Reply with one JSON object and nothing else:\n{\"vendor\": str, \"invoice_number\": str, \"total\": number, \"currency\": \"EUR\"|\"USD\"|\"SEK\",\n  \"due_date\": \"YYYY-MM-DD\"}\n- total is the amount to pay including VAT, as a number without thousand separators\n- convert any date format to ISO 8601\n- vendor is the company sending the invoice, not the customer\n\n\n[user]\nFrom: Lakeside Software Ltd\nInvoice number: LS-0099. Subscription Q4.\nTotal: 499.00 USD. Due 2027-01-05.\n",
+      "prompt_hash": "13a4b43bdc14"
     },
     {
       "prompt_id": "schema-and-rules",
@@ -401,7 +427,7 @@
       "input_tokens": 127,
       "output_tokens": 30,
       "cost_usd": 0.0,
-      "latency_ms": 0.016632999972898688,
+      "latency_ms": 0.017092000007323804,
       "attempts": 1,
       "scores": [
         {
@@ -418,7 +444,9 @@
         }
       ],
       "score": 0.5333333333333333,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou extract invoice data. Reply with one JSON object and nothing else:\n{\"vendor\": str, \"invoice_number\": str, \"total\": number, \"currency\": \"EUR\"|\"USD\"|\"SEK\",\n  \"due_date\": \"YYYY-MM-DD\"}\n- total is the amount to pay including VAT, as a number without thousand separators\n- convert any date format to ISO 8601\n- vendor is the company sending the invoice, not the customer\n\n\n[user]\nFrom: Aurora Office Supplies\nThanks for your order! Your invoice INV-55012 is attached.\nTotal to pay EUR 86.80. Please pay by 15.12.2026.\n",
+      "prompt_hash": "13a4b43bdc14"
     },
     {
       "prompt_id": "schema-and-rules",
@@ -429,7 +457,7 @@
       "input_tokens": 137,
       "output_tokens": 34,
       "cost_usd": 0.0,
-      "latency_ms": 0.01896799994938192,
+      "latency_ms": 0.018683999996937928,
       "attempts": 1,
       "scores": [
         {
@@ -446,7 +474,9 @@
         }
       ],
       "score": 0.8666666666666667,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou extract invoice data. Reply with one JSON object and nothing else:\n{\"vendor\": str, \"invoice_number\": str, \"total\": number, \"currency\": \"EUR\"|\"USD\"|\"SEK\",\n  \"due_date\": \"YYYY-MM-DD\"}\n- total is the amount to pay including VAT, as a number without thousand separators\n- convert any date format to ISO 8601\n- vendor is the company sending the invoice, not the customer\n\n\n[user]\nFrom: billing@kesko-demo.example\nSender: Pohjola Steel Works Oy\nRe: invoice PSW-3310 (customer: Acme Robotics)\nNet 10 000.00, VAT 2 550.00, total 12 550.00 EUR, due 2026-12-31.\n",
+      "prompt_hash": "13a4b43bdc14"
     },
     {
       "prompt_id": "schema-and-rules",
@@ -457,7 +487,7 @@
       "input_tokens": 122,
       "output_tokens": 31,
       "cost_usd": 0.0,
-      "latency_ms": 0.014922000104888866,
+      "latency_ms": 0.015189000009740994,
       "attempts": 1,
       "scores": [
         {
@@ -474,7 +504,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou extract invoice data. Reply with one JSON object and nothing else:\n{\"vendor\": str, \"invoice_number\": str, \"total\": number, \"currency\": \"EUR\"|\"USD\"|\"SEK\",\n  \"due_date\": \"YYYY-MM-DD\"}\n- total is the amount to pay including VAT, as a number without thousand separators\n- convert any date format to ISO 8601\n- vendor is the company sending the invoice, not the customer\n\n\n[user]\nFrom: Greenfield Catering\nInvoice GC-118 for the team lunch on 3 December.\nAmount due: 642.00 EUR. Due 2026-12-20.\n",
+      "prompt_hash": "13a4b43bdc14"
     },
     {
       "prompt_id": "schema-and-rules",
@@ -485,7 +517,7 @@
       "input_tokens": 127,
       "output_tokens": 30,
       "cost_usd": 0.0,
-      "latency_ms": 0.042419000010340824,
+      "latency_ms": 0.01630099998806145,
       "attempts": 1,
       "scores": [
         {
@@ -502,7 +534,9 @@
         }
       ],
       "score": 0.39999999999999997,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou extract invoice data. Reply with one JSON object and nothing else:\n{\"vendor\": str, \"invoice_number\": str, \"total\": number, \"currency\": \"EUR\"|\"USD\"|\"SEK\",\n  \"due_date\": \"YYYY-MM-DD\"}\n- total is the amount to pay including VAT, as a number without thousand separators\n- convert any date format to ISO 8601\n- vendor is the company sending the invoice, not the customer\n\n\n[user]\nFrom: Westbay Logistics Inc\nPlease remit payment for inv. WL-2026-044.\nThe total comes to $3,210.75 (USD) and is due December 28, 2026.\n",
+      "prompt_hash": "13a4b43bdc14"
     },
     {
       "prompt_id": "schema-and-rules",
@@ -513,7 +547,7 @@
       "input_tokens": 132,
       "output_tokens": 30,
       "cost_usd": 0.0,
-      "latency_ms": 0.015383999993900943,
+      "latency_ms": 0.014934999995830367,
       "attempts": 1,
       "scores": [
         {
@@ -530,7 +564,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou extract invoice data. Reply with one JSON object and nothing else:\n{\"vendor\": str, \"invoice_number\": str, \"total\": number, \"currency\": \"EUR\"|\"USD\"|\"SEK\",\n  \"due_date\": \"YYYY-MM-DD\"}\n- total is the amount to pay including VAT, as a number without thousand separators\n- convert any date format to ISO 8601\n- vendor is the company sending the invoice, not the customer\n\n\n[user]\nFrom: Tammi Consulting\nInvoice number TC-501, consulting hours November.\nTotal EUR 7 920.00, payable by 2027-01-10. Previous invoice TC-488 is already paid.\n",
+      "prompt_hash": "13a4b43bdc14"
     },
     {
       "prompt_id": "schema-and-rules",
@@ -541,7 +577,7 @@
       "input_tokens": 128,
       "output_tokens": 31,
       "cost_usd": 0.0,
-      "latency_ms": 0.015228000052047719,
+      "latency_ms": 0.01494399998591689,
       "attempts": 1,
       "scores": [
         {
@@ -558,7 +594,9 @@
         }
       ],
       "score": 0.8666666666666667,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou extract invoice data. Reply with one JSON object and nothing else:\n{\"vendor\": str, \"invoice_number\": str, \"total\": number, \"currency\": \"EUR\"|\"USD\"|\"SEK\",\n  \"due_date\": \"YYYY-MM-DD\"}\n- total is the amount to pay including VAT, as a number without thousand separators\n- convert any date format to ISO 8601\n- vendor is the company sending the invoice, not the customer\n\n\n[user]\nFrom: Fjord Packaging AS\nCredit note applied. Invoice FP-9002: subtotal 2 000.00 EUR, discount 200.00,\ntotal 1 800.00 EUR. Due 2026-12-18.\n",
+      "prompt_hash": "13a4b43bdc14"
     },
     {
       "prompt_id": "schema-and-rules",
@@ -569,7 +607,7 @@
       "input_tokens": 123,
       "output_tokens": 30,
       "cost_usd": 0.0,
-      "latency_ms": 0.01478499996210303,
+      "latency_ms": 0.015128000001141118,
       "attempts": 1,
       "scores": [
         {
@@ -586,7 +624,9 @@
         }
       ],
       "score": 0.39999999999999997,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou extract invoice data. Reply with one JSON object and nothing else:\n{\"vendor\": str, \"invoice_number\": str, \"total\": number, \"currency\": \"EUR\"|\"USD\"|\"SEK\",\n  \"due_date\": \"YYYY-MM-DD\"}\n- total is the amount to pay including VAT, as a number without thousand separators\n- convert any date format to ISO 8601\n- vendor is the company sending the invoice, not the customer\n\n\n[user]\nFrom: Sunrise Cleaning Services\nMonthly invoice SCS-77 attached. Amount due 1,150.00 EUR by end of month (2026-12-31).\n",
+      "prompt_hash": "13a4b43bdc14"
     }
   ]
 }

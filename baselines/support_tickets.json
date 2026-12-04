@@ -1,6 +1,6 @@
 {
   "suite": "support-tickets",
-  "started_at": "2026-12-03T12:34:09+00:00",
+  "started_at": "2026-12-04T12:25:58+00:00",
   "summary": [
     {
       "prompt_id": "zero-shot",
@@ -10,8 +10,8 @@
       "accuracy": 0.75,
       "mean_score": 0.75,
       "cost_usd": 0.0,
-      "p50_latency_ms": 0.006877999965126946,
-      "p95_latency_ms": 0.014988900022672171,
+      "p50_latency_ms": 0.008328000006940783,
+      "p95_latency_ms": 0.01893995001012174,
       "errors": 0
     },
     {
@@ -22,8 +22,8 @@
       "accuracy": 0.2,
       "mean_score": 0.2,
       "cost_usd": 0.0,
-      "p50_latency_ms": 0.0011564999908841855,
-      "p95_latency_ms": 0.0014400000225123222,
+      "p50_latency_ms": 0.0011314999852629626,
+      "p95_latency_ms": 0.0015494999928478137,
       "errors": 0
     },
     {
@@ -34,8 +34,8 @@
       "accuracy": 0.75,
       "mean_score": 0.75,
       "cost_usd": 0.0,
-      "p50_latency_ms": 0.006703000053676078,
-      "p95_latency_ms": 0.013654999986556506,
+      "p50_latency_ms": 0.006826499998169311,
+      "p95_latency_ms": 0.01531805000354325,
       "errors": 0
     },
     {
@@ -46,8 +46,8 @@
       "accuracy": 0.2,
       "mean_score": 0.2,
       "cost_usd": 0.0,
-      "p50_latency_ms": 0.001283000017338054,
-      "p95_latency_ms": 0.0014772499639548187,
+      "p50_latency_ms": 0.0012710000021343149,
+      "p95_latency_ms": 0.0027660999904810524,
       "errors": 0
     }
   ],
@@ -61,7 +61,7 @@
       "input_tokens": 47,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.014755000051991374,
+      "latency_ms": 0.01243400001271766,
       "attempts": 1,
       "scores": [
         {
@@ -72,7 +72,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: I was charged twice for my March subscription.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -83,7 +85,7 @@
       "input_tokens": 50,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.006521000045722758,
+      "latency_ms": 0.0063070000067000365,
       "attempts": 1,
       "scores": [
         {
@@ -94,7 +96,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Can I get a refund for the annual plan I bought yesterday?\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -105,7 +109,7 @@
       "input_tokens": 48,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.004274999923836731,
+      "latency_ms": 0.009422000005088194,
       "attempts": 1,
       "scores": [
         {
@@ -116,7 +120,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Where can I download the invoice for order 5521?\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -127,7 +133,7 @@
       "input_tokens": 51,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.01692500006811315,
+      "latency_ms": 0.017390000010664153,
       "attempts": 1,
       "scores": [
         {
@@ -138,7 +144,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: My company needs the VAT number added to last month's receipt.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -149,7 +157,7 @@
       "input_tokens": 48,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.01157900010184676,
+      "latency_ms": 0.012147999996159342,
       "attempts": 1,
       "scores": [
         {
@@ -160,7 +168,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: The app crashes every time I open the reports tab.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -171,7 +181,7 @@
       "input_tokens": 50,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.014887000020280539,
+      "latency_ms": 0.015588000024990833,
       "attempts": 1,
       "scores": [
         {
@@ -182,7 +192,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Export to CSV produces an empty file since the last update.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -193,7 +205,7 @@
       "input_tokens": 51,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.004127000011067139,
+      "latency_ms": 0.004667000013114375,
       "attempts": 1,
       "scores": [
         {
@@ -204,7 +216,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: The checkout page shows an error 500 when I pay with my card.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -215,7 +229,7 @@
       "input_tokens": 46,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.010781000014503661,
+      "latency_ms": 0.048388999999815496,
       "attempts": 1,
       "scores": [
         {
@@ -226,7 +240,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Dark mode makes the save button invisible.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -237,7 +253,7 @@
       "input_tokens": 49,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.004708999995273189,
+      "latency_ms": 0.005907999991450197,
       "attempts": 1,
       "scores": [
         {
@@ -248,7 +264,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: I forgot my password and the reset email never arrives.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -259,7 +277,7 @@
       "input_tokens": 46,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.004180000019005092,
+      "latency_ms": 0.004740000008496281,
       "attempts": 1,
       "scores": [
         {
@@ -270,7 +288,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Please delete my account and all my data.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -281,7 +301,7 @@
       "input_tokens": 48,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.004569999987324991,
+      "latency_ms": 0.0053009999874120695,
       "attempts": 1,
       "scores": [
         {
@@ -292,7 +312,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: How do I change the email address on my profile?\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -303,7 +325,7 @@
       "input_tokens": 48,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.005033999968873104,
+      "latency_ms": 0.005483999984789989,
       "attempts": 1,
       "scores": [
         {
@@ -314,7 +336,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: I'm locked out after enabling 2FA on a new phone.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -325,7 +349,7 @@
       "input_tokens": 47,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.005697000005966402,
+      "latency_ms": 0.0061370000139504555,
       "attempts": 1,
       "scores": [
         {
@@ -336,7 +360,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: My parcel has said 'in transit' for nine days.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -347,7 +373,7 @@
       "input_tokens": 50,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.006815000006099581,
+      "latency_ms": 0.00708999999687876,
       "attempts": 1,
       "scores": [
         {
@@ -358,7 +384,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: The courier left the box in the rain and it arrived soaked.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -369,7 +397,7 @@
       "input_tokens": 48,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.006940999924154312,
+      "latency_ms": 0.007234000008793373,
       "attempts": 1,
       "scores": [
         {
@@ -380,7 +408,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Can you send me the tracking number for order 7710?\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -391,7 +421,7 @@
       "input_tokens": 49,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.012896000043838285,
+      "latency_ms": 0.013897000002316418,
       "attempts": 1,
       "scores": [
         {
@@ -402,7 +432,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Only two of the three items were in the box I received.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -413,7 +445,7 @@
       "input_tokens": 49,
       "output_tokens": 4,
       "cost_usd": 0.0,
-      "latency_ms": 0.009109999950851488,
+      "latency_ms": 0.009548999997832652,
       "attempts": 1,
       "scores": [
         {
@@ -424,7 +456,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: It would be great if I could schedule reports weekly.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -435,7 +469,7 @@
       "input_tokens": 45,
       "output_tokens": 4,
       "cost_usd": 0.0,
-      "latency_ms": 0.006482999992840632,
+      "latency_ms": 0.0071250000246436684,
       "attempts": 1,
       "scores": [
         {
@@ -446,7 +480,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Please add an export to Excel option.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -457,7 +493,7 @@
       "input_tokens": 49,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.012091000030522991,
+      "latency_ms": 0.012600999980350025,
       "attempts": 1,
       "scores": [
         {
@@ -468,7 +504,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Any plans for a Finnish language version of the app?\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -479,7 +517,7 @@
       "input_tokens": 48,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.011711999945873686,
+      "latency_ms": 0.012473999987605566,
       "attempts": 1,
       "scores": [
         {
@@ -490,7 +528,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: We need single sign-on with Azure AD for our team.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -501,7 +541,7 @@
       "input_tokens": 47,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0013549999948736513,
+      "latency_ms": 0.0015459999929134938,
       "attempts": 1,
       "scores": [
         {
@@ -512,7 +552,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: I was charged twice for my March subscription.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -523,7 +565,7 @@
       "input_tokens": 50,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0011619999895629007,
+      "latency_ms": 0.0014250000219817593,
       "attempts": 1,
       "scores": [
         {
@@ -534,7 +576,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Can I get a refund for the annual plan I bought yesterday?\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -545,7 +589,7 @@
       "input_tokens": 48,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0011760000688809669,
+      "latency_ms": 0.0012579999975059764,
       "attempts": 1,
       "scores": [
         {
@@ -556,7 +600,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Where can I download the invoice for order 5521?\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -567,7 +613,7 @@
       "input_tokens": 51,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0009550000186209218,
+      "latency_ms": 0.0013100000160193304,
       "attempts": 1,
       "scores": [
         {
@@ -578,7 +624,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: My company needs the VAT number added to last month's receipt.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -589,7 +637,7 @@
       "input_tokens": 48,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0013330000001587905,
+      "latency_ms": 0.0010869999869100866,
       "attempts": 1,
       "scores": [
         {
@@ -600,7 +648,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: The app crashes every time I open the reports tab.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -611,7 +661,7 @@
       "input_tokens": 50,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.000993999947240809,
+      "latency_ms": 0.001495000020668158,
       "attempts": 1,
       "scores": [
         {
@@ -622,7 +672,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Export to CSV produces an empty file since the last update.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -633,7 +685,7 @@
       "input_tokens": 51,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0014380000266100978,
+      "latency_ms": 0.0016159999915998924,
       "attempts": 1,
       "scores": [
         {
@@ -644,7 +696,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: The checkout page shows an error 500 when I pay with my card.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -655,7 +709,7 @@
       "input_tokens": 46,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0013879999869459425,
+      "latency_ms": 0.0010420000080557656,
       "attempts": 1,
       "scores": [
         {
@@ -666,7 +720,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Dark mode makes the save button invisible.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -677,7 +733,7 @@
       "input_tokens": 49,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0012489999789977446,
+      "latency_ms": 0.0010570000199550122,
       "attempts": 1,
       "scores": [
         {
@@ -688,7 +744,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: I forgot my password and the reset email never arrives.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -699,7 +757,7 @@
       "input_tokens": 46,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0010200000133409048,
+      "latency_ms": 0.0010340000073938427,
       "attempts": 1,
       "scores": [
         {
@@ -710,7 +768,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Please delete my account and all my data.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -721,7 +781,7 @@
       "input_tokens": 48,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0011509999922054703,
+      "latency_ms": 0.0010050000014416582,
       "attempts": 1,
       "scores": [
         {
@@ -732,7 +792,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: How do I change the email address on my profile?\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -743,7 +805,7 @@
       "input_tokens": 48,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0012880000213044696,
+      "latency_ms": 0.001346000004787129,
       "attempts": 1,
       "scores": [
         {
@@ -754,7 +816,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: I'm locked out after enabling 2FA on a new phone.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -765,7 +829,7 @@
       "input_tokens": 47,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.001042999997480365,
+      "latency_ms": 0.0010630000133460271,
       "attempts": 1,
       "scores": [
         {
@@ -776,7 +840,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: My parcel has said 'in transit' for nine days.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -787,7 +853,7 @@
       "input_tokens": 50,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.000982000074145617,
+      "latency_ms": 0.001081999982943671,
       "attempts": 1,
       "scores": [
         {
@@ -798,7 +864,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: The courier left the box in the rain and it arrived soaked.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -809,7 +877,7 @@
       "input_tokens": 48,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0010670000847312622,
+      "latency_ms": 0.0011010000093847339,
       "attempts": 1,
       "scores": [
         {
@@ -820,7 +888,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Can you send me the tracking number for order 7710?\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -831,7 +901,7 @@
       "input_tokens": 49,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0009510000609225244,
+      "latency_ms": 0.001267000016014208,
       "attempts": 1,
       "scores": [
         {
@@ -842,7 +912,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Only two of the three items were in the box I received.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -853,7 +925,7 @@
       "input_tokens": 49,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0011639999684120994,
+      "latency_ms": 0.0011269999902197014,
       "attempts": 1,
       "scores": [
         {
@@ -864,7 +936,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: It would be great if I could schedule reports weekly.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -875,7 +949,7 @@
       "input_tokens": 45,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0010169999313802691,
+      "latency_ms": 0.001257000008081377,
       "attempts": 1,
       "scores": [
         {
@@ -886,7 +960,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Please add an export to Excel option.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -897,7 +973,7 @@
       "input_tokens": 49,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0014779999446545844,
+      "latency_ms": 0.0011359999803062237,
       "attempts": 1,
       "scores": [
         {
@@ -908,7 +984,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: Any plans for a Finnish language version of the app?\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "zero-shot",
@@ -919,7 +997,7 @@
       "input_tokens": 48,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0009990000080506434,
+      "latency_ms": 0.0010570000199550122,
       "attempts": 1,
       "scores": [
         {
@@ -930,7 +1008,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "Classify this support ticket into exactly one label:\nbilling, bug, account, shipping, feature_request.\nAnswer with the label only.\n\nTicket: We need single sign-on with Azure AD for our team.\n",
+      "prompt_hash": "e9ec1f43001b"
     },
     {
       "prompt_id": "with-definitions",
@@ -941,7 +1021,7 @@
       "input_tokens": 113,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.004379999950288038,
+      "latency_ms": 0.0029939999990347133,
       "attempts": 1,
       "scores": [
         {
@@ -952,7 +1032,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: I was charged twice for my March subscription.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -963,7 +1045,7 @@
       "input_tokens": 116,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.002922000021499116,
+      "latency_ms": 0.002611000013530429,
       "attempts": 1,
       "scores": [
         {
@@ -974,7 +1056,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Can I get a refund for the annual plan I bought yesterday?",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -985,7 +1069,7 @@
       "input_tokens": 114,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.003048000053240685,
+      "latency_ms": 0.0033560000076704455,
       "attempts": 1,
       "scores": [
         {
@@ -996,7 +1080,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Where can I download the invoice for order 5521?",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1007,7 +1093,7 @@
       "input_tokens": 117,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.01530800000182353,
+      "latency_ms": 0.016991000023836023,
       "attempts": 1,
       "scores": [
         {
@@ -1018,7 +1104,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: My company needs the VAT number added to last month's receipt.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1029,7 +1117,7 @@
       "input_tokens": 114,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.01063499996689643,
+      "latency_ms": 0.01135299999077688,
       "attempts": 1,
       "scores": [
         {
@@ -1040,7 +1128,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: The app crashes every time I open the reports tab.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1051,7 +1141,7 @@
       "input_tokens": 116,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.013567999985752976,
+      "latency_ms": 0.015230000002475208,
       "attempts": 1,
       "scores": [
         {
@@ -1062,7 +1152,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Export to CSV produces an empty file since the last update.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1073,7 +1165,7 @@
       "input_tokens": 117,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.004242000045451277,
+      "latency_ms": 0.004520999993928854,
       "attempts": 1,
       "scores": [
         {
@@ -1084,7 +1176,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: The checkout page shows an error 500 when I pay with my card.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1095,7 +1189,7 @@
       "input_tokens": 112,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.010250000059386366,
+      "latency_ms": 0.01121500000067499,
       "attempts": 1,
       "scores": [
         {
@@ -1106,7 +1200,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Dark mode makes the save button invisible.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1117,7 +1213,7 @@
       "input_tokens": 115,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.004588000024341454,
+      "latency_ms": 0.005085999987386458,
       "attempts": 1,
       "scores": [
         {
@@ -1128,7 +1224,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: I forgot my password and the reset email never arrives.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1139,7 +1237,7 @@
       "input_tokens": 112,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.004134999926463934,
+      "latency_ms": 0.004439000008460425,
       "attempts": 1,
       "scores": [
         {
@@ -1150,7 +1248,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Please delete my account and all my data.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1161,7 +1261,7 @@
       "input_tokens": 114,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.004589000013766054,
+      "latency_ms": 0.004859000000578817,
       "attempts": 1,
       "scores": [
         {
@@ -1172,7 +1272,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: How do I change the email address on my profile?",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1183,7 +1285,7 @@
       "input_tokens": 114,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.004666000108954904,
+      "latency_ms": 0.005016000017121769,
       "attempts": 1,
       "scores": [
         {
@@ -1194,7 +1296,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: I'm locked out after enabling 2FA on a new phone.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1205,7 +1309,7 @@
       "input_tokens": 113,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.0056610000456203124,
+      "latency_ms": 0.006004999988817872,
       "attempts": 1,
       "scores": [
         {
@@ -1216,7 +1320,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: My parcel has said 'in transit' for nine days.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1227,7 +1333,7 @@
       "input_tokens": 116,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.006670000061603787,
+      "latency_ms": 0.006924000018670995,
       "attempts": 1,
       "scores": [
         {
@@ -1238,7 +1344,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: The courier left the box in the rain and it arrived soaked.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1249,7 +1357,7 @@
       "input_tokens": 114,
       "output_tokens": 2,
       "cost_usd": 0.0,
-      "latency_ms": 0.006736000045748369,
+      "latency_ms": 0.006728999977667627,
       "attempts": 1,
       "scores": [
         {
@@ -1260,7 +1368,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Can you send me the tracking number for order 7710?",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1271,7 +1381,7 @@
       "input_tokens": 115,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.01279199989312474,
+      "latency_ms": 0.01327900000092086,
       "attempts": 1,
       "scores": [
         {
@@ -1282,7 +1392,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Only two of the three items were in the box I received.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1293,7 +1405,7 @@
       "input_tokens": 115,
       "output_tokens": 4,
       "cost_usd": 0.0,
-      "latency_ms": 0.00874199997724645,
+      "latency_ms": 0.008998999987852585,
       "attempts": 1,
       "scores": [
         {
@@ -1304,7 +1416,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: It would be great if I could schedule reports weekly.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1315,7 +1429,7 @@
       "input_tokens": 111,
       "output_tokens": 4,
       "cost_usd": 0.0,
-      "latency_ms": 0.007051000011415454,
+      "latency_ms": 0.007358000004842324,
       "attempts": 1,
       "scores": [
         {
@@ -1326,7 +1440,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Please add an export to Excel option.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1337,7 +1453,7 @@
       "input_tokens": 115,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.012206999940644891,
+      "latency_ms": 0.01300400001014168,
       "attempts": 1,
       "scores": [
         {
@@ -1348,7 +1464,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Any plans for a Finnish language version of the app?",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1359,7 +1477,7 @@
       "input_tokens": 114,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.011948999940614158,
+      "latency_ms": 0.012441999984957874,
       "attempts": 1,
       "scores": [
         {
@@ -1370,7 +1488,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: We need single sign-on with Azure AD for our team.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1381,7 +1501,7 @@
       "input_tokens": 113,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0015009999287940445,
+      "latency_ms": 0.0018149999903016578,
       "attempts": 1,
       "scores": [
         {
@@ -1392,7 +1512,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: I was charged twice for my March subscription.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1403,7 +1525,7 @@
       "input_tokens": 116,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0013700000636163168,
+      "latency_ms": 0.0012680000054388074,
       "attempts": 1,
       "scores": [
         {
@@ -1414,7 +1536,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Can I get a refund for the annual plan I bought yesterday?",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1425,7 +1549,7 @@
       "input_tokens": 114,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.001420000103280472,
+      "latency_ms": 0.0011040000060802413,
       "attempts": 1,
       "scores": [
         {
@@ -1436,7 +1560,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Where can I download the invoice for order 5521?",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1447,7 +1573,7 @@
       "input_tokens": 117,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.00113999999484804,
+      "latency_ms": 0.0028629999917484383,
       "attempts": 1,
       "scores": [
         {
@@ -1458,7 +1584,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: My company needs the VAT number added to last month's receipt.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1469,7 +1597,7 @@
       "input_tokens": 114,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0010040000688604778,
+      "latency_ms": 0.0015309999810142472,
       "attempts": 1,
       "scores": [
         {
@@ -1480,7 +1608,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: The app crashes every time I open the reports tab.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1491,7 +1621,7 @@
       "input_tokens": 116,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.001351000037175254,
+      "latency_ms": 0.001451000002816727,
       "attempts": 1,
       "scores": [
         {
@@ -1502,7 +1632,9 @@
         }
       ],
       "score": 1.0,
-      "passed": true
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Export to CSV produces an empty file since the last update.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1511,248 +1643,6 @@
       "output": "bug",
       "error": null,
       "input_tokens": 117,
-      "output_tokens": 1,
-      "cost_usd": 0.0,
-      "latency_ms": 0.0013889999763705418,
-      "attempts": 1,
-      "scores": [
-        {
-          "scorer": "exact_match",
-          "value": 1.0,
-          "passed": true,
-          "detail": ""
-        }
-      ],
-      "score": 1.0,
-      "passed": true
-    },
-    {
-      "prompt_id": "with-definitions",
-      "model_id": "majority",
-      "case_id": "t08",
-      "output": "bug",
-      "error": null,
-      "input_tokens": 112,
-      "output_tokens": 1,
-      "cost_usd": 0.0,
-      "latency_ms": 0.0013460000900522573,
-      "attempts": 1,
-      "scores": [
-        {
-          "scorer": "exact_match",
-          "value": 1.0,
-          "passed": true,
-          "detail": ""
-        }
-      ],
-      "score": 1.0,
-      "passed": true
-    },
-    {
-      "prompt_id": "with-definitions",
-      "model_id": "majority",
-      "case_id": "t09",
-      "output": "bug",
-      "error": null,
-      "input_tokens": 115,
-      "output_tokens": 1,
-      "cost_usd": 0.0,
-      "latency_ms": 0.0012760000345224398,
-      "attempts": 1,
-      "scores": [
-        {
-          "scorer": "exact_match",
-          "value": 0.0,
-          "passed": false,
-          "detail": "expected one of ['account']"
-        }
-      ],
-      "score": 0.0,
-      "passed": false
-    },
-    {
-      "prompt_id": "with-definitions",
-      "model_id": "majority",
-      "case_id": "t10",
-      "output": "bug",
-      "error": null,
-      "input_tokens": 112,
-      "output_tokens": 1,
-      "cost_usd": 0.0,
-      "latency_ms": 0.0014759999658053857,
-      "attempts": 1,
-      "scores": [
-        {
-          "scorer": "exact_match",
-          "value": 0.0,
-          "passed": false,
-          "detail": "expected one of ['account']"
-        }
-      ],
-      "score": 0.0,
-      "passed": false
-    },
-    {
-      "prompt_id": "with-definitions",
-      "model_id": "majority",
-      "case_id": "t11",
-      "output": "bug",
-      "error": null,
-      "input_tokens": 114,
-      "output_tokens": 1,
-      "cost_usd": 0.0,
-      "latency_ms": 0.0011670000503727351,
-      "attempts": 1,
-      "scores": [
-        {
-          "scorer": "exact_match",
-          "value": 0.0,
-          "passed": false,
-          "detail": "expected one of ['account']"
-        }
-      ],
-      "score": 0.0,
-      "passed": false
-    },
-    {
-      "prompt_id": "with-definitions",
-      "model_id": "majority",
-      "case_id": "t12",
-      "output": "bug",
-      "error": null,
-      "input_tokens": 114,
-      "output_tokens": 1,
-      "cost_usd": 0.0,
-      "latency_ms": 0.001079000071513292,
-      "attempts": 1,
-      "scores": [
-        {
-          "scorer": "exact_match",
-          "value": 0.0,
-          "passed": false,
-          "detail": "expected one of ['account']"
-        }
-      ],
-      "score": 0.0,
-      "passed": false
-    },
-    {
-      "prompt_id": "with-definitions",
-      "model_id": "majority",
-      "case_id": "t13",
-      "output": "bug",
-      "error": null,
-      "input_tokens": 113,
-      "output_tokens": 1,
-      "cost_usd": 0.0,
-      "latency_ms": 0.0009819999604587792,
-      "attempts": 1,
-      "scores": [
-        {
-          "scorer": "exact_match",
-          "value": 0.0,
-          "passed": false,
-          "detail": "expected one of ['shipping']"
-        }
-      ],
-      "score": 0.0,
-      "passed": false
-    },
-    {
-      "prompt_id": "with-definitions",
-      "model_id": "majority",
-      "case_id": "t14",
-      "output": "bug",
-      "error": null,
-      "input_tokens": 116,
-      "output_tokens": 1,
-      "cost_usd": 0.0,
-      "latency_ms": 0.0012460000107239466,
-      "attempts": 1,
-      "scores": [
-        {
-          "scorer": "exact_match",
-          "value": 0.0,
-          "passed": false,
-          "detail": "expected one of ['shipping']"
-        }
-      ],
-      "score": 0.0,
-      "passed": false
-    },
-    {
-      "prompt_id": "with-definitions",
-      "model_id": "majority",
-      "case_id": "t15",
-      "output": "bug",
-      "error": null,
-      "input_tokens": 114,
-      "output_tokens": 1,
-      "cost_usd": 0.0,
-      "latency_ms": 0.0009979999049392063,
-      "attempts": 1,
-      "scores": [
-        {
-          "scorer": "exact_match",
-          "value": 0.0,
-          "passed": false,
-          "detail": "expected one of ['shipping']"
-        }
-      ],
-      "score": 0.0,
-      "passed": false
-    },
-    {
-      "prompt_id": "with-definitions",
-      "model_id": "majority",
-      "case_id": "t16",
-      "output": "bug",
-      "error": null,
-      "input_tokens": 115,
-      "output_tokens": 1,
-      "cost_usd": 0.0,
-      "latency_ms": 0.0010779999684018549,
-      "attempts": 1,
-      "scores": [
-        {
-          "scorer": "exact_match",
-          "value": 0.0,
-          "passed": false,
-          "detail": "expected one of ['shipping']"
-        }
-      ],
-      "score": 0.0,
-      "passed": false
-    },
-    {
-      "prompt_id": "with-definitions",
-      "model_id": "majority",
-      "case_id": "t17",
-      "output": "bug",
-      "error": null,
-      "input_tokens": 115,
-      "output_tokens": 1,
-      "cost_usd": 0.0,
-      "latency_ms": 0.001291999979002867,
-      "attempts": 1,
-      "scores": [
-        {
-          "scorer": "exact_match",
-          "value": 0.0,
-          "passed": false,
-          "detail": "expected one of ['feature_request']"
-        }
-      ],
-      "score": 0.0,
-      "passed": false
-    },
-    {
-      "prompt_id": "with-definitions",
-      "model_id": "majority",
-      "case_id": "t18",
-      "output": "bug",
-      "error": null,
-      "input_tokens": 111,
       "output_tokens": 1,
       "cost_usd": 0.0,
       "latency_ms": 0.0012900000001536682,
@@ -1760,13 +1650,279 @@
       "scores": [
         {
           "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: The checkout page shows an error 500 when I pay with my card.",
+      "prompt_hash": "b49229fe7d95"
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t08",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 112,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0013730000034684053,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 1.0,
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "score": 1.0,
+      "passed": true,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Dark mode makes the save button invisible.",
+      "prompt_hash": "b49229fe7d95"
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t09",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 115,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.002760999990414348,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['account']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: I forgot my password and the reset email never arrives.",
+      "prompt_hash": "b49229fe7d95"
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t10",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 112,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0016110000160551863,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['account']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Please delete my account and all my data.",
+      "prompt_hash": "b49229fe7d95"
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t11",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0010219999921901035,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['account']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: How do I change the email address on my profile?",
+      "prompt_hash": "b49229fe7d95"
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t12",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0012349999849448068,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['account']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: I'm locked out after enabling 2FA on a new phone.",
+      "prompt_hash": "b49229fe7d95"
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t13",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 113,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0011180000001331791,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: My parcel has said 'in transit' for nine days.",
+      "prompt_hash": "b49229fe7d95"
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t14",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 116,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0011589999928673933,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: The courier left the box in the rain and it arrived soaked.",
+      "prompt_hash": "b49229fe7d95"
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t15",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 114,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0012480000179948547,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Can you send me the tracking number for order 7710?",
+      "prompt_hash": "b49229fe7d95"
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t16",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 115,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0011250000113705028,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['shipping']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Only two of the three items were in the box I received.",
+      "prompt_hash": "b49229fe7d95"
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t17",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 115,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0012739999988298223,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
           "value": 0.0,
           "passed": false,
           "detail": "expected one of ['feature_request']"
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: It would be great if I could schedule reports weekly.",
+      "prompt_hash": "b49229fe7d95"
+    },
+    {
+      "prompt_id": "with-definitions",
+      "model_id": "majority",
+      "case_id": "t18",
+      "output": "bug",
+      "error": null,
+      "input_tokens": 111,
+      "output_tokens": 1,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0011850000021240703,
+      "attempts": 1,
+      "scores": [
+        {
+          "scorer": "exact_match",
+          "value": 0.0,
+          "passed": false,
+          "detail": "expected one of ['feature_request']"
+        }
+      ],
+      "score": 0.0,
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Please add an export to Excel option.",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1777,7 +1933,7 @@
       "input_tokens": 115,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.0014529999816659256,
+      "latency_ms": 0.0010529999769914866,
       "attempts": 1,
       "scores": [
         {
@@ -1788,7 +1944,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: Any plans for a Finnish language version of the app?",
+      "prompt_hash": "b49229fe7d95"
     },
     {
       "prompt_id": "with-definitions",
@@ -1799,7 +1957,7 @@
       "input_tokens": 114,
       "output_tokens": 1,
       "cost_usd": 0.0,
-      "latency_ms": 0.001002000090011279,
+      "latency_ms": 0.0014839999948890181,
       "attempts": 1,
       "scores": [
         {
@@ -1810,7 +1968,9 @@
         }
       ],
       "score": 0.0,
-      "passed": false
+      "passed": false,
+      "rendered_prompt": "[system]\nYou route support tickets. Labels:\n- billing: charges, invoices, refunds, payment methods\n- bug: something in the product is broken or behaves incorrectly\n- account: login, password, profile, account access or deletion\n- shipping: delivery status, tracking, damaged or missing parcels\n- feature_request: asks for new functionality that does not exist yet\nAnswer with the label only, in lowercase.\n\n\n[user]\nTicket: We need single sign-on with Azure AD for our team.",
+      "prompt_hash": "b49229fe7d95"
     }
   ]
 }
