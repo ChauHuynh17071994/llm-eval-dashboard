@@ -1,4 +1,4 @@
-"""Command line: ``llm-eval run | report | compare``."""
+"""Command line: ``llm-eval run | report | compare | gate | export | dashboard``."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from .config import load_suite
+from .export import to_csv, to_json
 from .report import (
     compare_runs,
     gate_failures,
@@ -17,7 +18,7 @@ from .report import (
     run_from_json,
 )
 from .runner import run_suite
-from .store import latest_run_id, load_run, save_run
+from .store import latest_run_id, list_runs, load_run, save_run
 
 DEFAULT_DB = "runs/evals.db"
 
@@ -82,6 +83,23 @@ def cmd_gate(args: argparse.Namespace) -> int:
     return 1 if failures else 0
 
 
+def cmd_export(args: argparse.Namespace) -> int:
+    run_id = args.run if args.run is not None else latest_run_id(args.db, args.suite)
+    if run_id is None:
+        print(f"no runs in {args.db}", file=sys.stderr)
+        return 1
+    run = load_run(args.db, run_id)
+    if args.format == "csv":
+        text = to_csv(run)
+    else:
+        label = next((r.label for r in list_runs(args.db) if r.id == run_id), None)
+        text = to_json(run, run_id=run_id, label=label) + "\n"
+    _write(text, args.out)
+    if args.out:
+        print(f"exported run {run_id} ({len(run.results)} results) to {args.out}", file=sys.stderr)
+    return 0
+
+
 def cmd_dashboard(args: argparse.Namespace) -> int:
     import os
     import subprocess
@@ -119,11 +137,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--max-drop", type=float, default=0.0, help="allowed accuracy drop per group, e.g. 0.05"
     )
 
+    export = sub.add_parser("export", help="export a stored run as CSV or JSON")
+    export.add_argument("--run", type=int, help="run id (default: latest)")
+    export.add_argument("--suite", help="restrict 'latest' to this suite name")
+    export.add_argument("--format", choices=["csv", "json"], default="csv")
+
     dashboard = sub.add_parser("dashboard", help="open the Streamlit dashboard")
     dashboard.add_argument("--db", default=DEFAULT_DB, help=f"SQLite path (default {DEFAULT_DB})")
     dashboard.add_argument("--port", type=int, default=8501)
 
-    for p in (run, report, compare, gate):
+    for p in (run, report, compare, gate, export):
         p.add_argument("--db", default=DEFAULT_DB, help=f"SQLite path (default {DEFAULT_DB})")
         p.add_argument("--out", help="write the report to this file instead of stdout")
     return parser
@@ -136,6 +159,7 @@ def main(argv: list[str] | None = None) -> int:
         "report": cmd_report,
         "compare": cmd_compare,
         "gate": cmd_gate,
+        "export": cmd_export,
         "dashboard": cmd_dashboard,
     }
     return handlers[args.command](args)

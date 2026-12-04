@@ -58,3 +58,29 @@ def test_out_writes_file(tmp_path):
     out = tmp_path / "reports" / "run.md"
     assert main(["run", str(suite), "--db", str(tmp_path / "e.db"), "--out", str(out)]) == 0
     assert out.read_text().startswith("## cli-demo (run 1)")
+
+
+def test_export_csv_and_json(tmp_path, capsys):
+    import csv
+
+    suite = tmp_path / "suite.yaml"
+    suite.write_text(SUITE)
+    db = str(tmp_path / "evals.db")
+    assert main(["run", str(suite), "--db", db, "--label", "nightly"]) == 0
+    capsys.readouterr()
+
+    out_csv = tmp_path / "out" / "results.csv"
+    assert main(["export", "--db", db, "--out", str(out_csv)]) == 0
+    rows = list(csv.DictReader(out_csv.open()))
+    assert [r["case_id"] for r in rows] == ["c1", "c2"]
+    assert all(r["passed"] == "1" for r in rows)
+
+    assert main(["export", "--db", db, "--format", "json", "--run", "1"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["run_id"] == 1 and data["label"] == "nightly"
+    assert len(data["results"]) == 2
+
+
+def test_export_without_runs_is_an_error(tmp_path, capsys):
+    assert main(["export", "--db", str(tmp_path / "empty.db")]) == 1
+    assert "no runs" in capsys.readouterr().err
