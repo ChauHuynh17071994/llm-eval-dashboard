@@ -36,6 +36,8 @@ class CaseResult:
     """True when the call succeeded and every scorer passed."""
     rendered_prompt: str = ""
     """System and user prompt as sent, for drilldown."""
+    prompt_hash: str = ""
+    """Content hash of the prompt template (see ``PromptSpec.content_hash``)."""
 
 
 @dataclass
@@ -159,6 +161,7 @@ async def _run_one(
         latency_ms=call.latency_ms,
         attempts=call.attempts,
         rendered_prompt=f"[system]\n{system}\n\n[user]\n{user}" if system else user,
+        prompt_hash=prompt.content_hash(),
     )
     if completion is None:
         return result

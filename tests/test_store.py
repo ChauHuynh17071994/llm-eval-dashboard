@@ -52,3 +52,26 @@ def test_old_database_without_rendered_prompt_is_migrated(tmp_path, run):
     conn.close()
     run_id = save_run(db, run)
     assert load_run(db, run_id).results[1].rendered_prompt.startswith("Label:")
+
+
+def test_prompt_hash_is_stored_per_result(tmp_path, run):
+    suite = make_suite()
+    expected = {p.id: p.content_hash() for p in suite.prompts}
+    assert {r.prompt_id: r.prompt_hash for r in run.results} == expected
+    loaded = load_run(tmp_path / "evals.db", save_run(tmp_path / "evals.db", run))
+    assert [r.prompt_hash for r in loaded.results] == [r.prompt_hash for r in run.results]
+
+
+def test_old_database_without_prompt_hash_is_migrated(tmp_path, run):
+    import sqlite3
+
+    from llm_eval.store import SCHEMA
+
+    db = tmp_path / "old.db"
+    conn = sqlite3.connect(db)
+    conn.executescript(SCHEMA.replace("    prompt_hash   TEXT NOT NULL DEFAULT '',\n", ""))
+    conn.execute("INSERT INTO runs (suite, started_at) VALUES ('tickets', '2026-01-01')")
+    conn.commit()
+    conn.close()
+    run_id = save_run(db, run)
+    assert load_run(db, run_id).results[0].prompt_hash == run.results[0].prompt_hash

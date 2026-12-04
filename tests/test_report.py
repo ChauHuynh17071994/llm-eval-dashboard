@@ -48,3 +48,34 @@ def test_compare_ignores_groups_missing_from_base():
     base = run(models=[{"id": "lazy", "provider": "mock", "model": "m", "params": {}}])
     cmp = compare_runs(base, run())
     assert {g.model_id for g in cmp.groups} == {"lazy"}
+
+
+def test_baseline_json_without_prompt_hash_still_loads():
+    import json
+
+    from llm_eval.report import run_from_json
+
+    data = {
+        "suite": "s",
+        "started_at": "2026-01-01T00:00:00+00:00",
+        "results": [
+            {
+                "prompt_id": "p",
+                "model_id": "m",
+                "case_id": "c",
+                "output": "x",
+                "error": None,
+                "input_tokens": 1,
+                "output_tokens": 1,
+                "cost_usd": None,
+                "latency_ms": 1.0,
+                "attempts": 1,
+                "scores": [],
+                "score": 1.0,
+                "passed": True,
+                "rendered_prompt": "",
+            }
+        ],
+    }
+    run = run_from_json(json.dumps(data))
+    assert run.results[0].prompt_hash == ""
