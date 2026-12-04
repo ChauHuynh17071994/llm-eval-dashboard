@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0 — 2026-12-04
+
+Versioning, export and packaging.
+
+- Prompt content hashes (sha256 of system + template, 12 chars) stored with every result; old databases are migrated in place and older baseline JSON still loads.
+- `compare` and `gate` list prompts whose text changed between the runs.
+- Baselines regenerated with prompt hashes (accuracies unchanged).
+- `llm-eval export --format csv|json` for one row per result or full records.
+- Dockerfile (non-root, CLI + dashboard, example suites and baselines included); CI builds the image, runs an offline suite and gate in it and health-checks the dashboard.
+
+## 0.2.0 — 2026-12-03
+
+Dashboard and CI gate.
+
+- Streamlit dashboard: leaderboard with cost and p50/p95 latency, run-to-run diff of regressed and fixed cases, per-case drilldown with the rendered prompt, output and scorer details.
+- `llm-eval gate` fails when a prompt/model group loses more accuracy than allowed vs a committed baseline JSON; CI gates the offline example suites.
+- Example GitHub Action that gates a suite on pull requests and posts the report as a comment.
+
 ## 0.1.0 — 2026-12-03
 
 Eval engine.
