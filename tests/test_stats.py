@@ -1,6 +1,6 @@
 import pytest
 
-from llm_eval.stats import wilson_interval
+from llm_eval.stats import mcnemar_exact, wilson_interval
 
 
 def test_wilson_matches_reference_values():
@@ -27,3 +27,22 @@ def test_wilson_handles_empty_and_rejects_bad_counts():
     assert wilson_interval(0, 0) == (0.0, 1.0)
     with pytest.raises(ValueError):
         wilson_interval(5, 3)
+
+
+def test_mcnemar_matches_scipy_binomtest():
+    # scipy.stats.binomtest(1, 10, 0.5).pvalue == 0.021484375
+    assert mcnemar_exact(9, 1) == pytest.approx(0.021484375)
+    assert mcnemar_exact(1, 9) == pytest.approx(0.021484375)
+    # 3 vs 2 flips is noise
+    assert mcnemar_exact(3, 2) == 1.0
+
+
+def test_mcnemar_without_discordant_pairs_is_one():
+    assert mcnemar_exact(0, 0) == 1.0
+
+
+def test_mcnemar_single_regression_is_never_significant():
+    assert mcnemar_exact(1, 0) == 1.0
+    assert mcnemar_exact(5, 0) == pytest.approx(0.0625)
+    with pytest.raises(ValueError):
+        mcnemar_exact(-1, 0)

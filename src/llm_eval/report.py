@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass, field
 
 from .runner import CaseResult, RunResult
 from .scorers import Score
+from .stats import mcnemar_exact
 
 
 def _cost(value: float | None) -> str:
@@ -59,6 +60,10 @@ class GroupDelta:
     model_id: str
     base_accuracy: float
     head_accuracy: float
+    regressed: int = 0
+    fixed: int = 0
+    p_value: float = 1.0
+    """Exact McNemar p-value over the paired cases of this group."""
 
     @property
     def delta(self) -> float:
@@ -81,11 +86,6 @@ def _prompt_hashes(run: RunResult) -> dict[str, str]:
 
 def compare_runs(base: RunResult, head: RunResult) -> Comparison:
     base_acc = {(s.prompt_id, s.model_id): s.accuracy for s in base.summary()}
-    groups = [
-        GroupDelta(s.prompt_id, s.model_id, base_acc[(s.prompt_id, s.model_id)], s.accuracy)
-        for s in head.summary()
-        if (s.prompt_id, s.model_id) in base_acc
-    ]
     base_pass = {(r.prompt_id, r.model_id, r.case_id): r.passed for r in base.results}
     regressed, fixed = [], []
     for r in head.results:
@@ -96,6 +96,18 @@ def compare_runs(base: RunResult, head: RunResult) -> Comparison:
             regressed.append(key)
         elif not base_pass[key] and r.passed:
             fixed.append(key)
+    groups = []
+    for s in head.summary():
+        group = (s.prompt_id, s.model_id)
+        if group not in base_acc:
+            continue
+        b = sum(1 for key in regressed if key[:2] == group)
+        c = sum(1 for key in fixed if key[:2] == group)
+        groups.append(
+            GroupDelta(
+                s.prompt_id, s.model_id, base_acc[group], s.accuracy, b, c, mcnemar_exact(b, c)
+            )
+        )
     base_hashes, head_hashes = _prompt_hashes(base), _prompt_hashes(head)
     changed = [
         (prompt_id, base_hashes[prompt_id], head_hash)
@@ -106,11 +118,14 @@ def compare_runs(base: RunResult, head: RunResult) -> Comparison:
 
 
 def markdown_comparison(cmp: Comparison) -> str:
-    lines = ["| prompt | model | base | head | delta |", "|---|---|---:|---:|---:|"]
+    lines = [
+        "| prompt | model | base | head | delta | flips (-/+) | p (McNemar) |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
     for g in cmp.groups:
         lines.append(
             f"| {g.prompt_id} | {g.model_id} | {g.base_accuracy:.0%} | {g.head_accuracy:.0%} "
-            f"| {g.delta:+.0%} |"
+            f"| {g.delta:+.0%} | {g.regressed}/{g.fixed} | {g.p_value:.3f} |"
         )
     lines += ["", f"Regressed cases: {len(cmp.regressed)}, fixed cases: {len(cmp.fixed)}"]
     lines += [f"- regressed: {p} / {m} / {c}" for p, m, c in cmp.regressed]

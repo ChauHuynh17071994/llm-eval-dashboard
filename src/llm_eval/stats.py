@@ -28,3 +28,21 @@ def wilson_interval(passed: int, total: int, z: float = Z_95) -> tuple[float, fl
     low = 0.0 if passed == 0 else max(0.0, centre - half)
     high = 1.0 if passed == total else min(1.0, centre + half)
     return low, high
+
+
+def mcnemar_exact(regressed: int, fixed: int) -> float:
+    """Two-sided exact McNemar p-value for paired pass/fail outcomes.
+
+    Only discordant cases count: ``regressed`` passed before and fail now,
+    ``fixed`` the reverse. Under "no real change" each flip is a fair coin,
+    so the p-value is a two-sided binomial test of ``min(b, c)`` out of
+    ``b + c`` at p = 0.5.
+    """
+    if regressed < 0 or fixed < 0:
+        raise ValueError("counts must be non-negative")
+    n = regressed + fixed
+    if n == 0:
+        return 1.0
+    k = min(regressed, fixed)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2**n
+    return min(1.0, 2 * tail)

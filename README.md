@@ -111,13 +111,15 @@ llm-eval gate baselines/support_tickets.json --max-drop 0.05
 
 FAIL: 1 group(s) dropped more than 0% accuracy
 
-| prompt | model | base | head | delta |
-|---|---|---:|---:|---:|
-| p1 | rules | 100% | 50% | -50% |
+| prompt | model | base | head | delta | flips (-/+) | p (McNemar) |
+|---|---|---:|---:|---:|---:|---:|
+| p1 | rules | 100% | 50% | -50% | 1/0 | 1.000 |
 
 Regressed cases: 1, fixed cases: 0
 - regressed: p1 / rules / c1
 ```
+
+`flips (-/+)` counts the paired cases that regressed and were fixed; the exact McNemar p-value says how likely that split is if nothing really changed. With two cases a 50-point drop is still p = 1.0, which is why small suites need more cases before a delta means much.
 
 When a prompt's text changed between the baseline and the run, the gate report adds a "Prompts changed since base" section with the old and new content hashes.
 

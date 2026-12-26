@@ -104,3 +104,20 @@ def test_compare_ignores_baselines_without_prompt_hashes():
     for r in base.results:
         r.prompt_hash = ""
     assert compare_runs(base, run()).changed_prompts == []
+
+
+def test_compare_counts_flips_and_tests_them_per_group():
+    base = run()
+    head = run(
+        models=[
+            {"id": "good", "provider": "mock", "model": "mock-good", "params": {"default": "bug"}},
+            {"id": "lazy", "provider": "mock", "model": "mock-lazy", "params": {"default": "bug"}},
+        ]
+    )
+    groups = {(g.prompt_id, g.model_id): g for g in compare_runs(base, head).groups}
+    good = groups[("short", "good")]
+    assert (good.regressed, good.fixed) == (1, 0)
+    assert good.p_value == 1.0  # one flip out of two cases is not evidence
+    lazy = groups[("short", "lazy")]
+    assert (lazy.regressed, lazy.fixed) == (0, 1)
+    assert "| 1/0 | 1.000 |" in markdown_comparison(compare_runs(base, head))
