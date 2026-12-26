@@ -59,24 +59,28 @@ pricing:
 scorers:
   - type: exact_match
 
+# Tags (assigned from the ticket text, before measuring):
+#   explicit - names the topic directly (refund, password, crash, tracking, "please add")
+#   implicit - the intent has to be inferred (an empty export, a soaked box, SSO)
+#   overlap  - also uses another queue's vocabulary (paying by card in a bug report)
 cases:
-  - {id: t01, expected: billing, vars: {ticket: "I was charged twice for my March subscription."}}
-  - {id: t02, expected: billing, vars: {ticket: "Can I get a refund for the annual plan I bought yesterday?"}}
-  - {id: t03, expected: billing, vars: {ticket: "Where can I download the invoice for order 5521?"}}
-  - {id: t04, expected: billing, vars: {ticket: "My company needs the VAT number added to last month's receipt."}}
-  - {id: t05, expected: bug, vars: {ticket: "The app crashes every time I open the reports tab."}}
-  - {id: t06, expected: bug, vars: {ticket: "Export to CSV produces an empty file since the last update."}}
-  - {id: t07, expected: bug, vars: {ticket: "The checkout page shows an error 500 when I pay with my card."}}
-  - {id: t08, expected: bug, vars: {ticket: "Dark mode makes the save button invisible."}}
-  - {id: t09, expected: account, vars: {ticket: "I forgot my password and the reset email never arrives."}}
-  - {id: t10, expected: account, vars: {ticket: "Please delete my account and all my data."}}
-  - {id: t11, expected: account, vars: {ticket: "How do I change the email address on my profile?"}}
-  - {id: t12, expected: account, vars: {ticket: "I'm locked out after enabling 2FA on a new phone."}}
-  - {id: t13, expected: shipping, vars: {ticket: "My parcel has said 'in transit' for nine days."}}
-  - {id: t14, expected: shipping, vars: {ticket: "The courier left the box in the rain and it arrived soaked."}}
-  - {id: t15, expected: shipping, vars: {ticket: "Can you send me the tracking number for order 7710?"}}
-  - {id: t16, expected: shipping, vars: {ticket: "Only two of the three items were in the box I received."}}
-  - {id: t17, expected: feature_request, vars: {ticket: "It would be great if I could schedule reports weekly."}}
-  - {id: t18, expected: feature_request, vars: {ticket: "Please add an export to Excel option."}}
-  - {id: t19, expected: feature_request, vars: {ticket: "Any plans for a Finnish language version of the app?"}}
-  - {id: t20, expected: feature_request, vars: {ticket: "We need single sign-on with Azure AD for our team."}}
+  - {id: t01, tags: [explicit], expected: billing, vars: {ticket: "I was charged twice for my March subscription."}}
+  - {id: t02, tags: [explicit], expected: billing, vars: {ticket: "Can I get a refund for the annual plan I bought yesterday?"}}
+  - {id: t03, tags: [explicit], expected: billing, vars: {ticket: "Where can I download the invoice for order 5521?"}}
+  - {id: t04, tags: [implicit], expected: billing, vars: {ticket: "My company needs the VAT number added to last month's receipt."}}
+  - {id: t05, tags: [explicit], expected: bug, vars: {ticket: "The app crashes every time I open the reports tab."}}
+  - {id: t06, tags: [implicit], expected: bug, vars: {ticket: "Export to CSV produces an empty file since the last update."}}
+  - {id: t07, tags: [explicit, overlap], expected: bug, vars: {ticket: "The checkout page shows an error 500 when I pay with my card."}}
+  - {id: t08, tags: [implicit], expected: bug, vars: {ticket: "Dark mode makes the save button invisible."}}
+  - {id: t09, tags: [explicit], expected: account, vars: {ticket: "I forgot my password and the reset email never arrives."}}
+  - {id: t10, tags: [explicit], expected: account, vars: {ticket: "Please delete my account and all my data."}}
+  - {id: t11, tags: [explicit], expected: account, vars: {ticket: "How do I change the email address on my profile?"}}
+  - {id: t12, tags: [explicit, overlap], expected: account, vars: {ticket: "I'm locked out after enabling 2FA on a new phone."}}
+  - {id: t13, tags: [implicit], expected: shipping, vars: {ticket: "My parcel has said 'in transit' for nine days."}}
+  - {id: t14, tags: [implicit], expected: shipping, vars: {ticket: "The courier left the box in the rain and it arrived soaked."}}
+  - {id: t15, tags: [explicit], expected: shipping, vars: {ticket: "Can you send me the tracking number for order 7710?"}}
+  - {id: t16, tags: [implicit], expected: shipping, vars: {ticket: "Only two of the three items were in the box I received."}}
+  - {id: t17, tags: [explicit], expected: feature_request, vars: {ticket: "It would be great if I could schedule reports weekly."}}
+  - {id: t18, tags: [explicit], expected: feature_request, vars: {ticket: "Please add an export to Excel option."}}
+  - {id: t19, tags: [implicit], expected: feature_request, vars: {ticket: "Any plans for a Finnish language version of the app?"}}
+  - {id: t20, tags: [implicit, overlap], expected: feature_request, vars: {ticket: "We need single sign-on with Azure AD for our team."}}

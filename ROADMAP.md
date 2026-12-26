@@ -46,7 +46,7 @@ Small suites make accuracy deltas noisy; these items say how much a number can b
 - [x] `gate --alpha`: only fail on drops that are statistically significant (opt-in)
 - [x] Persist case tags with every result (SQLite migration, JSON baselines)
 - [x] `report --by-tag`: accuracy per tag per prompt/model group
-- [ ] Tag the support-ticket example suite and regenerate the baselines
+- [x] Tag the support-ticket example suite and regenerate the baselines
 - [ ] `llm-eval confusion`: confusion matrix for label-style suites
 - [ ] `gate --max-cost-increase` and `--max-p95-increase` budget checks
 - [ ] `similarity` scorer (difflib ratio with a threshold) for free-text answers
