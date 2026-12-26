@@ -12,7 +12,7 @@ Changing a prompt or switching to a cheaper model is a guess unless you measure 
 
 - **YAML suites**: prompts (with optional system prompt), models, cases, scorers, price table; validated with pydantic (unknown keys, duplicate ids and missing template vars are rejected).
 - **Providers**: Anthropic Messages API and a deterministic **offline mock** (keyword rules, regex extraction, simulated latency and transient failures) so tests and CI need no keys.
-- **Scorers**: `exact_match`, `contains`, `regex`, `json_schema`, `json_fields` (field-level accuracy), and `llm_judge` (rubric, 1–5 verdict, needs a real judge model). Weighted per case.
+- **Scorers**: `exact_match`, `contains`, `regex`, `json_schema`, `json_fields` (field-level accuracy), `similarity` (difflib ratio with a threshold, for short free-text answers), and `llm_judge` (rubric, 1–5 verdict, needs a real judge model). Weighted per case.
 - **Runner**: async matrix with a concurrency limit, retries with exponential backoff on 429/5xx, per-call latency and token usage.
 - **Cost**: USD per call from the price table; unpriced models show `n/a`, never `$0`.
 - **Store + CLI**: SQLite history; `llm-eval run | report | compare | gate` with Markdown or JSON output.

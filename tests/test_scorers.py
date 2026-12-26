@@ -89,3 +89,23 @@ def test_json_fields_rejects_non_objects():
     assert json_fields("nope", EXPECTED, {}).value == 0.0
     with pytest.raises(ValueError):
         json_fields("{}", None, {})
+
+
+def test_similarity_tolerates_small_wording_differences():
+    from llm_eval.scorers import similarity
+
+    s = similarity("Helsinki,  Finland", "helsinki finland", {})
+    assert s.passed and s.value > 0.9
+    assert similarity("Espoo", "Helsinki", {}).passed is False
+    assert "threshold 0.8" in similarity("Espoo", "Helsinki", {}).detail
+
+
+def test_similarity_uses_the_closest_accepted_answer_and_threshold():
+    from llm_eval.scorers import similarity
+
+    s = similarity("colour", ["color", "hue"], {"threshold": 0.9})
+    assert s.value == pytest.approx(10 / 11)
+    assert s.passed
+    assert similarity("colour", ["color"], {"threshold": 0.95}).passed is False
+    with pytest.raises(ValueError):
+        similarity("x", None, {})

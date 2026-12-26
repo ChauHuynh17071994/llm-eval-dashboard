@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import difflib
 import json
 import re
 from collections.abc import Callable
@@ -135,12 +136,37 @@ def json_fields(output: str, expected: Any, options: dict[str, Any]) -> Score:
     return Score("json_fields", value, passed, f"wrong fields: {wrong}" if wrong else "")
 
 
+def similarity(output: str, expected: Any, options: dict[str, Any]) -> Score:
+    """Character-level similarity (difflib ratio, 0-1) to the closest accepted answer.
+
+    For short free-text answers where wording varies a little ("Helsinki,
+    Finland" vs "Helsinki Finland"). Passes at ``threshold`` (default 0.8).
+    Whitespace runs are collapsed before comparing.
+    """
+    accepted = _as_list(options.get("expected", expected))
+    if not accepted:
+        raise ValueError("similarity needs an expected value")
+    threshold = float(options.get("threshold", 0.8))
+
+    def clean(text: str) -> str:
+        return " ".join(_norm(text, options).split())
+
+    got = clean(output)
+    best_ratio, best = max(
+        (difflib.SequenceMatcher(None, got, clean(a)).ratio(), a) for a in accepted
+    )
+    passed = best_ratio >= threshold
+    detail = "" if passed else f"best {best_ratio:.2f} vs {best!r} (threshold {threshold})"
+    return Score("similarity", best_ratio, passed, detail)
+
+
 SCORERS: dict[str, ScorerFn] = {
     "exact_match": exact_match,
     "contains": contains,
     "regex": regex,
     "json_schema": json_schema,
     "json_fields": json_fields,
+    "similarity": similarity,
 }
 
 
