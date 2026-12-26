@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0 — 2026-12-26
+
+Statistics, slicing and budget gates.
+
+- Wilson 95% confidence interval on every group's accuracy in reports.
+- `compare` and `gate` count regressed/fixed cases per group and add an exact McNemar p-value; `gate --alpha` fails only on significant drops.
+- Case tags are stored with every result (old databases migrate in place, old baselines still load) and exported in CSV; `report --by-tag` gives accuracy and a CI per tag.
+- Support-ticket suite tagged explicit / implicit / overlap; baseline regenerated (accuracies unchanged). Measured: keyword baseline 92% on explicit tickets, 50% on implicit, 33% on overlap.
+- `llm-eval confusion` for label-style suites: confusion matrix, per-label precision/recall/F1 and macro F1 (keyword baseline: 0.76).
+- `gate --max-cost-increase` and `--max-p95-ms` budget checks.
+- `similarity` scorer (difflib ratio with a threshold).
+- CI publishes tag slices and the confusion matrix and gates the offline suites on cost.
+
 ## 0.3.0 — 2026-12-04
 
 Versioning, export and packaging.

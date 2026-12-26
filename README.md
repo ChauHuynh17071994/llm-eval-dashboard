@@ -1,6 +1,6 @@
 # llm-eval-dashboard
 
-> **Status:** v0.3.0 — eval engine, Streamlit dashboard, CI gate, prompt versioning, export and Docker are done. Next steps are in [ROADMAP.md](ROADMAP.md).
+> **Status:** v0.4.0 — eval engine, Streamlit dashboard, CI gate, prompt versioning, export, Docker, confidence intervals, significance tests, tag slices, confusion matrix and budget gates are done. Next steps are in [ROADMAP.md](ROADMAP.md).
 
 Compare prompts and models on **accuracy, cost and latency**. Define test suites in YAML, run every prompt × model × case, store results in SQLite, and compare runs to see exactly which cases regressed.
 

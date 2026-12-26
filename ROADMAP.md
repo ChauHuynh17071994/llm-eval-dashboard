@@ -51,4 +51,4 @@ Small suites make accuracy deltas noisy; these items say how much a number can b
 - [x] `gate --max-cost-increase` and `--max-p95-increase` budget checks
 - [x] `similarity` scorer (difflib ratio with a threshold) for free-text answers
 - [x] README: measured per-tag and confusion results
-- [ ] Release 0.4.0
+- [x] Release 0.4.0
