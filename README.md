@@ -40,7 +40,10 @@ flowchart LR
     K --> DB
     DB --> CLI[llm-eval report / compare]
     DB --> X[llm-eval export: CSV / JSON]
+    DB --> T[report --by-tag / confusion]
     DB --> G[llm-eval gate vs baselines/*.json]
+    ST[stats: Wilson CI, McNemar] --> T
+    ST --> G
     DB --> D[Streamlit dashboard]
 ```
 
@@ -164,6 +167,30 @@ Measured with the offline baselines (`llm-eval run ... --model <baseline>`, the 
 | invoice-email-extraction (10 emails, 5 fields) | regex-baseline | 10 | 50% | 0.807 |
 
 The regex baseline fails on the cases a model should handle: non-ISO dates, subtotal vs. total, and the sender address vs. the vendor name.
+
+With 20 cases, the keyword baseline's 75% has a Wilson 95% interval of **53%–89%**: a prompt change has to move accuracy a lot before the difference is more than noise.
+
+**By tag** (`llm-eval report --by-tag`, keyword-baseline, same for both prompts). Tags were assigned from the ticket text before measuring:
+
+| tag | cases | accuracy | 95% CI |
+|---|---:|---:|---:|
+| explicit (names the topic) | 12 | 92% (11/12) | 65%–99% |
+| implicit (intent must be inferred) | 8 | 50% (4/8) | 22%–78% |
+| overlap (uses another queue's words) | 3 | 33% (1/3) | 6%–79% |
+
+The 75% average hides that keyword rules only work when the customer names the topic.
+
+**Confusion** (`llm-eval confusion examples/support_tickets.yaml --model keyword-baseline`), macro F1 **0.76**:
+
+| expected \ predicted | account | billing | bug | feature_request | shipping |
+|---|---:|---:|---:|---:|---:|
+| account | 4 | 0 | 0 | 0 | 0 |
+| billing | 0 | 3 | 1 | 0 | 0 |
+| bug | 0 | 1 | 3 | 0 | 0 |
+| feature_request | 0 | 0 | 2 | 2 | 0 |
+| shipping | 0 | 0 | 1 | 0 | 3 |
+
+`bug` is the fallback label, so it collects every ticket no rule matches: recall 0.75 but precision 0.43.
 
 ## License
 
