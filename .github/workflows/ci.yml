@@ -46,10 +46,17 @@ jobs:
         run: >
           llm-eval run examples/extraction.yaml --model regex-baseline
           --label "${{ github.sha }}" --out reports/extraction.md
+      - name: Slices and confusion matrix
+        run: |
+          llm-eval report --suite support-tickets --by-tag --out reports/support_tickets_tags.md
+          llm-eval confusion examples/support_tickets.yaml --model keyword-baseline \
+            --out reports/support_tickets_confusion.md
       - name: Gate against committed baselines
         run: |
-          llm-eval gate baselines/support_tickets.json --out reports/gate_support_tickets.md
-          llm-eval gate baselines/extraction.json --out reports/gate_extraction.md
+          llm-eval gate baselines/support_tickets.json --max-cost-increase 0 \
+            --out reports/gate_support_tickets.md
+          llm-eval gate baselines/extraction.json --max-cost-increase 0 \
+            --out reports/gate_extraction.md
       - name: Job summary
         if: always()
         run: cat reports/*.md >> "$GITHUB_STEP_SUMMARY"
