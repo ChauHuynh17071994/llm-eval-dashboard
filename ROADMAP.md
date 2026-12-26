@@ -48,6 +48,6 @@ Small suites make accuracy deltas noisy; these items say how much a number can b
 - [x] `report --by-tag`: accuracy per tag per prompt/model group
 - [x] Tag the support-ticket example suite and regenerate the baselines
 - [x] `llm-eval confusion`: confusion matrix for label-style suites
-- [ ] `gate --max-cost-increase` and `--max-p95-increase` budget checks
+- [x] `gate --max-cost-increase` and `--max-p95-increase` budget checks
 - [ ] `similarity` scorer (difflib ratio with a threshold) for free-text answers
 - [ ] README: measured per-tag and confusion results; release 0.4.0

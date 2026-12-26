@@ -112,6 +112,18 @@ class GroupDelta:
     fixed: int = 0
     p_value: float = 1.0
     """Exact McNemar p-value over the paired cases of this group."""
+    base_cost_usd: float | None = None
+    head_cost_usd: float | None = None
+    head_p95_latency_ms: float = 0.0
+
+    @property
+    def cost_increase(self) -> float | None:
+        """Relative cost change (0.1 = 10% more expensive); None when a cost is unknown."""
+        if self.base_cost_usd is None or self.head_cost_usd is None:
+            return None
+        if self.base_cost_usd == 0:
+            return 0.0 if self.head_cost_usd == 0 else float("inf")
+        return self.head_cost_usd / self.base_cost_usd - 1
 
     @property
     def delta(self) -> float:
@@ -133,7 +145,7 @@ def _prompt_hashes(run: RunResult) -> dict[str, str]:
 
 
 def compare_runs(base: RunResult, head: RunResult) -> Comparison:
-    base_acc = {(s.prompt_id, s.model_id): s.accuracy for s in base.summary()}
+    base_groups = {(s.prompt_id, s.model_id): s for s in base.summary()}
     base_pass = {(r.prompt_id, r.model_id, r.case_id): r.passed for r in base.results}
     regressed, fixed = [], []
     for r in head.results:
@@ -147,13 +159,22 @@ def compare_runs(base: RunResult, head: RunResult) -> Comparison:
     groups = []
     for s in head.summary():
         group = (s.prompt_id, s.model_id)
-        if group not in base_acc:
+        if group not in base_groups:
             continue
         b = sum(1 for key in regressed if key[:2] == group)
         c = sum(1 for key in fixed if key[:2] == group)
         groups.append(
             GroupDelta(
-                s.prompt_id, s.model_id, base_acc[group], s.accuracy, b, c, mcnemar_exact(b, c)
+                s.prompt_id,
+                s.model_id,
+                base_groups[group].accuracy,
+                s.accuracy,
+                b,
+                c,
+                mcnemar_exact(b, c),
+                base_cost_usd=base_groups[group].cost_usd,
+                head_cost_usd=s.cost_usd,
+                head_p95_latency_ms=s.p95_latency_ms,
             )
         )
     base_hashes, head_hashes = _prompt_hashes(base), _prompt_hashes(head)
@@ -192,3 +213,35 @@ def gate_failures(cmp: Comparison, max_drop: float, alpha: float | None = None) 
     return [
         g for g in cmp.groups if g.delta < -max_drop - 1e-9 and (alpha is None or g.p_value < alpha)
     ]
+
+
+def budget_failures(
+    cmp: Comparison,
+    max_cost_increase: float | None = None,
+    max_p95_ms: float | None = None,
+) -> list[str]:
+    """Human-readable budget violations per group.
+
+    ``max_cost_increase`` is relative to the baseline (0.1 = 10% more); groups
+    with an unknown cost are skipped. ``max_p95_ms`` is an absolute ceiling on
+    the head run's p95 latency.
+    """
+    problems = []
+    for g in cmp.groups:
+        increase = g.cost_increase
+        over_budget = (
+            max_cost_increase is not None
+            and increase is not None
+            and increase > max_cost_increase + 1e-9
+        )
+        if over_budget:
+            problems.append(
+                f"{g.prompt_id} / {g.model_id}: cost ${g.base_cost_usd:.4f} -> "
+                f"${g.head_cost_usd:.4f} (+{increase:.0%}, allowed +{max_cost_increase:.0%})"
+            )
+        if max_p95_ms is not None and g.head_p95_latency_ms > max_p95_ms:
+            problems.append(
+                f"{g.prompt_id} / {g.model_id}: p95 latency {g.head_p95_latency_ms:.0f} ms "
+                f"> {max_p95_ms:.0f} ms"
+            )
+    return problems

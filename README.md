@@ -126,6 +126,8 @@ Regressed cases: 1, fixed cases: 0
 
 `flips (-/+)` counts the paired cases that regressed and were fixed; the exact McNemar p-value says how likely that split is if nothing really changed. With two cases a 50-point drop is still p = 1.0, which is why small suites need more cases before a delta means much.
 
+Budgets sit in the same gate: `--max-cost-increase 0.1` fails when a group's total cost grows by more than 10% over the baseline (groups with unpriced models are skipped), and `--max-p95-ms 2000` fails when a group's p95 latency is above 2 s. A cheaper model that keeps accuracy passes; a prompt that doubles the token bill does not.
+
 Add `--alpha 0.05` to fail only on drops that are also statistically significant. Use it for suites run against non-deterministic models, where a strict `--max-drop` alone fails on noise; keep the strict gate for deterministic baselines.
 
 When a prompt's text changed between the baseline and the run, the gate report adds a "Prompts changed since base" section with the old and new content hashes.

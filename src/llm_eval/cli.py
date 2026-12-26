@@ -13,6 +13,7 @@ from .config import load_suite
 from .confusion import confusion_matrices, markdown_confusion
 from .export import to_csv, to_json
 from .report import (
+    budget_failures,
     compare_runs,
     gate_failures,
     json_summary,
@@ -93,8 +94,13 @@ def cmd_gate(args: argparse.Namespace) -> int:
         if failures
         else f"PASS: no group dropped {rule}"
     )
+    budget = budget_failures(cmp, args.max_cost_increase, args.max_p95_ms)
+    if budget:
+        verdict += f"\n\nFAIL: {len(budget)} budget check(s)\n" + "".join(
+            f"\n- {problem}" for problem in budget
+        )
     _write(f"## Eval gate: {baseline.suite}\n\n{verdict}\n\n" + markdown_comparison(cmp), args.out)
-    return 1 if failures else 0
+    return 1 if failures or budget else 0
 
 
 def cmd_export(args: argparse.Namespace) -> int:
@@ -194,6 +200,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--alpha",
         type=float,
         help="only fail on drops whose McNemar p-value is below this, e.g. 0.05",
+    )
+    gate.add_argument(
+        "--max-cost-increase",
+        type=float,
+        help="fail when a group's total cost grows by more than this fraction, e.g. 0.1",
+    )
+    gate.add_argument(
+        "--max-p95-ms", type=float, help="fail when a group's p95 latency exceeds this many ms"
     )
 
     export = sub.add_parser("export", help="export a stored run as CSV or JSON")
