@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, field
 
 from .runner import CaseResult, RunResult
 from .scorers import Score
-from .stats import mcnemar_exact
+from .stats import mcnemar_exact, wilson_interval
 
 
 def _cost(value: float | None) -> str:
@@ -28,6 +28,54 @@ def markdown_summary(run: RunResult, title: str | None = None) -> str:
             f"| {s.ci_low:.0%}–{s.ci_high:.0%} | {s.mean_score:.3f} | {_cost(s.cost_usd)} "
             f"| {s.p50_latency_ms:.0f} "
             f"| {s.p95_latency_ms:.0f} | {s.errors} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+UNTAGGED = "(untagged)"
+
+
+@dataclass(frozen=True)
+class TagSummary:
+    prompt_id: str
+    model_id: str
+    tag: str
+    cases: int
+    passed: int
+    accuracy: float
+    ci_low: float
+    ci_high: float
+
+
+def tag_breakdown(run: RunResult) -> list[TagSummary]:
+    """Accuracy per tag per prompt/model group. A case with several tags counts in each."""
+    buckets: dict[tuple[str, str, str], list[bool]] = {}
+    for r in run.results:
+        for tag in r.tags or [UNTAGGED]:
+            buckets.setdefault((r.prompt_id, r.model_id, tag), []).append(r.passed)
+    out = []
+    for (prompt_id, model_id, tag), passes in sorted(buckets.items()):
+        passed = sum(passes)
+        low, high = wilson_interval(passed, len(passes))
+        out.append(
+            TagSummary(
+                prompt_id, model_id, tag, len(passes), passed, passed / len(passes), low, high
+            )
+        )
+    return out
+
+
+def markdown_tag_summary(run: RunResult, title: str | None = None) -> str:
+    lines = [
+        f"## {title or run.suite}: accuracy by tag",
+        "",
+        "| prompt | model | tag | accuracy | 95% CI |",
+        "|---|---|---|---:|---:|",
+    ]
+    for t in tag_breakdown(run):
+        lines.append(
+            f"| {t.prompt_id} | {t.model_id} | {t.tag} | {t.accuracy:.0%} ({t.passed}/{t.cases}) "
+            f"| {t.ci_low:.0%}–{t.ci_high:.0%} |"
         )
     return "\n".join(lines) + "\n"
 

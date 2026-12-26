@@ -121,3 +121,25 @@ def test_compare_counts_flips_and_tests_them_per_group():
     lazy = groups[("short", "lazy")]
     assert (lazy.regressed, lazy.fixed) == (0, 1)
     assert "| 1/0 | 1.000 |" in markdown_comparison(compare_runs(base, head))
+
+
+def test_tag_breakdown_counts_each_tag_and_untagged_cases():
+    from llm_eval.report import UNTAGGED, markdown_tag_summary, tag_breakdown
+
+    cases = [
+        {
+            "id": "c1",
+            "vars": {"text": "I want a refund"},
+            "expected": "billing",
+            "tags": ["a", "b"],
+        },
+        {"id": "c2", "vars": {"text": "App crashes"}, "expected": "bug", "tags": ["a"]},
+        {"id": "c3", "vars": {"text": "Hello"}, "expected": "billing"},
+    ]
+    result = run(cases=cases)
+    rows = {(t.prompt_id, t.model_id, t.tag): t for t in tag_breakdown(result)}
+    good_a = rows[("short", "good", "a")]
+    assert (good_a.passed, good_a.cases) == (2, 2)
+    assert rows[("short", "good", "b")].cases == 1
+    assert rows[("short", "good", UNTAGGED)].accuracy == 0.0
+    assert "| short | good | a | 100% (2/2) |" in markdown_tag_summary(result)

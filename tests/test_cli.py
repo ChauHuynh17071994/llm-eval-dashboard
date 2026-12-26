@@ -84,3 +84,18 @@ def test_export_csv_and_json(tmp_path, capsys):
 def test_export_without_runs_is_an_error(tmp_path, capsys):
     assert main(["export", "--db", str(tmp_path / "empty.db")]) == 1
     assert "no runs" in capsys.readouterr().err
+
+
+def test_report_by_tag_in_markdown_and_json(tmp_path, capsys):
+    import json
+
+    suite = tmp_path / "suite.yaml"
+    suite.write_text(SUITE)
+    db = str(tmp_path / "e.db")
+    assert main(["run", str(suite), "--db", db]) == 0
+    capsys.readouterr()
+    assert main(["report", "--db", db, "--by-tag"]) == 0
+    assert "accuracy by tag" in capsys.readouterr().out
+    assert main(["report", "--db", db, "--by-tag", "--format", "json"]) == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert rows and {"prompt_id", "model_id", "tag", "accuracy", "ci_low"} <= rows[0].keys()

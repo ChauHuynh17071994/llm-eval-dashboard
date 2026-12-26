@@ -18,6 +18,7 @@ Changing a prompt or switching to a cheaper model is a guess unless you measure 
 - **Store + CLI**: SQLite history; `llm-eval run | report | compare | gate` with Markdown or JSON output.
 - **Dashboard** (Streamlit): leaderboard with cost per 1k cases, p50/p95 latency and a Pareto front; run-to-run compare tab with regressed/fixed cases; per-case drilldown showing the exact prompt sent, the output and each scorer's verdict.
 - **CI gate**: `llm-eval gate baseline.json --max-drop 0.05` exits 1 when any prompt/model group loses more accuracy than allowed, and lists the regressed cases. `--alpha` adds an exact McNemar significance test so noisy flips on small suites do not fail the build.
+- **Slicing**: cases carry `tags`; `llm-eval report --by-tag` gives accuracy and a confidence interval per tag, so a weak slice is not hidden by a good average.
 - **Statistics**: Wilson 95% confidence intervals on every accuracy, and per-group regressed/fixed counts with an exact McNemar p-value in comparisons.
 - **Prompt versioning**: every result stores a 12-character content hash of the prompt (system + template). Comparisons and the gate list prompts whose text changed, so a delta is not mistaken for a model regression.
 - **Export**: `llm-eval export --format csv|json` writes one row per result (per-scorer columns flattened) or the full records for pandas, spreadsheets or BI tools.
@@ -53,6 +54,7 @@ llm-eval run examples/support_tickets.yaml --model keyword-baseline --model majo
 llm-eval run examples/extraction.yaml --model regex-baseline
 llm-eval report --format json
 llm-eval compare 1 2              # accuracy delta per prompt/model + regressed cases
+llm-eval report --by-tag          # accuracy per case tag (cases can carry `tags: [...]`)
 
 # with Claude
 cp .env.example .env              # fill in ANTHROPIC_API_KEY

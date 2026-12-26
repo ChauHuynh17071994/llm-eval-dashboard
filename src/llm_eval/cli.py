@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 from .config import load_suite
@@ -15,7 +17,9 @@ from .report import (
     json_summary,
     markdown_comparison,
     markdown_summary,
+    markdown_tag_summary,
     run_from_json,
+    tag_breakdown,
 )
 from .runner import run_suite
 from .store import latest_run_id, list_runs, load_run, save_run
@@ -52,7 +56,13 @@ def cmd_report(args: argparse.Namespace) -> int:
         print(f"no runs in {args.db}", file=sys.stderr)
         return 1
     run = load_run(args.db, run_id)
-    text = json_summary(run) + "\n" if args.format == "json" else markdown_summary(run)
+    if args.by_tag:
+        if args.format == "json":
+            text = json.dumps([asdict(t) for t in tag_breakdown(run)], indent=2) + "\n"
+        else:
+            text = markdown_tag_summary(run)
+    else:
+        text = json_summary(run) + "\n" if args.format == "json" else markdown_summary(run)
     _write(text, args.out)
     return 0
 
@@ -128,6 +138,9 @@ def build_parser() -> argparse.ArgumentParser:
     report.add_argument("--run", type=int, help="run id (default: latest)")
     report.add_argument("--suite", help="restrict 'latest' to this suite name")
     report.add_argument("--format", choices=["md", "json"], default="md")
+    report.add_argument(
+        "--by-tag", action="store_true", help="accuracy per case tag instead of per group"
+    )
 
     compare = sub.add_parser("compare", help="compare two stored runs")
     compare.add_argument("base", type=int)
