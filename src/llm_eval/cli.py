@@ -73,11 +73,14 @@ def cmd_gate(args: argparse.Namespace) -> int:
     if not cmp.groups:
         print("no prompt/model groups in common with the baseline", file=sys.stderr)
         return 2
-    failures = gate_failures(cmp, args.max_drop)
+    failures = gate_failures(cmp, args.max_drop, args.alpha)
+    rule = f"more than {args.max_drop:.0%} accuracy"
+    if args.alpha is not None:
+        rule += f" (McNemar p < {args.alpha:g})"
     verdict = (
-        f"FAIL: {len(failures)} group(s) dropped more than {args.max_drop:.0%} accuracy"
+        f"FAIL: {len(failures)} group(s) dropped {rule}"
         if failures
-        else f"PASS: no group dropped more than {args.max_drop:.0%} accuracy"
+        else f"PASS: no group dropped {rule}"
     )
     _write(f"## Eval gate: {baseline.suite}\n\n{verdict}\n\n" + markdown_comparison(cmp), args.out)
     return 1 if failures else 0
@@ -135,6 +138,11 @@ def build_parser() -> argparse.ArgumentParser:
     gate.add_argument("--run", type=int, help="run to check (default: latest of the suite)")
     gate.add_argument(
         "--max-drop", type=float, default=0.0, help="allowed accuracy drop per group, e.g. 0.05"
+    )
+    gate.add_argument(
+        "--alpha",
+        type=float,
+        help="only fail on drops whose McNemar p-value is below this, e.g. 0.05",
     )
 
     export = sub.add_parser("export", help="export a stored run as CSV or JSON")

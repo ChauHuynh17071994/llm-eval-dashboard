@@ -17,7 +17,8 @@ Changing a prompt or switching to a cheaper model is a guess unless you measure 
 - **Cost**: USD per call from the price table; unpriced models show `n/a`, never `$0`.
 - **Store + CLI**: SQLite history; `llm-eval run | report | compare | gate` with Markdown or JSON output.
 - **Dashboard** (Streamlit): leaderboard with cost per 1k cases, p50/p95 latency and a Pareto front; run-to-run compare tab with regressed/fixed cases; per-case drilldown showing the exact prompt sent, the output and each scorer's verdict.
-- **CI gate**: `llm-eval gate baseline.json --max-drop 0.05` exits 1 when any prompt/model group loses more accuracy than allowed, and lists the regressed cases.
+- **CI gate**: `llm-eval gate baseline.json --max-drop 0.05` exits 1 when any prompt/model group loses more accuracy than allowed, and lists the regressed cases. `--alpha` adds an exact McNemar significance test so noisy flips on small suites do not fail the build.
+- **Statistics**: Wilson 95% confidence intervals on every accuracy, and per-group regressed/fixed counts with an exact McNemar p-value in comparisons.
 - **Prompt versioning**: every result stores a 12-character content hash of the prompt (system + template). Comparisons and the gate list prompts whose text changed, so a delta is not mistaken for a model regression.
 - **Export**: `llm-eval export --format csv|json` writes one row per result (per-scorer columns flattened) or the full records for pandas, spreadsheets or BI tools.
 - **Docker**: one non-root image for the CLI and the dashboard, with the example suites and baselines included; CI builds it and runs a suite inside it.
@@ -120,6 +121,8 @@ Regressed cases: 1, fixed cases: 0
 ```
 
 `flips (-/+)` counts the paired cases that regressed and were fixed; the exact McNemar p-value says how likely that split is if nothing really changed. With two cases a 50-point drop is still p = 1.0, which is why small suites need more cases before a delta means much.
+
+Add `--alpha 0.05` to fail only on drops that are also statistically significant. Use it for suites run against non-deterministic models, where a strict `--max-drop` alone fails on noise; keep the strict gate for deterministic baselines.
 
 When a prompt's text changed between the baseline and the run, the gate report adds a "Prompts changed since base" section with the old and new content hashes.
 

@@ -135,6 +135,12 @@ def markdown_comparison(cmp: Comparison) -> str:
     return "\n".join(lines) + "\n"
 
 
-def gate_failures(cmp: Comparison, max_drop: float) -> list[GroupDelta]:
-    """Groups whose accuracy fell by more than ``max_drop`` (0.05 = five points)."""
-    return [g for g in cmp.groups if g.delta < -max_drop - 1e-9]
+def gate_failures(cmp: Comparison, max_drop: float, alpha: float | None = None) -> list[GroupDelta]:
+    """Groups whose accuracy fell by more than ``max_drop`` (0.05 = five points).
+
+    With ``alpha`` a drop only counts when its McNemar p-value is below it, so
+    a couple of noisy flips on a small suite do not fail the build.
+    """
+    return [
+        g for g in cmp.groups if g.delta < -max_drop - 1e-9 and (alpha is None or g.p_value < alpha)
+    ]
