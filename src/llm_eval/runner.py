@@ -15,6 +15,7 @@ from .cost import completion_cost, total_cost
 from .judge import llm_judge
 from .providers import CompletionRequest, Provider, get_provider
 from .scorers import Score, get_scorer
+from .stats import wilson_interval
 
 
 @dataclass
@@ -52,6 +53,9 @@ class GroupSummary:
     p50_latency_ms: float
     p95_latency_ms: float
     errors: int
+    ci_low: float = 0.0
+    ci_high: float = 1.0
+    """Wilson 95% confidence interval for ``accuracy``."""
 
 
 @dataclass
@@ -68,6 +72,7 @@ class RunResult:
         for (prompt_id, model_id), rows in groups.items():
             latencies = [r.latency_ms for r in rows]
             passed = sum(r.passed for r in rows)
+            ci = wilson_interval(passed, len(rows))
             out.append(
                 GroupSummary(
                     prompt_id=prompt_id,
@@ -80,6 +85,8 @@ class RunResult:
                     p50_latency_ms=percentile(latencies, 50),
                     p95_latency_ms=percentile(latencies, 95),
                     errors=sum(r.error is not None for r in rows),
+                    ci_low=ci[0],
+                    ci_high=ci[1],
                 )
             )
         return out

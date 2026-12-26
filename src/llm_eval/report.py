@@ -17,14 +17,15 @@ def markdown_summary(run: RunResult, title: str | None = None) -> str:
     lines = [
         f"## {title or run.suite}",
         "",
-        "| prompt | model | accuracy | mean score | cost | p50 ms | p95 ms | errors |",
-        "|---|---|---:|---:|---:|---:|---:|---:|",
+        "| prompt | model | accuracy | 95% CI | mean score | cost | p50 ms | p95 ms | errors |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     rows = sorted(run.summary(), key=lambda s: (-s.accuracy, -s.mean_score, s.model_id))
     for s in rows:
         lines.append(
             f"| {s.prompt_id} | {s.model_id} | {s.accuracy:.0%} ({s.passed}/{s.cases}) "
-            f"| {s.mean_score:.3f} | {_cost(s.cost_usd)} | {s.p50_latency_ms:.0f} "
+            f"| {s.ci_low:.0%}–{s.ci_high:.0%} | {s.mean_score:.3f} | {_cost(s.cost_usd)} "
+            f"| {s.p50_latency_ms:.0f} "
             f"| {s.p95_latency_ms:.0f} | {s.errors} |"
         )
     return "\n".join(lines) + "\n"
