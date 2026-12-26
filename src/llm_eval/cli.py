@@ -1,4 +1,4 @@
-"""Command line: ``llm-eval run | report | compare | gate | export | dashboard``."""
+"""Command line: ``llm-eval run | report | compare | gate | export | confusion | dashboard``."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .config import load_suite
+from .confusion import confusion_matrices, markdown_confusion
 from .export import to_csv, to_json
 from .report import (
     compare_runs,
@@ -113,6 +114,43 @@ def cmd_export(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_confusion(args: argparse.Namespace) -> int:
+    suite = load_suite(args.suite)
+    run_id = args.run if args.run is not None else latest_run_id(args.db, suite.name)
+    if run_id is None:
+        print(f"no run of suite {suite.name!r} in {args.db}", file=sys.stderr)
+        return 1
+    try:
+        matrices = confusion_matrices(load_run(args.db, run_id), suite)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    if args.model:
+        matrices = [m for m in matrices if m.model_id in args.model]
+    if args.format == "json":
+        payload = [
+            {
+                "prompt_id": m.prompt_id,
+                "model_id": m.model_id,
+                "labels": m.labels,
+                "counts": [
+                    {"expected": e, "predicted": p, "n": n}
+                    for (e, p), n in sorted(m.counts.items())
+                ],
+                "macro_f1": m.macro_f1(),
+                "per_label": [asdict(s) for s in m.label_stats()],
+            }
+            for m in matrices
+        ]
+        text = json.dumps(payload, indent=2) + "\n"
+    else:
+        text = f"## Confusion: {suite.name} (run {run_id})\n\n" + "\n".join(
+            markdown_confusion(m) for m in matrices
+        )
+    _write(text, args.out)
+    return 0
+
+
 def cmd_dashboard(args: argparse.Namespace) -> int:
     import os
     import subprocess
@@ -163,11 +201,19 @@ def build_parser() -> argparse.ArgumentParser:
     export.add_argument("--suite", help="restrict 'latest' to this suite name")
     export.add_argument("--format", choices=["csv", "json"], default="csv")
 
+    confusion = sub.add_parser(
+        "confusion", help="confusion matrix and per-label F1 for a label-style suite"
+    )
+    confusion.add_argument("suite", help="suite YAML that supplies the expected labels")
+    confusion.add_argument("--run", type=int, help="run id (default: latest of the suite)")
+    confusion.add_argument("--model", action="append", help="only this model id (repeatable)")
+    confusion.add_argument("--format", choices=["md", "json"], default="md")
+
     dashboard = sub.add_parser("dashboard", help="open the Streamlit dashboard")
     dashboard.add_argument("--db", default=DEFAULT_DB, help=f"SQLite path (default {DEFAULT_DB})")
     dashboard.add_argument("--port", type=int, default=8501)
 
-    for p in (run, report, compare, gate, export):
+    for p in (run, report, compare, gate, export, confusion):
         p.add_argument("--db", default=DEFAULT_DB, help=f"SQLite path (default {DEFAULT_DB})")
         p.add_argument("--out", help="write the report to this file instead of stdout")
     return parser
@@ -181,6 +227,7 @@ def main(argv: list[str] | None = None) -> int:
         "compare": cmd_compare,
         "gate": cmd_gate,
         "export": cmd_export,
+        "confusion": cmd_confusion,
         "dashboard": cmd_dashboard,
     }
     return handlers[args.command](args)
