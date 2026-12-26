@@ -38,3 +38,16 @@ Each item is one small, reviewable commit. Stack: Python 3.11+, pydantic, SQLite
 - [x] Dockerfile
   - [x] Image that runs the CLI and the dashboard
   - [x] CI: build the image and run an offline suite inside it
+
+## v0.4 — statistics, slicing and budget gates
+Small suites make accuracy deltas noisy; these items say how much a number can be trusted and where it comes from.
+- [ ] Wilson 95% confidence interval for accuracy in group summaries and reports
+- [ ] McNemar exact test on paired cases in `compare` (p-value per prompt/model group)
+- [ ] `gate --alpha`: only fail on drops that are statistically significant (opt-in)
+- [ ] Persist case tags with every result (SQLite migration, JSON baselines)
+- [ ] `report --by-tag`: accuracy per tag per prompt/model group
+- [ ] Tag the support-ticket example suite and regenerate the baselines
+- [ ] `llm-eval confusion`: confusion matrix for label-style suites
+- [ ] `gate --max-cost-increase` and `--max-p95-increase` budget checks
+- [ ] `similarity` scorer (difflib ratio with a threshold) for free-text answers
+- [ ] README: measured per-tag and confusion results; release 0.4.0
