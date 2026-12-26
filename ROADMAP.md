@@ -44,7 +44,7 @@ Small suites make accuracy deltas noisy; these items say how much a number can b
 - [x] Wilson 95% confidence interval for accuracy in group summaries and reports
 - [x] McNemar exact test on paired cases in `compare` (p-value per prompt/model group)
 - [x] `gate --alpha`: only fail on drops that are statistically significant (opt-in)
-- [ ] Persist case tags with every result (SQLite migration, JSON baselines)
+- [x] Persist case tags with every result (SQLite migration, JSON baselines)
 - [ ] `report --by-tag`: accuracy per tag per prompt/model group
 - [ ] Tag the support-ticket example suite and regenerate the baselines
 - [ ] `llm-eval confusion`: confusion matrix for label-style suites

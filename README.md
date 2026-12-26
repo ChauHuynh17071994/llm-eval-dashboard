@@ -69,7 +69,7 @@ llm-eval export --out reports/latest.csv              # latest run, one row per 
 llm-eval export --run 2 --format json --out run2.json # full records with scorer details
 ```
 
-CSV columns: `suite, started_at, prompt_id, prompt_hash, model_id, case_id, passed, score, output, error, input_tokens, output_tokens, cost_usd, latency_ms, attempts`, then one `score.<scorer>` column per scorer. Unknown costs are empty cells, not zero.
+CSV columns: `suite, started_at, prompt_id, prompt_hash, model_id, case_id, tags, passed, score, output, error, input_tokens, output_tokens, cost_usd, latency_ms, attempts`, then one `score.<scorer>` column per scorer. Unknown costs are empty cells, not zero.
 
 ### Docker
 

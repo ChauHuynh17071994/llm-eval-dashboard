@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from contextlib import closing
 from dataclasses import dataclass
@@ -34,6 +35,7 @@ CREATE TABLE IF NOT EXISTS results (
     passed        INTEGER NOT NULL,
     rendered_prompt TEXT NOT NULL DEFAULT '',
     prompt_hash   TEXT NOT NULL DEFAULT '',
+    tags          TEXT NOT NULL DEFAULT '[]',
     UNIQUE (run_id, prompt_id, model_id, case_id)
 );
 CREATE TABLE IF NOT EXISTS scores (
@@ -69,6 +71,7 @@ def connect(path: str | Path) -> sqlite3.Connection:
 _ADDED_COLUMNS = {
     "rendered_prompt": "TEXT NOT NULL DEFAULT ''",
     "prompt_hash": "TEXT NOT NULL DEFAULT ''",
+    "tags": "TEXT NOT NULL DEFAULT '[]'",
 }
 
 
@@ -92,8 +95,8 @@ def save_run(path: str | Path, run: RunResult, label: str | None = None) -> int:
             result_id = conn.execute(
                 """INSERT INTO results (run_id, prompt_id, model_id, case_id, output, error,
                        input_tokens, output_tokens, cost_usd, latency_ms, attempts, score, passed,
-                       rendered_prompt, prompt_hash)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                       rendered_prompt, prompt_hash, tags)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
                     run_id,
                     r.prompt_id,
@@ -110,6 +113,7 @@ def save_run(path: str | Path, run: RunResult, label: str | None = None) -> int:
                     int(r.passed),
                     r.rendered_prompt,
                     r.prompt_hash,
+                    json.dumps(r.tags),
                 ),
             ).lastrowid
             conn.executemany(
@@ -145,7 +149,7 @@ def load_run(path: str | Path, run_id: int) -> RunResult:
         rows = conn.execute(
             """SELECT id, prompt_id, model_id, case_id, output, error, input_tokens,
                       output_tokens, cost_usd, latency_ms, attempts, score, passed, rendered_prompt,
-                      prompt_hash
+                      prompt_hash, tags
                FROM results WHERE run_id = ? ORDER BY id""",
             (run_id,),
         ).fetchall()
@@ -167,6 +171,7 @@ def load_run(path: str | Path, run_id: int) -> RunResult:
                     passed=bool(row[12]),
                     rendered_prompt=row[13],
                     prompt_hash=row[14],
+                    tags=json.loads(row[15]),
                 )
             )
     return RunResult(suite=info[0], started_at=info[1], results=results)

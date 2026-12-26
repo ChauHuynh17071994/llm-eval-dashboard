@@ -39,6 +39,8 @@ class CaseResult:
     """System and user prompt as sent, for drilldown."""
     prompt_hash: str = ""
     """Content hash of the prompt template (see ``PromptSpec.content_hash``)."""
+    tags: list[str] = field(default_factory=list)
+    """The case's tags, for slicing results (e.g. ``report --by-tag``)."""
 
 
 @dataclass
@@ -169,6 +171,7 @@ async def _run_one(
         attempts=call.attempts,
         rendered_prompt=f"[system]\n{system}\n\n[user]\n{user}" if system else user,
         prompt_hash=prompt.content_hash(),
+        tags=list(case.tags),
     )
     if completion is None:
         return result

@@ -75,3 +75,23 @@ def test_old_database_without_prompt_hash_is_migrated(tmp_path, run):
     conn.close()
     run_id = save_run(db, run)
     assert load_run(db, run_id).results[0].prompt_hash == run.results[0].prompt_hash
+
+
+def test_case_tags_are_stored_and_migrated(tmp_path):
+    import sqlite3
+
+    from llm_eval.store import SCHEMA
+
+    cases = [
+        {"id": "c1", "vars": {"text": "refund"}, "expected": "billing", "tags": ["easy", "en"]},
+        {"id": "c2", "vars": {"text": "crash"}, "expected": "bug"},
+    ]
+    run = asyncio.run(run_suite(make_suite(cases=cases)))
+    assert {r.case_id: r.tags for r in run.results} == {"c1": ["easy", "en"], "c2": []}
+
+    db = tmp_path / "old.db"
+    conn = sqlite3.connect(db)
+    conn.executescript(SCHEMA.replace("    tags          TEXT NOT NULL DEFAULT '[]',\n", ""))
+    conn.close()
+    loaded = load_run(db, save_run(db, run))
+    assert {r.case_id: r.tags for r in loaded.results} == {"c1": ["easy", "en"], "c2": []}
