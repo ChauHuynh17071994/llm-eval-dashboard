@@ -63,6 +63,6 @@ Re-running a suite against a paid API should not pay twice for the same answer, 
 - [x] Paired bootstrap 95% CI for the accuracy delta between two runs
 - [x] Show the delta CI in `compare` and `gate` reports
 - [x] `report --format html`: self-contained HTML report
-- [ ] Dashboard: filter leaderboard and cases by tag
+- [x] Dashboard: filter leaderboard and cases by tag
 - [ ] README: document the cache, subsets and new commands with measured numbers
 - [ ] Release 0.5.0

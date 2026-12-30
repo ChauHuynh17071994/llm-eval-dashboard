@@ -110,3 +110,36 @@ def test_app_cases_tab_shows_prompt_and_output(tmp_path, monkeypatch):
     code = [c.value for c in at.code]
     assert any(v.startswith("Label:") or "Label:" in v for v in code)
     assert "other" in code
+
+
+def tagged_suite():
+    return make_suite(
+        cases=[
+            {"id": "c1", "vars": {"text": "I want a refund"}, "expected": "billing", "tags": ["a"]},
+            {"id": "c2", "vars": {"text": "App crashes"}, "expected": "bug", "tags": ["b"]},
+        ]
+    )
+
+
+def test_filter_by_tag_and_run_tags():
+    from llm_eval.dashboard.data import filter_by_tag, run_tags
+
+    run = asyncio.run(run_suite(tagged_suite()))
+    assert run_tags(run) == ["a", "b"]
+    only_a = filter_by_tag(run, "a")
+    assert {r.case_id for r in only_a.results} == {"c1"}
+    assert filter_by_tag(run, None) is run
+    assert case_rows(only_a)[0]["tags"] == "a"
+
+
+def test_app_tag_filter_scopes_the_leaderboard(tmp_path, monkeypatch):
+    testing = pytest.importorskip("streamlit.testing.v1")
+    db = tmp_path / "evals.db"
+    save_run(db, asyncio.run(run_suite(tagged_suite())))
+    monkeypatch.setenv("LLM_EVAL_DB", str(db))
+    at = testing.AppTest.from_file(str(APP)).run(timeout=30)
+    tag_box = next(s for s in at.sidebar.selectbox if s.label == "Tag")
+    tag_box.set_value("b").run(timeout=30)
+    assert not at.exception
+    assert any("tag b" in h.value for h in at.subheader)
+    assert "4 result(s)" in [c.value for c in at.caption]  # 2 prompts x 2 models x 1 case

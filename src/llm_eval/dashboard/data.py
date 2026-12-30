@@ -8,6 +8,22 @@ from ..report import compare_runs
 from ..runner import RunResult
 
 
+def run_tags(run: RunResult) -> list[str]:
+    """Sorted distinct case tags in a run."""
+    return sorted({t for r in run.results for t in r.tags})
+
+
+def filter_by_tag(run: RunResult, tag: str | None) -> RunResult:
+    """The run restricted to results whose case has ``tag`` (the run itself for None)."""
+    if not tag:
+        return run
+    return RunResult(
+        suite=run.suite,
+        started_at=run.started_at,
+        results=[r for r in run.results if tag in r.tags],
+    )
+
+
 def leaderboard(run: RunResult) -> list[dict[str, Any]]:
     """One row per prompt/model, best accuracy first, cheaper first on ties.
 
@@ -108,6 +124,8 @@ def case_rows(
                 "latency_ms": r.latency_ms,
                 "cost_usd": r.cost_usd,
                 "error": r.error,
+                "tags": ", ".join(r.tags),
+                "cached": r.cached,
             }
         )
     return rows

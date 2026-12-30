@@ -9,7 +9,7 @@ import os
 
 import streamlit as st
 
-from llm_eval.dashboard.data import case_rows, diff_rows, leaderboard
+from llm_eval.dashboard.data import case_rows, diff_rows, filter_by_tag, leaderboard, run_tags
 from llm_eval.store import list_runs, load_run
 
 DB = os.environ.get("LLM_EVAL_DB", "runs/evals.db")
@@ -31,11 +31,18 @@ run_info = st.sidebar.selectbox(
     format_func=lambda r: f"#{r.id} · {r.started_at}" + (f" · {r.label}" if r.label else ""),
 )
 run = load_run(DB, run_info.id)
+tags = run_tags(run)
+tag_filter = None
+if tags:
+    picked_tag = st.sidebar.selectbox("Tag", ["all", *tags])
+    tag_filter = None if picked_tag == "all" else picked_tag
+    run = filter_by_tag(run, tag_filter)
 
 tab_board, tab_diff, tab_cases = st.tabs(["Leaderboard", "Compare runs", "Cases"])
 
 with tab_board:
-    st.subheader(f"Leaderboard · {suite} · run #{run_info.id}")
+    scope = f" · tag {tag_filter}" if tag_filter else ""
+    st.subheader(f"Leaderboard · {suite} · run #{run_info.id}{scope}")
     rows = leaderboard(run)
     best = rows[0]
     c1, c2, c3 = st.columns(3)
@@ -95,7 +102,7 @@ with tab_diff:
                 f"#{r.id} · {r.started_at}" + (f" · {r.label}" if r.label else "")
             ),
         )
-        groups, cases = diff_rows(load_run(DB, base_info.id), run)
+        groups, cases = diff_rows(filter_by_tag(load_run(DB, base_info.id), tag_filter), run)
         st.subheader(f"Run #{base_info.id} → #{run_info.id}")
         regressed = sum(c["status"] == "regressed" for c in cases)
         d1, d2 = st.columns(2)
