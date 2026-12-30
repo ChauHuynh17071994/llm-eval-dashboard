@@ -58,7 +58,7 @@ Re-running a suite against a paid API should not pay twice for the same answer, 
 - [x] Response cache: SQLite store keyed by a hash of provider, model, prompt and sampling params
 - [x] `run --cache PATH`: reuse cached completions, report hits and saved cost
 - [x] `run --tag` / `--case`: run only a subset of the cases
-- [ ] `llm-eval runs`: list stored runs with suite, label, size and accuracy
+- [x] `llm-eval runs`: list stored runs with suite, label, size and accuracy
 - [ ] `llm-eval validate`: check a suite file and print its matrix size without calling models
 - [ ] Paired bootstrap 95% CI for the accuracy delta between two runs
 - [ ] Show the delta CI in `compare` and `gate` reports

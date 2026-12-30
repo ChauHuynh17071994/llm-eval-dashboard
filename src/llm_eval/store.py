@@ -139,6 +139,37 @@ def list_runs(path: str | Path, suite: str | None = None) -> list[RunInfo]:
         return [RunInfo(*row) for row in conn.execute(query + " ORDER BY id", params)]
 
 
+@dataclass(frozen=True)
+class RunStats:
+    info: RunInfo
+    results: int
+    passed: int
+    cached: int
+    cost_usd: float | None
+    """Sum of known costs; None when no result has a cost."""
+
+    @property
+    def accuracy(self) -> float:
+        return self.passed / self.results if self.results else 0.0
+
+
+def run_stats(path: str | Path, suite: str | None = None) -> list[RunStats]:
+    """Per-run totals computed in SQL, for listing many runs without loading them."""
+    query = """SELECT r.id, r.suite, r.started_at, r.label, COUNT(x.id),
+                      COALESCE(SUM(x.passed), 0), COALESCE(SUM(x.cached), 0), SUM(x.cost_usd)
+               FROM runs r LEFT JOIN results x ON x.run_id = r.id"""
+    params: tuple[str, ...] = ()
+    if suite:
+        query += " WHERE r.suite = ?"
+        params = (suite,)
+    query += " GROUP BY r.id ORDER BY r.id"
+    with closing(connect(path)) as conn:
+        return [
+            RunStats(RunInfo(*row[:4]), row[4], row[5], row[6], row[7])
+            for row in conn.execute(query, params)
+        ]
+
+
 def latest_run_id(path: str | Path, suite: str | None = None) -> int | None:
     runs = list_runs(path, suite)
     return runs[-1].id if runs else None

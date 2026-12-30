@@ -126,3 +126,19 @@ def test_run_subset_by_case_and_bad_filter(tmp_path, capsys):
     assert [r.case_id for r in load_run(db, 1).results] == ["c2"]
     assert main(["run", str(suite), "--db", db, "--tag", "missing"]) == 2
     assert "no cases match" in capsys.readouterr().err
+
+
+def test_runs_lists_stored_runs_in_markdown_and_json(tmp_path, capsys):
+    suite = tmp_path / "suite.yaml"
+    suite.write_text(SUITE)
+    db = str(tmp_path / "e.db")
+    assert main(["run", str(suite), "--db", db, "--label", "base"]) == 0
+    assert main(["run", str(suite), "--db", db, "--case", "c1"]) == 0
+    capsys.readouterr()
+    assert main(["runs", "--db", db]) == 0
+    out = capsys.readouterr().out
+    assert "| 1 | cli-demo | base |" in out and "| 2 | 100% | 0 |" in out
+    assert main(["runs", "--db", db, "--last", "1", "--format", "json"]) == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert [(r["id"], r["results"], r["accuracy"]) for r in rows] == [(2, 1, 1.0)]
+    assert rows[0]["cost_usd"] > 0

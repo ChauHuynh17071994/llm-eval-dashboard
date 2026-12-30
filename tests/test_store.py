@@ -108,3 +108,17 @@ def test_old_database_without_cached_column_is_migrated(tmp_path, run):
     conn.close()
     loaded = load_run(db, save_run(db, run))
     assert not any(r.cached for r in loaded.results)
+
+
+def test_run_stats_counts_results_per_run(tmp_path, run):
+    from llm_eval.store import run_stats
+
+    db = tmp_path / "e.db"
+    save_run(db, run, label="a")
+    save_run(db, run)
+    stats = run_stats(db)
+    assert [s.info.id for s in stats] == [1, 2]
+    assert stats[0].results == len(run.results)
+    assert stats[0].passed == sum(r.passed for r in run.results)
+    assert stats[0].info.label == "a" and stats[0].cached == 0
+    assert run_stats(db, suite="other") == []

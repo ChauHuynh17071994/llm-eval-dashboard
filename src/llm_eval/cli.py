@@ -1,4 +1,7 @@
-"""Command line: ``llm-eval run | report | compare | gate | export | confusion | dashboard``."""
+"""Command line for ``llm-eval``.
+
+Commands: run, runs, report, compare, gate, export, confusion, dashboard.
+"""
 
 from __future__ import annotations
 
@@ -25,7 +28,7 @@ from .report import (
     tag_breakdown,
 )
 from .runner import run_suite
-from .store import latest_run_id, list_runs, load_run, save_run
+from .store import latest_run_id, list_runs, load_run, run_stats, save_run
 
 DEFAULT_DB = "runs/evals.db"
 
@@ -174,6 +177,38 @@ def cmd_confusion(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_runs(args: argparse.Namespace) -> int:
+    stats = run_stats(args.db, args.suite)
+    if args.last:
+        stats = stats[-args.last :]
+    if args.format == "json":
+        payload = [
+            {
+                **asdict(s.info),
+                "results": s.results,
+                "passed": s.passed,
+                "accuracy": s.accuracy,
+                "cached": s.cached,
+                "cost_usd": s.cost_usd,
+            }
+            for s in stats
+        ]
+        _write(json.dumps(payload, indent=2) + "\n", args.out)
+        return 0
+    lines = [
+        "| run | suite | label | started | results | accuracy | cached | cost |",
+        "|---:|---|---|---|---:|---:|---:|---:|",
+    ]
+    for s in stats:
+        cost = "n/a" if s.cost_usd is None else f"${s.cost_usd:.4f}"
+        lines.append(
+            f"| {s.info.id} | {s.info.suite} | {s.info.label or ''} | {s.info.started_at} "
+            f"| {s.results} | {s.accuracy:.0%} | {s.cached} | {cost} |"
+        )
+    _write("\n".join(lines) + "\n", args.out)
+    return 0
+
+
 def cmd_dashboard(args: argparse.Namespace) -> int:
     import os
     import subprocess
@@ -247,11 +282,16 @@ def build_parser() -> argparse.ArgumentParser:
     confusion.add_argument("--model", action="append", help="only this model id (repeatable)")
     confusion.add_argument("--format", choices=["md", "json"], default="md")
 
+    runs = sub.add_parser("runs", help="list stored runs with size, accuracy and cost")
+    runs.add_argument("--suite", help="only runs of this suite")
+    runs.add_argument("--last", type=int, help="only the N most recent runs")
+    runs.add_argument("--format", choices=["md", "json"], default="md")
+
     dashboard = sub.add_parser("dashboard", help="open the Streamlit dashboard")
     dashboard.add_argument("--db", default=DEFAULT_DB, help=f"SQLite path (default {DEFAULT_DB})")
     dashboard.add_argument("--port", type=int, default=8501)
 
-    for p in (run, report, compare, gate, export, confusion):
+    for p in (run, report, compare, gate, export, confusion, runs):
         p.add_argument("--db", default=DEFAULT_DB, help=f"SQLite path (default {DEFAULT_DB})")
         p.add_argument("--out", help="write the report to this file instead of stdout")
     return parser
@@ -266,6 +306,7 @@ def main(argv: list[str] | None = None) -> int:
         "gate": cmd_gate,
         "export": cmd_export,
         "confusion": cmd_confusion,
+        "runs": cmd_runs,
         "dashboard": cmd_dashboard,
     }
     return handlers[args.command](args)
