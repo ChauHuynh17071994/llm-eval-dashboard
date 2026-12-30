@@ -99,3 +99,18 @@ def test_report_by_tag_in_markdown_and_json(tmp_path, capsys):
     assert main(["report", "--db", db, "--by-tag", "--format", "json"]) == 0
     rows = json.loads(capsys.readouterr().out)
     assert rows and {"prompt_id", "model_id", "tag", "accuracy", "ci_low"} <= rows[0].keys()
+
+
+def test_run_with_cache_reports_hits_and_persists_the_flag(tmp_path, capsys):
+    from llm_eval.store import load_run
+
+    suite = tmp_path / "suite.yaml"
+    suite.write_text(SUITE)
+    db, cache = str(tmp_path / "e.db"), str(tmp_path / "cache.db")
+    assert main(["run", str(suite), "--db", db, "--cache", cache]) == 0
+    assert "cache: 0/2 hits, saved $0.0000" in capsys.readouterr().err
+    assert main(["run", str(suite), "--db", db, "--cache", cache]) == 0
+    err = capsys.readouterr().err
+    assert "cache: 2/2 hits" in err and "saved $0.0000" not in err
+    assert [r.cached for r in load_run(db, 1).results] == [False, False]
+    assert [r.cached for r in load_run(db, 2).results] == [True, True]

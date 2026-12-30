@@ -95,3 +95,16 @@ def test_case_tags_are_stored_and_migrated(tmp_path):
     conn.close()
     loaded = load_run(db, save_run(db, run))
     assert {r.case_id: r.tags for r in loaded.results} == {"c1": ["easy", "en"], "c2": []}
+
+
+def test_old_database_without_cached_column_is_migrated(tmp_path, run):
+    import sqlite3
+
+    from llm_eval.store import SCHEMA
+
+    db = tmp_path / "old.db"
+    conn = sqlite3.connect(db)
+    conn.executescript(SCHEMA.replace("    cached        INTEGER NOT NULL DEFAULT 0,\n", ""))
+    conn.close()
+    loaded = load_run(db, save_run(db, run))
+    assert not any(r.cached for r in loaded.results)

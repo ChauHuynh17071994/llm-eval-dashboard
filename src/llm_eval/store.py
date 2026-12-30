@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS results (
     rendered_prompt TEXT NOT NULL DEFAULT '',
     prompt_hash   TEXT NOT NULL DEFAULT '',
     tags          TEXT NOT NULL DEFAULT '[]',
+    cached        INTEGER NOT NULL DEFAULT 0,
     UNIQUE (run_id, prompt_id, model_id, case_id)
 );
 CREATE TABLE IF NOT EXISTS scores (
@@ -72,6 +73,7 @@ _ADDED_COLUMNS = {
     "rendered_prompt": "TEXT NOT NULL DEFAULT ''",
     "prompt_hash": "TEXT NOT NULL DEFAULT ''",
     "tags": "TEXT NOT NULL DEFAULT '[]'",
+    "cached": "INTEGER NOT NULL DEFAULT 0",
 }
 
 
@@ -95,8 +97,8 @@ def save_run(path: str | Path, run: RunResult, label: str | None = None) -> int:
             result_id = conn.execute(
                 """INSERT INTO results (run_id, prompt_id, model_id, case_id, output, error,
                        input_tokens, output_tokens, cost_usd, latency_ms, attempts, score, passed,
-                       rendered_prompt, prompt_hash, tags)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                       rendered_prompt, prompt_hash, tags, cached)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
                     run_id,
                     r.prompt_id,
@@ -114,6 +116,7 @@ def save_run(path: str | Path, run: RunResult, label: str | None = None) -> int:
                     r.rendered_prompt,
                     r.prompt_hash,
                     json.dumps(r.tags),
+                    int(r.cached),
                 ),
             ).lastrowid
             conn.executemany(
@@ -149,7 +152,7 @@ def load_run(path: str | Path, run_id: int) -> RunResult:
         rows = conn.execute(
             """SELECT id, prompt_id, model_id, case_id, output, error, input_tokens,
                       output_tokens, cost_usd, latency_ms, attempts, score, passed, rendered_prompt,
-                      prompt_hash, tags
+                      prompt_hash, tags, cached
                FROM results WHERE run_id = ? ORDER BY id""",
             (run_id,),
         ).fetchall()
@@ -172,6 +175,7 @@ def load_run(path: str | Path, run_id: int) -> RunResult:
                     rendered_prompt=row[13],
                     prompt_hash=row[14],
                     tags=json.loads(row[15]),
+                    cached=bool(row[16]),
                 )
             )
     return RunResult(suite=info[0], started_at=info[1], results=results)

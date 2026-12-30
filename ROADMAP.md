@@ -56,7 +56,7 @@ Small suites make accuracy deltas noisy; these items say how much a number can b
 ## v0.5 — cost control and day-to-day workflow
 Re-running a suite against a paid API should not pay twice for the same answer, and common chores should be one command.
 - [x] Response cache: SQLite store keyed by a hash of provider, model, prompt and sampling params
-- [ ] `run --cache PATH`: reuse cached completions, report hits and saved cost
+- [x] `run --cache PATH`: reuse cached completions, report hits and saved cost
 - [ ] `run --tag` / `--case`: run only a subset of the cases
 - [ ] `llm-eval runs`: list stored runs with suite, label, size and accuracy
 - [ ] `llm-eval validate`: check a suite file and print its matrix size without calling models

@@ -9,6 +9,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
+from .cache import ResponseCache
 from .config import load_suite
 from .confusion import confusion_matrices, markdown_confusion
 from .export import to_csv, to_json
@@ -45,11 +46,21 @@ def cmd_run(args: argparse.Namespace) -> int:
             print(f"unknown model ids: {', '.join(sorted(unknown))}", file=sys.stderr)
             return 2
         suite = suite.model_copy(update={"models": [m for m in suite.models if m.id in args.model]})
-    run = asyncio.run(run_suite(suite))
+    cache = ResponseCache(args.cache) if args.cache else None
+    run = asyncio.run(run_suite(suite, cache=cache))
     run_id = save_run(args.db, run, label=args.label)
     print(f"saved run {run_id} ({len(run.results)} results) to {args.db}", file=sys.stderr)
+    if cache is not None:
+        print(cache_line(run), file=sys.stderr)
     _write(markdown_summary(run, title=f"{suite.name} (run {run_id})"), args.out)
     return 0
+
+
+def cache_line(run) -> str:
+    """One-line cache summary: hits out of results and the API cost they avoided."""
+    hits = [r for r in run.results if r.cached]
+    saved = sum(r.cost_usd or 0.0 for r in hits)
+    return f"cache: {len(hits)}/{len(run.results)} hits, saved ${saved:.4f}"
 
 
 def cmd_report(args: argparse.Namespace) -> int:
@@ -176,6 +187,11 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--label", help="free-text label for this run, e.g. a git sha")
     run.add_argument(
         "--model", action="append", help="only run this model id (repeatable; default: all)"
+    )
+    run.add_argument(
+        "--cache",
+        metavar="PATH",
+        help="SQLite response cache: reuse completions stored there and add new ones",
     )
 
     report = sub.add_parser("report", help="print the summary of a stored run")
