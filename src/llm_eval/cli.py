@@ -60,7 +60,7 @@ def cache_line(run) -> str:
     """One-line cache summary: hits out of results and the API cost they avoided."""
     hits = [r for r in run.results if r.cached]
     saved = sum(r.cost_usd or 0.0 for r in hits)
-    return f"cache: {len(hits)}/{len(run.results)} hits, saved ${saved:.4f}"
+    return f"cache: {len(hits)}/{len(run.results)} hits, saved ${saved:.6f}"
 
 
 def cmd_report(args: argparse.Namespace) -> int:
