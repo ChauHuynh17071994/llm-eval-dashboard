@@ -7,6 +7,8 @@ by several points. These helpers say how much of a number is noise.
 from __future__ import annotations
 
 import math
+import random
+from collections.abc import Sequence
 
 Z_95 = 1.959963984540054
 
@@ -46,3 +48,33 @@ def mcnemar_exact(regressed: int, fixed: int) -> float:
     k = min(regressed, fixed)
     tail = sum(math.comb(n, i) for i in range(k + 1)) / 2**n
     return min(1.0, 2 * tail)
+
+
+def paired_bootstrap_delta(
+    pairs: Sequence[tuple[bool, bool]],
+    *,
+    resamples: int = 2000,
+    confidence: float = 0.95,
+    seed: int = 0,
+) -> tuple[float, float]:
+    """Percentile bootstrap CI for ``head accuracy - base accuracy`` over paired cases.
+
+    ``pairs`` holds one ``(base_passed, head_passed)`` per case present in both
+    runs. Cases are resampled with replacement, keeping each pair together, so
+    the interval reflects that both runs saw the same questions. A fixed seed
+    makes reports reproducible.
+    """
+    if not pairs:
+        return 0.0, 0.0
+    if not 0 < confidence < 1:
+        raise ValueError("confidence must be between 0 and 1")
+    diffs = [int(h) - int(b) for b, h in pairs]
+    if all(d == diffs[0] for d in diffs):
+        return float(diffs[0]), float(diffs[0])
+    rng = random.Random(seed)
+    n = len(diffs)
+    means = sorted(sum(rng.choices(diffs, k=n)) / n for _ in range(resamples))
+    tail = (1 - confidence) / 2
+    low = means[int(math.floor(tail * (resamples - 1)))]
+    high = means[int(math.ceil((1 - tail) * (resamples - 1)))]
+    return low, high

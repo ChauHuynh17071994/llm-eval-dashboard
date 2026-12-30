@@ -60,7 +60,7 @@ Re-running a suite against a paid API should not pay twice for the same answer, 
 - [x] `run --tag` / `--case`: run only a subset of the cases
 - [x] `llm-eval runs`: list stored runs with suite, label, size and accuracy
 - [x] `llm-eval validate`: check a suite file and print its matrix size without calling models
-- [ ] Paired bootstrap 95% CI for the accuracy delta between two runs
+- [x] Paired bootstrap 95% CI for the accuracy delta between two runs
 - [ ] Show the delta CI in `compare` and `gate` reports
 - [ ] `report --format html`: self-contained HTML report
 - [ ] Dashboard: filter leaderboard and cases by tag

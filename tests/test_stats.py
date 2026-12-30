@@ -46,3 +46,28 @@ def test_mcnemar_single_regression_is_never_significant():
     assert mcnemar_exact(5, 0) == pytest.approx(0.0625)
     with pytest.raises(ValueError):
         mcnemar_exact(-1, 0)
+
+
+def test_paired_bootstrap_delta_brackets_the_observed_delta():
+    from llm_eval.stats import paired_bootstrap_delta
+
+    # 20 paired cases: 9 regressed, 1 fixed, 10 unchanged -> observed delta -40 points
+    pairs = [(True, False)] * 9 + [(False, True)] + [(True, True)] * 7 + [(False, False)] * 3
+    low, high = paired_bootstrap_delta(pairs)
+    assert low < -0.40 < high
+    assert high < 0  # a clear regression: the whole interval is below zero
+    assert paired_bootstrap_delta(pairs) == (low, high)  # seeded, reproducible
+
+
+def test_paired_bootstrap_delta_edge_cases():
+    import pytest
+
+    from llm_eval.stats import paired_bootstrap_delta
+
+    assert paired_bootstrap_delta([]) == (0.0, 0.0)
+    assert paired_bootstrap_delta([(True, True)] * 5) == (0.0, 0.0)
+    assert paired_bootstrap_delta([(False, True)] * 3) == (1.0, 1.0)
+    low, high = paired_bootstrap_delta([(True, False), (False, True)] * 5)
+    assert low < 0 < high  # balanced flips: no evidence of change
+    with pytest.raises(ValueError):
+        paired_bootstrap_delta([(True, False)], confidence=1.5)
