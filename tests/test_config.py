@@ -88,3 +88,23 @@ def test_prompt_content_hash_is_stable_and_content_based():
     assert a.content_hash() != PromptSpec(id="p1", template="Label: {text}").content_hash()
     with_system = PromptSpec(id="p1", template="Classify: {text}", system="Be brief.")
     assert with_system.content_hash() != a.content_hash()
+
+
+def test_subset_by_tag_and_case_id():
+    import pytest
+    from conftest import make_suite
+
+    cases = [
+        {"id": "a", "vars": {"text": "x"}, "expected": "bug", "tags": ["easy"]},
+        {"id": "b", "vars": {"text": "y"}, "expected": "bug", "tags": ["hard", "en"]},
+        {"id": "c", "vars": {"text": "z"}, "expected": "bug", "tags": ["en"]},
+    ]
+    suite = make_suite(cases=cases)
+    assert [c.id for c in suite.subset(tags=["en"]).cases] == ["b", "c"]
+    assert [c.id for c in suite.subset(case_ids=["c", "a"]).cases] == ["a", "c"]
+    assert [c.id for c in suite.subset(tags=["en"], case_ids=["a", "b"]).cases] == ["b"]
+    assert len(suite.cases) == 3  # the original is untouched
+    with pytest.raises(ValueError, match="unknown case ids: nope"):
+        suite.subset(case_ids=["nope"])
+    with pytest.raises(ValueError, match="no cases match"):
+        suite.subset(tags=["missing"])

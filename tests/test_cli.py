@@ -114,3 +114,15 @@ def test_run_with_cache_reports_hits_and_persists_the_flag(tmp_path, capsys):
     assert "cache: 2/2 hits" in err and "saved $0.000000" not in err
     assert [r.cached for r in load_run(db, 1).results] == [False, False]
     assert [r.cached for r in load_run(db, 2).results] == [True, True]
+
+
+def test_run_subset_by_case_and_bad_filter(tmp_path, capsys):
+    from llm_eval.store import load_run
+
+    suite = tmp_path / "suite.yaml"
+    suite.write_text(SUITE)
+    db = str(tmp_path / "e.db")
+    assert main(["run", str(suite), "--db", db, "--case", "c2"]) == 0
+    assert [r.case_id for r in load_run(db, 1).results] == ["c2"]
+    assert main(["run", str(suite), "--db", db, "--tag", "missing"]) == 2
+    assert "no cases match" in capsys.readouterr().err

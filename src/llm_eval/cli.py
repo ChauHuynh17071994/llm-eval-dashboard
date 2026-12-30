@@ -46,6 +46,12 @@ def cmd_run(args: argparse.Namespace) -> int:
             print(f"unknown model ids: {', '.join(sorted(unknown))}", file=sys.stderr)
             return 2
         suite = suite.model_copy(update={"models": [m for m in suite.models if m.id in args.model]})
+    if args.tag or args.case:
+        try:
+            suite = suite.subset(tags=args.tag, case_ids=args.case)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
     cache = ResponseCache(args.cache) if args.cache else None
     run = asyncio.run(run_suite(suite, cache=cache))
     run_id = save_run(args.db, run, label=args.label)
@@ -188,6 +194,8 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument(
         "--model", action="append", help="only run this model id (repeatable; default: all)"
     )
+    run.add_argument("--tag", action="append", help="only cases with this tag (repeatable)")
+    run.add_argument("--case", action="append", help="only this case id (repeatable)")
     run.add_argument(
         "--cache",
         metavar="PATH",

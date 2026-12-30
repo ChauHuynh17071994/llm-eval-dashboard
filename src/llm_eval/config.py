@@ -116,6 +116,24 @@ class Suite(_Strict):
                     )
         return self
 
+    def subset(self, tags: list[str] | None = None, case_ids: list[str] | None = None) -> Suite:
+        """Copy of the suite with only the cases that have any of ``tags`` or one of ``case_ids``.
+
+        Both filters are optional; given together a case must match both.
+        Unknown case ids and an empty result raise ``ValueError``.
+        """
+        cases = self.cases
+        if case_ids:
+            unknown = set(case_ids) - {c.id for c in cases}
+            if unknown:
+                raise ValueError(f"unknown case ids: {', '.join(sorted(unknown))}")
+            cases = [c for c in cases if c.id in case_ids]
+        if tags:
+            cases = [c for c in cases if set(c.tags) & set(tags)]
+        if not cases:
+            raise ValueError("no cases match the given --tag/--case filters")
+        return self.model_copy(update={"cases": cases})
+
     def scorers_for(self, case: Case) -> list[ScorerSpec]:
         return case.scorers if case.scorers is not None else self.scorers
 
