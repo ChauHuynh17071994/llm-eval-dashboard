@@ -64,5 +64,5 @@ Re-running a suite against a paid API should not pay twice for the same answer, 
 - [x] Show the delta CI in `compare` and `gate` reports
 - [x] `report --format html`: self-contained HTML report
 - [x] Dashboard: filter leaderboard and cases by tag
-- [ ] README: document the cache, subsets and new commands with measured numbers
+- [x] README: document the cache, subsets and new commands with measured numbers
 - [ ] Release 0.5.0

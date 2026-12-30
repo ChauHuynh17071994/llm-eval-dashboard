@@ -1,6 +1,6 @@
 # llm-eval-dashboard
 
-> **Status:** v0.4.0 — eval engine, Streamlit dashboard, CI gate, prompt versioning, export, Docker, confidence intervals, significance tests, tag slices, confusion matrix and budget gates are done. Next steps are in [ROADMAP.md](ROADMAP.md).
+> **Status:** v0.5.0 — eval engine, Streamlit dashboard, CI gate, prompt versioning, export, Docker, confidence intervals, significance tests, tag slices, confusion matrix, budget gates, a response cache and workflow commands are done. Next steps are in [ROADMAP.md](ROADMAP.md).
 
 Compare prompts and models on **accuracy, cost and latency**. Define test suites in YAML, run every prompt × model × case, store results in SQLite, and compare runs to see exactly which cases regressed.
 
@@ -15,14 +15,16 @@ Changing a prompt or switching to a cheaper model is a guess unless you measure 
 - **Scorers**: `exact_match`, `contains`, `regex`, `json_schema`, `json_fields` (field-level accuracy), `similarity` (difflib ratio with a threshold, for short free-text answers), and `llm_judge` (rubric, 1–5 verdict, needs a real judge model). Weighted per case.
 - **Runner**: async matrix with a concurrency limit, retries with exponential backoff on 429/5xx, per-call latency and token usage.
 - **Cost**: USD per call from the price table; unpriced models show `n/a`, never `$0`.
-- **Store + CLI**: SQLite history; `llm-eval run | report | compare | gate` with Markdown or JSON output.
+- **Store + CLI**: SQLite history; `llm-eval validate | run | runs | report | compare | gate | export | confusion` with Markdown, JSON or HTML output.
 - **Dashboard** (Streamlit): leaderboard with cost per 1k cases, p50/p95 latency and a Pareto front; run-to-run compare tab with regressed/fixed cases; per-case drilldown showing the exact prompt sent, the output and each scorer's verdict.
 - **CI gate**: `llm-eval gate baseline.json --max-drop 0.05` exits 1 when any prompt/model group loses more accuracy than allowed, and lists the regressed cases. `--alpha` adds an exact McNemar significance test so noisy flips on small suites do not fail the build.
 - **Slicing**: cases carry `tags`; `llm-eval report --by-tag` gives accuracy and a confidence interval per tag, so a weak slice is not hidden by a good average.
 - **Confusion matrix**: `llm-eval confusion suite.yaml` for label-style suites: expected × predicted counts (unknown outputs in an `(other)` column), precision, recall, F1 per label and macro F1.
-- **Statistics**: Wilson 95% confidence intervals on every accuracy, and per-group regressed/fixed counts with an exact McNemar p-value in comparisons.
+- **Statistics**: Wilson 95% confidence intervals on every accuracy; in comparisons, per-group regressed/fixed counts with an exact McNemar p-value and a seeded paired bootstrap 95% CI of the accuracy delta.
 - **Prompt versioning**: every result stores a 12-character content hash of the prompt (system + template). Comparisons and the gate list prompts whose text changed, so a delta is not mistaken for a model regression.
 - **Export**: `llm-eval export --format csv|json` writes one row per result (per-scorer columns flattened) or the full records for pandas, spreadsheets or BI tools.
+- **Response cache**: `run --cache cache.db` reuses stored completions keyed by a sha256 of provider, params, model, rendered prompt, sampling settings and case; any edit misses the cache, failed calls are never stored, and the original latency is kept so latency gates still work.
+- **Workflow commands**: `llm-eval validate` checks a suite and prints its call count and which models need an API key without calling anything; `run --tag/--case` runs a subset; `llm-eval runs` lists stored runs with accuracy, cache hits and cost; `report --format html` writes a self-contained page with every failed case.
 - **Docker**: one non-root image for the CLI and the dashboard, with the example suites and baselines included; CI builds it and runs a suite inside it.
 
 ## Architecture
@@ -31,7 +33,8 @@ Changing a prompt or switching to a cheaper model is a guess unless you measure 
 flowchart LR
     Y[suite.yaml] --> C[config: pydantic Suite]
     C --> R[runner: prompts x models x cases]
-    R -->|CompletionRequest| P{provider}
+    R -->|CompletionRequest| CA[(response cache)]
+    CA -->|miss| P{provider}
     P --> A[Anthropic API]
     P --> M[offline mock]
     R --> S[scorers + llm_judge]
@@ -54,6 +57,7 @@ pip install -e ".[dev]"          # add [anthropic] for real models
 pytest -q
 
 # offline: no API key needed
+llm-eval validate examples/support_tickets.yaml   # matrix size, models needing keys
 llm-eval run examples/support_tickets.yaml --model keyword-baseline --model majority
 llm-eval run examples/extraction.yaml --model regex-baseline
 llm-eval report --format json
@@ -68,6 +72,17 @@ llm-eval run examples/support_tickets.yaml --model claude-haiku --label haiku-v1
 ```
 
 Results go to `runs/evals.db` (change with `--db`).
+
+### Cache, subsets and run history
+
+```bash
+llm-eval run examples/support_tickets.yaml --cache runs/cache.db --label nightly
+llm-eval run examples/support_tickets.yaml --tag implicit --case t01   # only matching cases
+llm-eval runs --last 5                     # id, suite, label, size, accuracy, cached, cost
+llm-eval report --format html --out reports/latest.html
+```
+
+Measured on the offline support-ticket suite (`keyword-baseline` + `majority`, 2 prompts × 2 models × 20 cases): the first `--cache` run prints `cache: 0/80 hits`, the second `cache: 80/80 hits` with identical outputs and scores. Against Claude the second line also shows the API cost the hits avoided. `--tag implicit` runs 8 of the 20 cases. The HTML report for that run is 26 KB with 42 failed-case drilldowns and no external assets.
 
 ### Export
 
@@ -119,15 +134,17 @@ llm-eval gate baselines/support_tickets.json --max-drop 0.05
 
 FAIL: 1 group(s) dropped more than 0% accuracy
 
-| prompt | model | base | head | delta | flips (-/+) | p (McNemar) |
-|---|---|---:|---:|---:|---:|---:|
-| p1 | rules | 100% | 50% | -50% | 1/0 | 1.000 |
+| prompt | model | base | head | delta | delta 95% CI | flips (-/+) | p (McNemar) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| p1 | rules | 100% | 50% | -50% | -100% to +0% | 1/0 | 1.000 |
 
 Regressed cases: 1, fixed cases: 0
 - regressed: p1 / rules / c1
 ```
 
-`flips (-/+)` counts the paired cases that regressed and were fixed; the exact McNemar p-value says how likely that split is if nothing really changed. With two cases a 50-point drop is still p = 1.0, which is why small suites need more cases before a delta means much.
+`flips (-/+)` counts the paired cases that regressed and were fixed; the exact McNemar p-value says how likely that split is if nothing really changed. With two cases a 50-point drop is still p = 1.0, which is why small suites need more cases before a delta means much. The delta CI is a paired bootstrap (2,000 resamples, fixed seed) over the cases both runs share: an interval that touches zero means the drop could be noise.
+
+Measured example: changing the keyword baseline's fallback label from `bug` to `account` on the 20-case support-ticket suite drops accuracy from 75% to 65% for both prompts (2 regressed, 0 fixed), delta CI −25% to +0%, McNemar p = 0.50 — a real but not yet significant regression at this suite size.
 
 Budgets sit in the same gate: `--max-cost-increase 0.1` fails when a group's total cost grows by more than 10% over the baseline (groups with unpriced models are skipped), and `--max-p95-ms 2000` fails when a group's p95 latency is above 2 s. A cheaper model that keeps accuracy passes; a prompt that doubles the token bill does not.
 
