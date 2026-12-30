@@ -20,6 +20,7 @@ from .report import (
     budget_failures,
     compare_runs,
     gate_failures,
+    html_report,
     json_summary,
     markdown_comparison,
     markdown_summary,
@@ -125,8 +126,12 @@ def cmd_report(args: argparse.Namespace) -> int:
             text = json.dumps([asdict(t) for t in tag_breakdown(run)], indent=2) + "\n"
         else:
             text = markdown_tag_summary(run)
+    elif args.format == "json":
+        text = json_summary(run) + "\n"
+    elif args.format == "html":
+        text = html_report(run, title=f"{run.suite} (run {run_id})")
     else:
-        text = json_summary(run) + "\n" if args.format == "json" else markdown_summary(run)
+        text = markdown_summary(run)
     _write(text, args.out)
     return 0
 
@@ -286,7 +291,7 @@ def build_parser() -> argparse.ArgumentParser:
     report = sub.add_parser("report", help="print the summary of a stored run")
     report.add_argument("--run", type=int, help="run id (default: latest)")
     report.add_argument("--suite", help="restrict 'latest' to this suite name")
-    report.add_argument("--format", choices=["md", "json"], default="md")
+    report.add_argument("--format", choices=["md", "json", "html"], default="md")
     report.add_argument(
         "--by-tag", action="store_true", help="accuracy per case tag instead of per group"
     )

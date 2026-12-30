@@ -160,3 +160,18 @@ def test_tag_breakdown_counts_each_tag_and_untagged_cases():
     assert rows[("short", "good", "b")].cases == 1
     assert rows[("short", "good", UNTAGGED)].accuracy == 0.0
     assert "| short | good | a | 100% (2/2) |" in markdown_tag_summary(result)
+
+
+def test_html_report_is_self_contained_and_escapes_output():
+    from llm_eval.report import html_report
+
+    result = run()
+    bad = next(r for r in result.results if not r.passed)
+    bad.output = "<script>alert(1)</script>"
+    page = html_report(result, title="tickets & co")
+    assert page.startswith("<!DOCTYPE html>") and page.rstrip().endswith("</html>")
+    assert "<title>tickets &amp; co</title>" in page
+    assert "<script>" not in page and "&lt;script&gt;" in page
+    assert "src=" not in page and "href=" not in page  # no external assets
+    failed = sum(not r.passed for r in result.results)
+    assert f"Failed cases ({failed})" in page and page.count("<details>") == failed

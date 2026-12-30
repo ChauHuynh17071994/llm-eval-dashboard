@@ -164,3 +164,13 @@ def test_validate_reports_matrix_size_and_problems(tmp_path, capsys):
 def test_validate_example_suites():
     for path in ("examples/support_tickets.yaml", "examples/extraction.yaml"):
         assert main(["validate", path]) == 0
+
+
+def test_report_html_writes_a_page(tmp_path):
+    suite = tmp_path / "suite.yaml"
+    suite.write_text(SUITE)
+    db, out = str(tmp_path / "e.db"), tmp_path / "report.html"
+    assert main(["run", str(suite), "--db", db]) == 0
+    assert main(["report", "--db", db, "--format", "html", "--out", str(out)]) == 0
+    page = out.read_text()
+    assert "<title>cli-demo (run 1)</title>" in page and "Every case passed." in page

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 from dataclasses import asdict, dataclass, field
 
@@ -78,6 +79,66 @@ def markdown_tag_summary(run: RunResult, title: str | None = None) -> str:
             f"| {t.ci_low:.0%}–{t.ci_high:.0%} |"
         )
     return "\n".join(lines) + "\n"
+
+
+_HTML_STYLE = """
+body{font:14px/1.45 system-ui,sans-serif;margin:2rem auto;max-width:1100px;padding:0 1rem}
+body{color:#1f2328}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #d0d7de;padding:.35rem .6rem}
+th{background:#f6f8fa;text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums}
+details{margin:.4rem 0;border:1px solid #d0d7de;border-radius:6px;padding:.4rem .7rem}
+pre{white-space:pre-wrap;background:#f6f8fa;padding:.5rem;border-radius:4px}
+.fail{color:#cf222e}.muted{color:#656d76}
+"""
+
+
+def html_report(run: RunResult, title: str | None = None) -> str:
+    """Self-contained HTML page: group summary plus every failed case with prompt and output.
+
+    No scripts or external assets, so it can be attached to a CI run or emailed.
+    All model output is escaped.
+    """
+    esc = html.escape
+    heading = esc(title or run.suite)
+    rows = sorted(run.summary(), key=lambda s: (-s.accuracy, -s.mean_score, s.model_id))
+    body = [
+        f"<h1>{heading}</h1>",
+        f'<p class="muted">started {esc(run.started_at)} &middot; {len(run.results)} results</p>',
+        "<table><tr><th>prompt</th><th>model</th><th>accuracy</th><th>95% CI</th>"
+        "<th>mean score</th><th>cost</th><th>p50 ms</th><th>p95 ms</th><th>errors</th></tr>",
+    ]
+    for s in rows:
+        body.append(
+            f"<tr><td>{esc(s.prompt_id)}</td><td>{esc(s.model_id)}</td>"
+            f'<td class="n">{s.accuracy:.0%} ({s.passed}/{s.cases})</td>'
+            f'<td class="n">{s.ci_low:.0%}–{s.ci_high:.0%}</td>'
+            f'<td class="n">{s.mean_score:.3f}</td><td class="n">{_cost(s.cost_usd)}</td>'
+            f'<td class="n">{s.p50_latency_ms:.0f}</td><td class="n">{s.p95_latency_ms:.0f}</td>'
+            f'<td class="n">{s.errors}</td></tr>'
+        )
+    body.append("</table>")
+    failed = [r for r in run.results if not r.passed]
+    body.append(f"<h2>Failed cases ({len(failed)})</h2>")
+    if not failed:
+        body.append("<p>Every case passed.</p>")
+    for r in failed:
+        details = "".join(
+            f"<li>{esc(sc.scorer)}: {sc.value:.2f} {esc(sc.detail)}</li>" for sc in r.scores
+        )
+        error = f'<p class="fail">error: {esc(r.error)}</p>' if r.error else ""
+        body.append(
+            f"<details><summary>{esc(r.prompt_id)} / {esc(r.model_id)} / "
+            f'<b>{esc(r.case_id)}</b> <span class="fail">score {r.score:.2f}</span></summary>'
+            f"{error}<p>Prompt</p><pre>{esc(r.rendered_prompt)}</pre>"
+            f"<p>Output</p><pre>{esc(r.output)}</pre><ul>{details}</ul></details>"
+        )
+    return (
+        '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+        f"<title>{heading}</title><style>{_HTML_STYLE}</style></head><body>"
+        + "\n".join(body)
+        + "</body></html>\n"
+    )
 
 
 def json_summary(run: RunResult) -> str:
