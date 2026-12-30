@@ -38,6 +38,10 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -e .
+      - name: Validate example suites
+        run: |
+          llm-eval validate examples/support_tickets.yaml
+          llm-eval validate examples/extraction.yaml
       - name: Support-ticket suite
         run: >
           llm-eval run examples/support_tickets.yaml --model keyword-baseline --model majority
@@ -51,6 +55,16 @@ jobs:
           llm-eval report --suite support-tickets --by-tag --out reports/support_tickets_tags.md
           llm-eval confusion examples/support_tickets.yaml --model keyword-baseline \
             --out reports/support_tickets_confusion.md
+      - name: Cached re-run must hit for every result
+        run: |
+          llm-eval run examples/extraction.yaml --model regex-baseline --cache runs/cache.db \
+            --out /dev/null
+          llm-eval run examples/extraction.yaml --model regex-baseline --cache runs/cache.db \
+            --label "${{ github.sha }}-cached" --out /dev/null 2> cache.log
+          cat cache.log
+          grep -q "cache: 20/20 hits" cache.log
+      - name: HTML report
+        run: llm-eval report --suite support-tickets --format html --out reports/support_tickets.html
       - name: Gate against committed baselines
         run: |
           llm-eval gate baselines/support_tickets.json --max-cost-increase 0 \
