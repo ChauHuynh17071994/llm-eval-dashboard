@@ -123,6 +123,23 @@ def test_compare_counts_flips_and_tests_them_per_group():
     assert "| 1/0 | 1.000 |" in markdown_comparison(compare_runs(base, head))
 
 
+def test_compare_adds_a_paired_bootstrap_ci_for_each_delta():
+    base = run()
+    head = run(
+        models=[
+            {"id": "good", "provider": "mock", "model": "mock-good", "params": {"default": "x"}},
+            {"id": "lazy", "provider": "mock", "model": "mock-lazy", "params": {"default": "x"}},
+        ]
+    )
+    cmp = compare_runs(base, head)
+    groups = {(g.prompt_id, g.model_id): g for g in cmp.groups}
+    good = groups[("short", "good")]  # both cases regressed: the delta is certain
+    assert (good.delta, good.delta_ci_low, good.delta_ci_high) == (-1.0, -1.0, -1.0)
+    lazy = groups[("short", "lazy")]  # failed before and after
+    assert (lazy.delta_ci_low, lazy.delta_ci_high) == (0.0, 0.0)
+    assert "| -100% | -100% to -100% |" in markdown_comparison(cmp)
+
+
 def test_tag_breakdown_counts_each_tag_and_untagged_cases():
     from llm_eval.report import UNTAGGED, markdown_tag_summary, tag_breakdown
 

@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, field
 
 from .runner import CaseResult, RunResult
 from .scorers import Score
-from .stats import mcnemar_exact, wilson_interval
+from .stats import mcnemar_exact, paired_bootstrap_delta, wilson_interval
 
 
 def _cost(value: float | None) -> str:
@@ -115,6 +115,9 @@ class GroupDelta:
     base_cost_usd: float | None = None
     head_cost_usd: float | None = None
     head_p95_latency_ms: float = 0.0
+    delta_ci_low: float = 0.0
+    delta_ci_high: float = 0.0
+    """Paired bootstrap 95% CI of the accuracy delta over cases present in both runs."""
 
     @property
     def cost_increase(self) -> float | None:
@@ -163,6 +166,13 @@ def compare_runs(base: RunResult, head: RunResult) -> Comparison:
             continue
         b = sum(1 for key in regressed if key[:2] == group)
         c = sum(1 for key in fixed if key[:2] == group)
+        pairs = [
+            (base_pass[(r.prompt_id, r.model_id, r.case_id)], r.passed)
+            for r in head.results
+            if (r.prompt_id, r.model_id) == group
+            and (r.prompt_id, r.model_id, r.case_id) in base_pass
+        ]
+        ci_low, ci_high = paired_bootstrap_delta(pairs)
         groups.append(
             GroupDelta(
                 s.prompt_id,
@@ -175,6 +185,8 @@ def compare_runs(base: RunResult, head: RunResult) -> Comparison:
                 base_cost_usd=base_groups[group].cost_usd,
                 head_cost_usd=s.cost_usd,
                 head_p95_latency_ms=s.p95_latency_ms,
+                delta_ci_low=ci_low,
+                delta_ci_high=ci_high,
             )
         )
     base_hashes, head_hashes = _prompt_hashes(base), _prompt_hashes(head)
@@ -188,13 +200,14 @@ def compare_runs(base: RunResult, head: RunResult) -> Comparison:
 
 def markdown_comparison(cmp: Comparison) -> str:
     lines = [
-        "| prompt | model | base | head | delta | flips (-/+) | p (McNemar) |",
-        "|---|---|---:|---:|---:|---:|---:|",
+        "| prompt | model | base | head | delta | delta 95% CI | flips (-/+) | p (McNemar) |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for g in cmp.groups:
         lines.append(
             f"| {g.prompt_id} | {g.model_id} | {g.base_accuracy:.0%} | {g.head_accuracy:.0%} "
-            f"| {g.delta:+.0%} | {g.regressed}/{g.fixed} | {g.p_value:.3f} |"
+            f"| {g.delta:+.0%} | {g.delta_ci_low:+.0%} to {g.delta_ci_high:+.0%} "
+            f"| {g.regressed}/{g.fixed} | {g.p_value:.3f} |"
         )
     lines += ["", f"Regressed cases: {len(cmp.regressed)}, fixed cases: {len(cmp.fixed)}"]
     lines += [f"- regressed: {p} / {m} / {c}" for p, m, c in cmp.regressed]
