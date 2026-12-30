@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0 — 2026-12-30
+
+Cost control and day-to-day workflow.
+
+- SQLite response cache (`run --cache PATH`) keyed by a sha256 of provider, params, model, rendered prompt, sampling settings and case. Failed calls are not cached; the original latency is kept. Results record whether they were cached (database migrated in place). Measured: second offline support-ticket run 80/80 hits with identical scores.
+- `run --tag` / `--case` to evaluate a subset of a suite.
+- `llm-eval runs` lists stored runs with size, accuracy, cached results and cost.
+- `llm-eval validate` checks a suite (schema, scorers, judge) and prints its call count and which models need an API key.
+- Seeded paired bootstrap 95% CI of the accuracy delta in `compare` and `gate` reports.
+- `report --format html`: self-contained page with the summary and every failed case.
+- Dashboard: sidebar tag filter for the leaderboard, run diff and case table.
+- CI validates the example suites, checks a cached re-run hits every result and uploads an HTML report.
+
 ## 0.4.0 — 2026-12-26
 
 Statistics, slicing and budget gates.

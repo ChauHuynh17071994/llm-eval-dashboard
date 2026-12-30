@@ -65,4 +65,4 @@ Re-running a suite against a paid API should not pay twice for the same answer, 
 - [x] `report --format html`: self-contained HTML report
 - [x] Dashboard: filter leaderboard and cases by tag
 - [x] README: document the cache, subsets and new commands with measured numbers
-- [ ] Release 0.5.0
+- [x] Release 0.5.0
