@@ -9,7 +9,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any
 
-from .calls import call_with_retries
+from .cache import ResponseCache, cache_key
+from .calls import CallResult, call_with_retries
 from .config import Case, ModelSpec, PromptSpec, Suite
 from .cost import completion_cost, total_cost
 from .judge import llm_judge
@@ -41,6 +42,8 @@ class CaseResult:
     """Content hash of the prompt template (see ``PromptSpec.content_hash``)."""
     tags: list[str] = field(default_factory=list)
     """The case's tags, for slicing results (e.g. ``report --by-tag``)."""
+    cached: bool = False
+    """True when the completion came from the response cache instead of the provider."""
 
 
 @dataclass
@@ -138,6 +141,7 @@ async def _run_one(
     judge: tuple[Provider, str] | None,
     semaphore: asyncio.Semaphore,
     retry_options: Mapping[str, Any],
+    cache: ResponseCache | None = None,
 ) -> CaseResult:
     system, user = prompt.render(case.vars)
     request = CompletionRequest(
@@ -149,8 +153,15 @@ async def _run_one(
         case_id=case.id,
         variables=case.vars,
     )
-    async with semaphore:
-        call = await call_with_retries(provider, request, **retry_options)
+    key = cache_key(model.provider, model.params, request) if cache is not None else None
+    hit = cache.get(key) if cache is not None and key else None
+    if hit is not None:
+        call = CallResult(hit.completion, hit.latency_ms, attempts=0)
+    else:
+        async with semaphore:
+            call = await call_with_retries(provider, request, **retry_options)
+        if cache is not None and key and call.completion is not None:
+            cache.put(key, call.completion, call.latency_ms)
     completion = call.completion
     result = CaseResult(
         prompt_id=prompt.id,
@@ -172,6 +183,7 @@ async def _run_one(
         rendered_prompt=f"[system]\n{system}\n\n[user]\n{user}" if system else user,
         prompt_hash=prompt.content_hash(),
         tags=list(case.tags),
+        cached=hit is not None,
     )
     if completion is None:
         return result
@@ -189,8 +201,13 @@ async def run_suite(
     providers: Mapping[str, Provider] | None = None,
     judge_provider: Provider | None = None,
     retry_options: Mapping[str, Any] | None = None,
+    cache: ResponseCache | None = None,
 ) -> RunResult:
-    """Evaluate the full matrix. ``providers`` overrides backends by model id (for tests)."""
+    """Evaluate the full matrix. ``providers`` overrides backends by model id (for tests).
+
+    With ``cache`` completions are looked up before calling a provider and
+    successful new ones are stored; failed calls are never cached.
+    """
     providers = dict(providers or {})
     for model in suite.models:
         if model.id not in providers:
@@ -202,7 +219,15 @@ async def run_suite(
     started_at = datetime.now(UTC).isoformat(timespec="seconds")
     tasks = [
         _run_one(
-            suite, prompt, model, case, providers[model.id], judge, semaphore, retry_options or {}
+            suite,
+            prompt,
+            model,
+            case,
+            providers[model.id],
+            judge,
+            semaphore,
+            retry_options or {},
+            cache,
         )
         for prompt in suite.prompts
         for model in suite.models
