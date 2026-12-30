@@ -1,6 +1,6 @@
 """Command line for ``llm-eval``.
 
-Commands: run, runs, report, compare, gate, export, confusion, dashboard.
+Commands: validate, run, runs, report, compare, gate, export, confusion, dashboard.
 """
 
 from __future__ import annotations
@@ -28,6 +28,7 @@ from .report import (
     tag_breakdown,
 )
 from .runner import run_suite
+from .scorers import SCORERS
 from .store import latest_run_id, list_runs, load_run, run_stats, save_run
 
 DEFAULT_DB = "runs/evals.db"
@@ -39,6 +40,47 @@ def _write(text: str, out: str | None) -> None:
         Path(out).write_text(text, encoding="utf-8")
     else:
         sys.stdout.write(text)
+
+
+KEYLESS_PROVIDERS = {"mock"}
+
+
+def validate_problems(suite) -> list[str]:
+    """Problems a suite would only hit at run time: unknown scorers, a judge-less llm_judge."""
+    problems = []
+    for case in suite.cases:
+        for spec in suite.scorers_for(case):
+            if spec.type == "llm_judge":
+                if suite.judge is None:
+                    problems.append(
+                        f"case {case.id!r}: llm_judge scorer but the suite has no judge"
+                    )
+            elif spec.type not in SCORERS:
+                problems.append(f"case {case.id!r}: unknown scorer {spec.type!r}")
+    return sorted(set(problems))
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    try:
+        suite = load_suite(args.suite)
+    except Exception as exc:  # pydantic, YAML and IO errors all mean "invalid suite"
+        print(f"invalid suite {args.suite}: {exc}", file=sys.stderr)
+        return 2
+    problems = validate_problems(suite)
+    calls = len(suite.prompts) * len(suite.models) * len(suite.cases)
+    keyed = sorted(m.id for m in suite.models if m.provider not in KEYLESS_PROVIDERS)
+    tags = sorted({t for c in suite.cases for t in c.tags})
+    lines = [
+        f"suite {suite.name}: {len(suite.prompts)} prompts x {len(suite.models)} models "
+        f"x {len(suite.cases)} cases = {calls} calls",
+        f"offline models: {', '.join(m.id for m in suite.models if m.id not in keyed) or 'none'}",
+        f"models needing an API key: {', '.join(keyed) or 'none'}",
+        f"tags: {', '.join(tags) or 'none'}",
+    ]
+    lines += [f"problem: {p}" for p in problems]
+    lines.append("FAIL" if problems else "OK")
+    _write("\n".join(lines) + "\n", args.out)
+    return 2 if problems else 0
 
 
 def cmd_run(args: argparse.Namespace) -> int:
@@ -223,6 +265,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="llm-eval", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
+    validate = sub.add_parser("validate", help="check a suite file without calling any model")
+    validate.add_argument("suite", help="path to the suite YAML")
+    validate.add_argument("--out", help="write the report to this file instead of stdout")
+
     run = sub.add_parser("run", help="run a suite and store the results")
     run.add_argument("suite", help="path to the suite YAML")
     run.add_argument("--label", help="free-text label for this run, e.g. a git sha")
@@ -300,6 +346,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     handlers = {
+        "validate": cmd_validate,
         "run": cmd_run,
         "report": cmd_report,
         "compare": cmd_compare,

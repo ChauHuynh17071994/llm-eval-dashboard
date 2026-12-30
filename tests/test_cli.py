@@ -142,3 +142,25 @@ def test_runs_lists_stored_runs_in_markdown_and_json(tmp_path, capsys):
     rows = json.loads(capsys.readouterr().out)
     assert [(r["id"], r["results"], r["accuracy"]) for r in rows] == [(2, 1, 1.0)]
     assert rows[0]["cost_usd"] > 0
+
+
+def test_validate_reports_matrix_size_and_problems(tmp_path, capsys):
+    suite = tmp_path / "suite.yaml"
+    suite.write_text(SUITE)
+    assert main(["validate", str(suite)]) == 0
+    out = capsys.readouterr().out
+    assert "1 prompts x 1 models x 2 cases = 2 calls" in out
+    assert "models needing an API key: none" in out and out.endswith("OK\n")
+
+    suite.write_text(SUITE.replace("type: exact_match", "type: exakt"))
+    assert main(["validate", str(suite)]) == 2
+    assert "unknown scorer 'exakt'" in capsys.readouterr().out
+
+    suite.write_text(SUITE.replace("name: cli-demo", "nme: cli-demo"))
+    assert main(["validate", str(suite)]) == 2
+    assert "invalid suite" in capsys.readouterr().err
+
+
+def test_validate_example_suites():
+    for path in ("examples/support_tickets.yaml", "examples/extraction.yaml"):
+        assert main(["validate", path]) == 0
